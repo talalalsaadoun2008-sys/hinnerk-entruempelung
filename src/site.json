@@ -11,7 +11,7 @@
     "telefon_link": "+4915567896160",
     "email": "info@hinnerk-entruempelung.de",
     "beschreibung": "Entrümpelung, Haushaltsauflösung, Wohnungsauflösung, Nachlassauflösung, Messie-Wohnungen, Büroauflösung und Sperrmüll-Abholung in Hamburg.",
-    "whatsapp": false,
+    "whatsapp": true,
     "erreichbar": {
       "text": "Mo–Sa 8–20 Uhr",
       "schema": {

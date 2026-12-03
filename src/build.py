@@ -296,12 +296,18 @@ def bar():
 """
 
 
-def held(h1, satz, knopf, href, bild_key, eyebrow=None, klein=False, chip=""):
+def held_preise():
+    p = {n: v for n, _, v in PREISE}
+    teile = [("Keller", p["Keller, Dachboden oder Garage"]), ("1-Zimmer-Wohnung", p["1-Zimmer-Wohnung"]), ("Haus", p["Haus"])]
+    return '<p class="held-preise">' + " · ".join(f'{E(n)} <b>ab {v:,} €</b>'.replace(",", ".") for n, v in teile) + '</p>'
+
+
+def held(h1, satz, knopf, href, bild_key, eyebrow=None, klein=False, chip="", preise=""):
     eb = f'<p class="eyebrow hell">{E(eyebrow)}</p>' if eyebrow else ""
     return f"""<section class="held{' held-klein' if klein else ''}" aria-labelledby="h1">
 <div class="held-karte">
 {foto(bild_key, lazy=False)}
-<div class="held-text">{eb}<h1 id="h1">{h1}</h1><p>{E(satz)}</p><a class="knopf knopf-weiss" href="{href}">{E(knopf)}</a>{chip}</div>
+<div class="held-text">{eb}<h1 id="h1">{h1}</h1><p>{E(satz)}</p>{preise}<a class="knopf knopf-weiss" href="{href}">{E(knopf)}</a>{chip}</div>
 </div>
 </section>
 """
@@ -546,8 +552,9 @@ def fuss():
 def handy_leiste():
     if not F["telefon"]:
         return ""
-    return (f'<nav class="handy-leiste" aria-label="Schnellkontakt"><a href="tel:{F["telefon_link"]}">{icon("telefon", 20)}Anrufen</a>'
-            f'<a href="kontakt.html#anfrage">{icon("post", 20)}Anfrage</a></nav>\n')
+    return (f'<nav class="handy-leiste{" drei" if F.get("whatsapp") else ""}" aria-label="Schnellkontakt"><a href="tel:{F["telefon_link"]}">{icon("telefon", 20)}Anrufen</a>'
+            + (f'<a class="wa" href="{wa_link()}" target="_blank" rel="noopener">{icon("chat", 20)}WhatsApp</a>' if F.get("whatsapp") else "")
+            + f'<a href="kontakt.html#anfrage">{icon("post", 20)}Anfrage</a></nav>\n')
 
 
 def krumen(items):
@@ -850,7 +857,7 @@ def startseite():
     page = head(t, d, "index.html", [faq_schema(START_FAQ), {"@type": "WebSite", "url": BASE, "name": "Hinnerk – Entrümpelung Hamburg", "inLanguage": "de"}], preload="hero")
     page += bar()
     page += held("Entrümpelung in Hamburg", "Wohnung, Haus, Keller oder Nachlass: Hinnerk besichtigt kostenlos und räumt zum festen Preis.",
-                 "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Platz schaffen", chip=google_chip("g-chip g-chip-held"))
+                 "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Platz schaffen", chip=google_chip("g-chip g-chip-held"), preise=held_preise())
     page += zwei_karten([("nachlassaufloesung-hamburg.html", "nachlass", "Sorgfältig und mit Ruhe", "Nachlass auflösen"),
                          ("dachboden-entruempeln-hamburg.html", "speicher", "Endlich wieder Platz", "Dachboden & Speicher")])
     page += vorteile(ab_preis=True)

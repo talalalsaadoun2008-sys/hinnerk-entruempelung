@@ -417,3 +417,6 @@ a.kontakt-zeile:hover{box-shadow:0 0 0 2px var(--blau)}
 .ansprech b{color:#fff;font-size:17px}
 @media (max-width:900px){.stimmen-kopf{grid-template-columns:1fr}}
 @media (max-width:600px){.held-text .knopf+.g-chip-held{margin-left:0}.g-chip-held{display:flex;width:100%;justify-content:center;font-size:14px;gap:8px}.g-chip-held .sterne{font-size:15px;letter-spacing:1px}.g-chip-held span{white-space:nowrap}}
+.held-preise{font-size:15px;color:rgba(255,255,255,.9);margin:-12px 0 22px}
+.held-preise b{color:var(--gelb);font-weight:700;white-space:nowrap}
+@media (max-width:900px){.handy-leiste.drei{grid-template-columns:1fr 1fr 1fr}.handy-leiste a.wa{background:#25D366;color:#0b2e1a}}
