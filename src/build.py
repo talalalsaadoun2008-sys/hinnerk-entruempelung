@@ -233,6 +233,9 @@ def firma_schema():
          "slogan": "Erst kostenlos besichtigen, dann ein fester Preis."}
     if F["telefon"]:
         s["telephone"] = F["telefon_link"]
+    if F.get("erreichbar"):
+        z = F["erreichbar"]["schema"]
+        s["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "dayOfWeek": z["tage"], "opens": z["von"], "closes": z["bis"]}]
     if SITE.get("profile"):
         s["sameAs"] = SITE["profile"]
     return s
@@ -293,12 +296,45 @@ def bar():
 """
 
 
-def held(h1, satz, knopf, href, bild_key, eyebrow=None, klein=False):
+def held(h1, satz, knopf, href, bild_key, eyebrow=None, klein=False, chip=""):
     eb = f'<p class="eyebrow hell">{E(eyebrow)}</p>' if eyebrow else ""
     return f"""<section class="held{' held-klein' if klein else ''}" aria-labelledby="h1">
 <div class="held-karte">
 {foto(bild_key, lazy=False)}
-<div class="held-text">{eb}<h1 id="h1">{h1}</h1><p>{E(satz)}</p><a class="knopf knopf-weiss" href="{href}">{E(knopf)}</a></div>
+<div class="held-text">{eb}<h1 id="h1">{h1}</h1><p>{E(satz)}</p><a class="knopf knopf-weiss" href="{href}">{E(knopf)}</a>{chip}</div>
+</div>
+</section>
+"""
+
+
+GOOGLE = SITE.get("google")
+STIMMEN = SITE.get("stimmen", [])
+STERNE = '<span class="sterne" aria-hidden="true">★★★★★</span>'
+
+
+def google_chip(cls="g-chip"):
+    """Google-Bewertung als Link zum Profil – Zahlen kommen aus site.json und werden dort gepflegt."""
+    if not GOOGLE:
+        return ""
+    n = GOOGLE["anzahl"]
+    return (f'<a class="{cls}" href="{E(GOOGLE["profil"])}" target="_blank" rel="noopener">{STERNE}'
+            f'<span><b>{E(GOOGLE["sterne"])}</b> bei Google · {n} {"Bewertung" if n == 1 else "Bewertungen"}</span></a>')
+
+
+def stimmen(hid="st-h"):
+    if not (GOOGLE and STIMMEN):
+        return ""
+    karten = "".join(
+        f'<figure class="stimme" data-auf>{STERNE}<blockquote><p>„{E(s["text"])}“</p></blockquote>'
+        f'<figcaption><b>{E(s["name"])}</b> · {E(s["auftrag"])} · {E(s["quelle"])}, {E(s["monat"])}</figcaption></figure>'
+        for s in STIMMEN)
+    return f"""<section class="abschnitt stimmen" aria-labelledby="{hid}">
+<div class="stimmen-kopf"><div><p class="eyebrow">Bewertungen</p><h2 id="{hid}" data-auf>Was Kunden sagen</h2></div>
+<p data-auf>Echte Bewertungen stehen öffentlich auf Google – dort können Sie alle nachlesen.</p></div>
+<div class="stimmen-liste">{karten}
+<div class="stimme stimme-g" data-auf>{google_chip("g-chip g-chip-gross")}
+<a class="knopf" href="{E(GOOGLE["profil"])}" target="_blank" rel="noopener">Alle Bewertungen auf Google</a>
+<a class="knopf knopf-gelb" href="{E(GOOGLE["bewerten"])}" target="_blank" rel="noopener">Hinnerk bewerten</a></div>
 </div>
 </section>
 """
@@ -466,6 +502,7 @@ def anfrage(seite, ort=""):
 <h2 id="anfrage-h" data-auf>Erst ansehen, dann Festpreis.</h2>
 <p data-auf>Schreiben Sie kurz, was geräumt werden soll. Hinnerk meldet sich, besichtigt kostenlos und nennt Ihnen einen festen Preis.</p>
 <ul class="haken"><li>{HAKEN}Kostenlose Besichtigung</li><li>{HAKEN}Festpreis vor Beginn</li><li>{HAKEN}Getrennte Entsorgung</li></ul>
+<p class="ansprech"><span>Ihr Ansprechpartner</span><b>{E(F['inhaber'])}</b>Inhaber{(' · erreichbar ' + E(F['erreichbar']['text'])) if F.get('erreichbar') else ''}</p>
 <p class="klein">{('Telefon: ' + tel_link() + '<br>') if F['telefon'] else ''}E-Mail: <a href="mailto:{F['email']}">{F['email']}</a></p>
 {_wa_box() if F.get("whatsapp") else ""}
 </div>
@@ -813,7 +850,7 @@ def startseite():
     page = head(t, d, "index.html", [faq_schema(START_FAQ), {"@type": "WebSite", "url": BASE, "name": "Hinnerk – Entrümpelung Hamburg", "inLanguage": "de"}], preload="hero")
     page += bar()
     page += held("Entrümpelung in Hamburg", "Wohnung, Haus, Keller oder Nachlass: Hinnerk besichtigt kostenlos und räumt zum festen Preis.",
-                 "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Platz schaffen")
+                 "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Platz schaffen", chip=google_chip("g-chip g-chip-held"))
     page += zwei_karten([("nachlassaufloesung-hamburg.html", "nachlass", "Sorgfältig und mit Ruhe", "Nachlass auflösen"),
                          ("dachboden-entruempeln-hamburg.html", "speicher", "Endlich wieder Platz", "Dachboden & Speicher")])
     page += vorteile(ab_preis=True)
@@ -824,6 +861,7 @@ def startseite():
     page += ablauf("In fünf Schritten leer", "Vom ersten Satz bis zum leeren Raum. Den Preis kennen Sie, bevor jemand eine Kiste anfasst.")
     page += vergleich()
     page += auftraege([AUFTR[s][i] for s, i in AUFTR["_startseite"]], "Vorher und nachher", "auf-start")
+    page += stimmen()
     page += finder()
     page += fragen("Häufige Fragen", START_FAQ, n=len(START_FAQ))
     page += weitere_fragen(titel="Mehr Antworten")
@@ -850,6 +888,7 @@ def leistungsseite(l):
 </section>
 """
     page += auftraege(AUFTR.get(l["slug"], []), "So sieht es bei uns aus" if all("bild" in e for e in AUFTR.get(l["slug"], [])) else "Vorher und nachher")
+    page += stimmen()
     bz_l = [x for x in BZ if x["leistung"] == l["slug"]]
     if bz_l:
         chips = "".join(f'<li><a href="{x["slug"]}.html">{E(x["bezirk"])}</a></li>' for x in sorted(bz_l, key=lambda x: BEZIRKE.index(x["bezirk"])))

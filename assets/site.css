@@ -392,3 +392,28 @@ a.kontakt-zeile:hover{box-shadow:0 0 0 2px var(--blau)}
 .vn-label{position:absolute;left:8px;top:8px;background:var(--blau);color:#fff;font:600 12px/1 "Figtree",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
 .vn-label.nach{background:var(--gelb);color:var(--blau)}
 .vn figcaption{font-size:15px;line-height:1.45;color:var(--leise);margin:10px 4px 2px}
+
+/* Google-Bewertung, Kundenstimmen, Ansprechpartner */
+.sterne{color:var(--gelb);letter-spacing:2px;font-size:18px;line-height:1}
+.g-chip{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:15px}
+.g-chip b{font-weight:700}
+.g-chip-held{margin:18px 0 0;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.g-chip-held:hover{background:rgba(255,255,255,.24)}
+.held-text .knopf+.g-chip-held{margin-left:12px}
+.g-chip-gross{flex-direction:column;align-items:flex-start;gap:6px;font-size:17px;color:var(--blau)}
+.g-chip-gross .sterne{font-size:26px}
+.stimmen-kopf{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:28px}
+.stimmen-kopf p{color:var(--leise);max-width:46ch;margin:0}
+.stimmen-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.stimme{margin:0;background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px}
+.stimme blockquote{margin:0}
+.stimme blockquote p{font-size:1.12rem;line-height:1.5;margin:0}
+.stimme figcaption{font-size:14px;color:var(--leise)}
+.stimme figcaption b{color:var(--text)}
+.stimme-g{background:var(--gelb-hell);justify-content:center}
+.stimme-g .knopf{margin:0;width:100%}
+.ansprech{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;margin:22px 0 6px;padding:14px 18px;border-radius:var(--r-klein);background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:15px}
+.ansprech span{width:100%;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gelb)}
+.ansprech b{color:#fff;font-size:17px}
+@media (max-width:900px){.stimmen-kopf{grid-template-columns:1fr}}
+@media (max-width:600px){.held-text .knopf+.g-chip-held{margin-left:0}.g-chip-held{display:flex;width:100%;justify-content:center;font-size:14px;gap:8px}.g-chip-held .sterne{font-size:15px;letter-spacing:1px}.g-chip-held span{white-space:nowrap}}

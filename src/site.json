@@ -11,7 +11,22 @@
     "telefon_link": "+4915567896160",
     "email": "info@hinnerk-entruempelung.de",
     "beschreibung": "Entrümpelung, Haushaltsauflösung, Wohnungsauflösung, Nachlassauflösung, Messie-Wohnungen, Büroauflösung und Sperrmüll-Abholung in Hamburg.",
-    "whatsapp": false
+    "whatsapp": false,
+    "erreichbar": {
+      "text": "Mo–Sa 8–20 Uhr",
+      "schema": {
+        "tage": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "von": "08:00",
+        "bis": "20:00"
+      }
+    }
   },
   "versprechen": [
     "Kostenlose Besichtigung",
@@ -119,12 +134,29 @@
       "plakat": "Lager"
     }
   ],
-  "profile": [],
+  "profile": [
+    "https://www.google.com/maps/place/?q=place_id:ChIJWTmj_OeJsUcReJagqWFfXHI"
+  ],
   "partner": [
     {
       "name": "T&A Abriss & Rückbau",
       "url": "https://ta-abriss-hamburg.de/",
       "text": "Partner für Abriss & Rückbau"
+    }
+  ],
+  "google": {
+    "sterne": "5,0",
+    "anzahl": 1,
+    "profil": "https://www.google.com/maps/place/?q=place_id:ChIJWTmj_OeJsUcReJagqWFfXHI",
+    "bewerten": "https://g.page/r/CXiWoKlhX1xyEBM/review"
+  },
+  "stimmen": [
+    {
+      "text": "Das Team kam zu der Besichtigung hat wie ein Festpreis angeboten und hat sich dran gehalten. […] Am selben Tag war das Haus noch leer. Ich kann die firma nur weiterempfehlen",
+      "name": "Jaber A.",
+      "auftrag": "Hausauflösung",
+      "quelle": "Google",
+      "monat": "Dezember 2026"
     }
   ]
 }
