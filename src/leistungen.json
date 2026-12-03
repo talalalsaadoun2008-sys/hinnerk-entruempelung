@@ -972,5 +972,202 @@
     "url": "https://www.gesetze-im-internet.de/bgb/__573c.html"
    }
   ]
+ },
+ {
+  "slug": "renovierung-hamburg",
+  "name": "Renovierung",
+  "title": "Renovierung in Hamburg ✓ nach der Räumung ✓ Festpreis | Hinnerk",
+  "description": "Renovierung nach der Räumung in Hamburg: Wände streichen, Löcher spachteln, Tapeten und Böden raus. Kostenlose Besichtigung, fester Preis.",
+  "h1": "Renovierung in Hamburg",
+  "lead": "Die Wohnung ist leer, jetzt fehlen noch frische Wände. Hinnerk übernimmt nach der Räumung die Renovierung – damit Sie die Wohnung übergeben, vermieten oder verkaufen können.",
+  "sections": [
+   {
+    "h2": "Was zur Renovierung gehört",
+    "html": "<p>Nach einem Auszug geht es meist um Schönheitsreparaturen. Was bei Ihnen dazugehört, legen wir bei der kostenlosen Besichtigung fest.</p><ul><li><b>Streichen:</b> Wände und Decken in hellen, neutralen Farben.</li><li><b>Spachteln:</b> Dübel- und Nagellöcher schließen, kleine Risse ausbessern.</li><li><b>Tapeten und Böden:</b> alte Tapeten und Teppichböden entfernen und entsorgen, siehe <a href=\"tapeten-teppich-entfernen-hamburg.html\">Tapeten und Teppich entfernen</a>.</li></ul>"
+   },
+   {
+    "h2": "Räumen, renovieren, reinigen – aus einer Hand",
+    "html": "<p>Räumung, Renovierung und <a href=\"endreinigung-hamburg.html\">Endreinigung</a> können Sie zusammen beauftragen. Dann gibt es einen Ansprechpartner, einen Zeitplan und einen festen Gesamtpreis. Das spart vor allem Erben und Vermietern Fahrten und Absprachen.</p>"
+   },
+   {
+    "h2": "Muss ich beim Auszug überhaupt renovieren?",
+    "html": "<p>Das hängt vom Mietvertrag ab. Viele Klauseln zu Schönheitsreparaturen sind nach Urteilen des Bundesgerichtshofs unwirksam, zum Beispiel solche mit starren Fristen. Bevor Sie renovieren lassen, lohnt ein Blick in den Vertrag – bei Unsicherheit hilft ein Mieterverein.</p>"
+   },
+   {
+    "h2": "Was wir nicht machen",
+    "html": "<p>Arbeiten an Strom-, Gas- und Wasserleitungen gehören zu einem eingetragenen Fachbetrieb. Das gilt auch für größeren Schimmelbefall. Sagen Sie uns bei der Besichtigung, was ansteht – dann wissen Sie, was wir übernehmen.</p>"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Was kostet eine Renovierung nach dem Auszug?",
+    "a": "Das hängt vom Umfang ab. Darum sehen wir uns alles kostenlos an und nennen Ihnen danach einen festen Preis."
+   },
+   {
+    "q": "Kann ich Räumung und Renovierung zusammen beauftragen?",
+    "a": "Ja. Dann haben Sie einen Ansprechpartner und einen festen Gesamtpreis für alles."
+   },
+   {
+    "q": "Machen Sie auch Elektro- oder Sanitärarbeiten?",
+    "a": "Nein. Dafür brauchen Sie einen eingetragenen Fachbetrieb."
+   }
+  ],
+  "quellen": []
+ },
+ {
+  "slug": "grundreinigung-hamburg",
+  "name": "Grundreinigung",
+  "title": "Grundreinigung in Hamburg ✓ Wohnung & Haus ✓ Festpreis | Hinnerk",
+  "description": "Grundreinigung in Hamburg: gründliche Reinigung von Wohnung oder Haus, zum Beispiel nach einer Messie-Räumung, nach der Renovierung oder vor dem Einzug. Fester Preis.",
+  "h1": "Grundreinigung in Hamburg",
+  "lead": "Manchmal reicht Wischen nicht. Bei einer Grundreinigung wird die Wohnung von oben bis unten sauber gemacht – auch dort, wo sonst niemand hinkommt.",
+  "sections": [
+   {
+    "h2": "Grundreinigung oder Endreinigung?",
+    "html": "<p>Eine <a href=\"endreinigung-hamburg.html\">Endreinigung</a> macht eine leere Wohnung für die Übergabe sauber. Eine Grundreinigung geht tiefer: für Räume, die lange nicht richtig gereinigt wurden – etwa nach einer <a href=\"messie-wohnung-raeumen-hamburg.html\">Messie-Räumung</a>, nach einer Renovierung oder bevor jemand neu einzieht.</p>"
+   },
+   {
+    "h2": "Was gereinigt wird",
+    "html": "<ul><li><b>Böden:</b> gründlich, auch in Ecken und unter Heizkörpern.</li><li><b>Küche:</b> Schränke innen und außen, Fliesen, Spüle, Herd und Backofen.</li><li><b>Bad:</b> Kalk an Armaturen und Fliesen, WC, Dusche und Wanne.</li><li><b>Fenster und Türen:</b> Scheiben, Rahmen, Fensterbänke, Türen und Zargen.</li><li><b>Details:</b> Heizkörper, Lichtschalter, Steckdosen und Fußleisten.</li></ul><p>Was genau dazugehört, legen wir bei der kostenlosen Besichtigung fest.</p>"
+   },
+   {
+    "h2": "Wo die Grenze ist",
+    "html": "<p>Desinfektion nach einem Leichenfund, Schädlingsbekämpfung und Schimmelsanierung gehören nicht zu einer Grundreinigung. Dafür sind Fachbetriebe zuständig.</p>"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Was kostet eine Grundreinigung?",
+    "a": "Das hängt vom Umfang ab. Darum sehen wir uns alles kostenlos an und nennen Ihnen danach einen festen Preis."
+   },
+   {
+    "q": "Kann ich Räumung und Grundreinigung zusammen buchen?",
+    "a": "Ja. Erst wird geräumt, danach gereinigt – mit einem festen Gesamtpreis."
+   },
+   {
+    "q": "Müssen die Räume vorher leer sein?",
+    "a": "Am besten ja, leere Räume lassen sich gründlich reinigen. Muss vorher geräumt werden, übernehmen wir das gleich mit."
+   }
+  ],
+  "quellen": []
+ },
+ {
+  "slug": "rueckbau-demontage-hamburg",
+  "name": "Rückbau & Demontage",
+  "title": "Rückbau & Demontage in Hamburg ✓ Küche, Einbauten ✓ Festpreis | Hinnerk",
+  "description": "Küche abbauen, Einbauschrank raus, Möbel zerlegen, Böden entfernen: Rückbau und Demontage in Hamburg mit Abtransport und Entsorgung. Kostenlose Besichtigung, fester Preis.",
+  "h1": "Rückbau und Demontage in Hamburg",
+  "lead": "Nicht alles lässt sich einfach heraustragen. Einbauküche, Einbauschrank oder Hochbett müssen erst abgebaut werden. Hinnerk baut ab, trägt raus und entsorgt alles getrennt.",
+  "sections": [
+   {
+    "h2": "Was wir abbauen",
+    "html": "<ul><li><b>Einbauküchen:</b> Schränke, Arbeitsplatten und Geräte. Strom- und Wasseranschlüsse sollte vorher ein Fachbetrieb trennen.</li><li><b>Einbauschränke und Regale:</b> auch solche, die an der Wand verschraubt sind.</li><li><b>Große Möbel:</b> Schrankwände, Betten, Hochbetten und Tische, die nicht durch Tür oder Treppenhaus passen.</li><li><b>Böden und Wände:</b> Teppich, Laminat und Tapeten, siehe <a href=\"tapeten-teppich-entfernen-hamburg.html\">Tapeten und Teppich entfernen</a>.</li><li><b>Leichte Einbauten:</b> Verkleidungen und Abtrennungen aus Holz oder Gipskarton.</li></ul>"
+   },
+   {
+    "h2": "Getrennt entsorgt",
+    "html": "<p>Was beim Rückbau anfällt, entsorgen wir getrennt: Holz als Altholz, Metall als Schrott, Elektrogeräte über die Recyclinghöfe der Stadtreinigung, Fliesen und Steine als Bauschutt. Mehr dazu im Ratgeber <a href=\"bauschutt-entsorgen-hamburg.html\">Bauschutt entsorgen</a>.</p>"
+   },
+   {
+    "h2": "Größere Rückbauten",
+    "html": "<p>Geht es um mehr – Wände herausnehmen, Entkernung oder Abriss –, übernimmt das unser Partner <a href=\"https://ta-abriss-hamburg.de/\">T&amp;A Abriss &amp; Rückbau</a>. Asbest und andere Schadstoffe gehören ausschließlich zu zugelassenen Fachbetrieben.</p>"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Bauen Sie auch Einbauküchen ab?",
+    "a": "Ja. Schränke, Arbeitsplatten und Geräte bauen wir ab, tragen sie raus und entsorgen sie getrennt. Strom- und Wasseranschlüsse sollte vorher ein Fachbetrieb trennen."
+   },
+   {
+    "q": "Was kostet eine Demontage?",
+    "a": "Das hängt vom Umfang ab. Darum sehen wir uns alles kostenlos an und nennen Ihnen danach einen festen Preis."
+   },
+   {
+    "q": "Nehmen Sie auch Wände heraus?",
+    "a": "Größere Rückbauten wie Wände oder eine Entkernung übernimmt unser Partner T&A Abriss & Rückbau."
+   },
+   {
+    "q": "Entfernen Sie Asbest?",
+    "a": "Nein. Asbest dürfen nur zugelassene Fachbetriebe entfernen."
+   }
+  ],
+  "quellen": []
+ },
+ {
+  "slug": "schwermuell-abholen-hamburg",
+  "name": "Schwermüll abholen",
+  "title": "Schwermüll abholen in Hamburg ✓ Bauschutt, Fliesen, Steine ✓ Festpreis | Hinnerk",
+  "description": "Schwermüll in Hamburg abholen lassen: Bauschutt, Fliesen, Steine, Beton und Erde – wir tragen, laden und entsorgen. Kostenlose Besichtigung, fester Preis.",
+  "h1": "Schwermüll abholen in Hamburg",
+  "lead": "Bauschutt, Fliesen oder Gehwegplatten sind schwer und passen in keine Tonne. Hinnerk holt Schwermüll ab, trägt ihn aus Keller, Wohnung oder Garten und entsorgt ihn richtig.",
+  "sections": [
+   {
+    "h2": "Was ist Schwermüll?",
+    "html": "<p>Gemeint ist meist mineralischer Abfall: Bauschutt, Fliesen, Ziegel, Steine, Beton, Putz, Gehwegplatten und Erde. Er fällt bei Renovierungen, beim Umbau von Bad oder Küche und bei Gartenarbeiten an – und wiegt schnell mehr, als man denkt.</p>"
+   },
+   {
+    "h2": "Selbst wegbringen oder abholen lassen?",
+    "html": "<p>Kleine Mengen bis 0,5 m³ nehmen die Recyclinghöfe der Stadtreinigung gegen Gebühr an. Für mehr gibt es den MAXI BAG der Stadtreinigung, für große Mengen einen Container. Alle Wege mit Preisen stehen im Ratgeber <a href=\"bauschutt-entsorgen-hamburg.html\">Bauschutt entsorgen in Hamburg</a>.</p><p>Wir lohnen uns, wenn Sie nicht selbst schleppen wollen: Wir tragen den Schutt aus Keller, Obergeschoss oder Hinterhof, laden ihn und bringen ihn zur Entsorgung.</p>"
+   },
+   {
+    "h2": "Was wir nicht mitnehmen",
+    "html": "<p>Asbest, Teerpappe, Mineralwolle und andere Schadstoffe gehören zu zugelassenen Fachbetrieben. Sagen Sie uns vorher, was alles dabei ist – das sehen wir uns bei der Besichtigung an.</p>"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Was kostet die Abholung von Schwermüll?",
+    "a": "Das hängt von Menge und Weg ab. Schicken Sie uns ein Foto, dann bekommen Sie eine erste Einschätzung – den festen Preis nennen wir vor Beginn."
+   },
+   {
+    "q": "Muss ich den Schutt vorher in Säcke füllen?",
+    "a": "Das hilft, ist aber nicht nötig. Das Einsacken und Tragen können wir übernehmen."
+   },
+   {
+    "q": "Nehmen Sie auch Erde und Steine aus dem Garten mit?",
+    "a": "Ja. Ist die Erde mit Bauschutt, Wurzeln oder anderem gemischt, sagen Sie es uns bitte vorher."
+   },
+   {
+    "q": "Nehmen Sie Asbest mit?",
+    "a": "Nein. Asbest dürfen nur zugelassene Fachbetriebe entfernen und entsorgen."
+   }
+  ],
+  "quellen": []
+ },
+ {
+  "slug": "moebeltaxi-hamburg",
+  "name": "Möbeltaxi & Transporte",
+  "title": "Möbeltaxi Hamburg ✓ Möbel transportieren ✓ mit Tragen | Hinnerk",
+  "description": "Möbeltaxi in Hamburg: einzelne Möbel, Kleinanzeigen-Käufe oder ein Kleintransport – wir holen ab, tragen und liefern. Fester Preis vorher.",
+  "h1": "Möbeltaxi und Transporte in Hamburg",
+  "lead": "Ein Sofa von Kleinanzeigen, ein Schrank zur Tochter, ein paar Kartons ins Lager: Dafür braucht es keinen ganzen Umzug. Hinnerk holt ab, trägt und bringt es hin.",
+  "sections": [
+   {
+    "h2": "Wofür das Möbeltaxi da ist",
+    "html": "<ul><li><b>Zu groß fürs Auto:</b> Möbel von Kleinanzeigen, aus dem Möbelhaus oder vom Flohmarkt abholen.</li><li><b>Einzelne Stücke umziehen:</b> ein Schrank, ein Bett oder eine Waschmaschine von einer Wohnung in die andere.</li><li><b>Ins Lager:</b> Möbel und Kartons zur <a href=\"einlagerung-hamburg.html\">Einlagerung</a> bringen.</li><li><b>Spenden:</b> gut erhaltene Möbel zu einer Annahmestelle fahren, siehe <a href=\"moebel-spenden-hamburg.html\">Möbel spenden in Hamburg</a>.</li></ul>"
+   },
+   {
+    "h2": "Tragen inklusive",
+    "html": "<p>Wir tragen die Sachen aus der Wohnung, laden sie und tragen sie am Ziel wieder hinein – auch über Treppen. Für einen festen Preis sagen Sie uns Start, Ziel, Stockwerk und ob es einen Aufzug gibt. Ein Foto der Möbel hilft.</p>"
+   },
+   {
+    "h2": "Für mehr: Umzug",
+    "html": "<p>Soll ein ganzer Haushalt umziehen, ist ein <a href=\"umzug-hamburg.html\">Umzug</a> der richtige Weg – auf Wunsch misten wir vorher aus.</p>"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Was kostet ein Möbeltaxi in Hamburg?",
+    "a": "Das hängt von Strecke, Stockwerk und Menge ab. Schicken Sie uns Start, Ziel und ein Foto – dann nennen wir Ihnen einen festen Preis."
+   },
+   {
+    "q": "Fahren Sie auch ins Umland?",
+    "a": "Ja, auch ins Hamburger Umland."
+   },
+   {
+    "q": "Bauen Sie Möbel auch ab?",
+    "a": "Ja. Passt ein Möbelstück nicht durch Tür oder Treppenhaus, bauen wir es vorher ab."
+   }
+  ],
+  "quellen": []
  }
 ]

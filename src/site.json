@@ -31,6 +31,10 @@
   "versprechen": [
     "Kostenlose Besichtigung",
     "Festpreis vor Beginn",
+    "Vollversichert (Betriebshaftpflicht)",
+    "Wertanrechnung",
+    "Rückmeldung meist in unter 2 Stunden",
+    "Auch am Wochenende ohne Aufpreis",
     "Entsorgung über die Recyclinghöfe der Stadtreinigung"
   ],
   "zu_bestaetigen": [
@@ -132,6 +136,36 @@
       "name": "Einlagerung",
       "kurz": "Möbel und Hausrat werden eingelagert, bis klar ist, wohin sie kommen – den Rest entsorgen wir.",
       "plakat": "Lager"
+    },
+    {
+      "slug": "renovierung-hamburg",
+      "name": "Renovierung",
+      "kurz": "Nach der Räumung: Wände streichen, Löcher spachteln, Tapeten und Böden raus.",
+      "plakat": "Renovierung"
+    },
+    {
+      "slug": "grundreinigung-hamburg",
+      "name": "Grundreinigung",
+      "kurz": "Gründliche Reinigung von oben bis unten – zum Beispiel nach einer Messie-Räumung.",
+      "plakat": "Grundreinigung"
+    },
+    {
+      "slug": "rueckbau-demontage-hamburg",
+      "name": "Rückbau & Demontage",
+      "kurz": "Einbauküche, Einbauschrank oder Hochbett abbauen, raustragen und entsorgen.",
+      "plakat": "Rückbau"
+    },
+    {
+      "slug": "schwermuell-abholen-hamburg",
+      "name": "Schwermüll abholen",
+      "kurz": "Bauschutt, Fliesen, Steine und Erde – wir tragen, laden und entsorgen.",
+      "plakat": "Schwermüll"
+    },
+    {
+      "slug": "moebeltaxi-hamburg",
+      "name": "Möbeltaxi & Transporte",
+      "kurz": "Einzelne Möbel oder Kleintransporte in Hamburg – mit Tragen.",
+      "plakat": "Möbeltaxi"
     }
   ],
   "profile": [

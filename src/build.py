@@ -41,14 +41,19 @@ L_FOTO = {"hausaufloesung-hamburg": "hero", "dachboden-entruempeln-hamburg": "sp
           "keller-entruempeln-hamburg": "keller", "nachlassaufloesung-hamburg": "nachlass",
           "messie-wohnung-raeumen-hamburg": "messie", "bueroaufloesung-hamburg": "buero",
           "sperrmuell-abholen-hamburg": "sperrmuell", "tapeten-teppich-entfernen-hamburg": "hero", "endreinigung-hamburg": "wohnung",
-          "umzug-hamburg": "transporter", "einlagerung-hamburg": "kartons"}
+          "umzug-hamburg": "transporter", "einlagerung-hamburg": "kartons",
+          "renovierung-hamburg": "wohnung", "grundreinigung-hamburg": "hero", "rueckbau-demontage-hamburg": "kartons",
+          "schwermuell-abholen-hamburg": "sperrmuell", "moebeltaxi-hamburg": "transporter"}
 L_ICON = {"hausaufloesung-hamburg": "haus", "dachboden-entruempeln-hamburg": "dach", "garage-entruempeln-hamburg": "rad",
           "firmenaufloesung-hamburg": "kisten", "entruempelung-fuer-vermieter-hamburg": "schluessel","haushaltsaufloesung-hamburg": "lampe", "wohnungsaufloesung-hamburg": "haus",
           "keller-entruempeln-hamburg": "treppe", "nachlassaufloesung-hamburg": "rahmen",
           "messie-wohnung-raeumen-hamburg": "kisten", "bueroaufloesung-hamburg": "koffer",
           "sperrmuell-abholen-hamburg": "sofa", "tapeten-teppich-entfernen-hamburg": "rolle", "endreinigung-hamburg": "besen",
-          "umzug-hamburg": "kisten", "einlagerung-hamburg": "koffer"}
-ZUSATZ = {"tapeten-teppich-entfernen-hamburg", "endreinigung-hamburg", "umzug-hamburg", "einlagerung-hamburg"}
+          "umzug-hamburg": "kisten", "einlagerung-hamburg": "koffer",
+          "renovierung-hamburg": "rolle", "grundreinigung-hamburg": "besen", "rueckbau-demontage-hamburg": "werkzeug",
+          "schwermuell-abholen-hamburg": "kisten", "moebeltaxi-hamburg": "lkw"}
+ZUSATZ = {"tapeten-teppich-entfernen-hamburg", "endreinigung-hamburg", "umzug-hamburg", "einlagerung-hamburg",
+          "renovierung-hamburg", "grundreinigung-hamburg", "rueckbau-demontage-hamburg", "schwermuell-abholen-hamburg", "moebeltaxi-hamburg"}
 # Talal (27.10.2026): alle 99 Stadtteile bei Google lassen. True = alle indexierbar.
 # False = nur KERN_ORTE indexierbar (Schutz gegen Googles Doorway-Regel, siehe Obsidian „Google-Leitfaden – was Google mag“).
 ALLE_ORTE_INDEXIEREN = True
@@ -143,6 +148,10 @@ ICONS = {
     "kalender": "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4",
     "post": "M3 5h18v14H3zM3 6l9 7 9-7",
     "besen": "M14 3l-4 10M6 13h8l2 8H4zM8 17v4M12 17v4",
+    "schild": "M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6zM9 12l2 2 4-4",
+    "uhr": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+    "werkzeug": "M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.6-.7-.7-2.6z",
+    "lkw": "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
     "telefon": "M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z",
 }
 
@@ -273,7 +282,8 @@ def head(title, desc, path, schema=None, robots="index,follow", preload=None):
 """
 
 
-VORTEILE_BAND = ["Kostenlose Besichtigung", "Festpreis vor Beginn", "In allen 99 Hamburger Stadtteilen", "Getrennte Entsorgung"]
+VORTEILE_BAND = ["Kostenlose Besichtigung", "Festpreis vor Beginn", "Vollversichert", "Wertanrechnung", "Rückmeldung meist in unter 2 Std.",
+                 "Auch am Wochenende ohne Aufpreis", "In allen 99 Hamburger Stadtteilen", "Getrennte Entsorgung"]
 
 
 def bar():
@@ -356,7 +366,11 @@ def vorteile(ab_preis=False):
     v = [("auge", "Kostenlose Besichtigung", "Hinnerk sieht sich alles vor Ort an. Das kostet nichts und verpflichtet zu nichts."),
          ("euro", f"Ab {PREISE[0][2]} €, fester Preis" if ab_preis else "Fester Preis vorher", "Sie kennen den Preis, bevor jemand eine Kiste anfasst."),
          ("kreis", "Getrennt entsorgt", "Sperrmüll, Holz, Metall und Elektrogeräte gehen getrennt zu den Recyclinghöfen."),
-         ("pin", "Ganz Hamburg", "In allen 99 Stadtteilen und im Umland unterwegs." if UMLAND else "In allen 99 Stadtteilen und 7 Bezirken unterwegs.")]
+         ("pin", "Ganz Hamburg", "In allen 99 Stadtteilen und im Umland unterwegs." if UMLAND else "In allen 99 Stadtteilen und 7 Bezirken unterwegs."),
+         ("schild", "Vollversichert", "Mit Betriebshaftpflicht – falls doch einmal etwas zu Bruch geht."),
+         ("euro", "Wertanrechnung", "Was noch Wert hat, rechnen wir an. Das senkt Ihren Festpreis."),
+         ("uhr", "Schnelle Rückmeldung", "Meist in unter 2 Stunden, Mo–Sa von 8 bis 20 Uhr."),
+         ("kalender", "Auch am Wochenende", "Termine auch am Wochenende – ohne Aufpreis.")]
     k = "".join(f'<li data-auf style="--d:{i * 70}ms"><span class="kreisicon">{icon(ic, 46)}</span><h3>{E(t)}</h3><p>{E(p)}</p></li>' for i, (ic, t, p) in enumerate(v))
     return f'<section class="abschnitt vorteile" aria-labelledby="vorteile-h"><h2 id="vorteile-h" class="sr">Was Sie bei Hinnerk bekommen</h2><ul>{k}</ul></section>\n'
 
@@ -507,13 +521,13 @@ def anfrage(seite, ort=""):
 <span class="kreisicon">{mascot(64)}</span>
 <h2 id="anfrage-h" data-auf>Erst ansehen, dann Festpreis.</h2>
 <p data-auf>Schreiben Sie kurz, was geräumt werden soll. Hinnerk meldet sich, besichtigt kostenlos und nennt Ihnen einen festen Preis.</p>
-<ul class="haken"><li>{HAKEN}Kostenlose Besichtigung</li><li>{HAKEN}Festpreis vor Beginn</li><li>{HAKEN}Getrennte Entsorgung</li></ul>
+<ul class="haken"><li>{HAKEN}Kostenlose Besichtigung</li><li>{HAKEN}Festpreis vor Beginn</li><li>{HAKEN}Vollversichert, mit Wertanrechnung</li><li>{HAKEN}Rückmeldung meist in unter 2 Stunden</li></ul>
 <p class="ansprech"><span>Ihr Ansprechpartner</span><b>{E(F['inhaber'])}</b>Inhaber{(' · erreichbar ' + E(F['erreichbar']['text'])) if F.get('erreichbar') else ''}</p>
 <p class="klein">{('Telefon: ' + tel_link() + '<br>') if F['telefon'] else ''}E-Mail: <a href="mailto:{F['email']}">{F['email']}</a></p>
 {_wa_box() if F.get("whatsapp") else ""}
 </div>
 <form id="anfrage-form" data-mail="{F['email']}" data-seite="{E(seite)}">
-<label>Was soll geräumt werden?<select name="was"><option>Ganze Wohnung</option><option>Ganzes Haus</option><option>Haushaltsauflösung</option><option>Nachlass</option><option>Messie-Wohnung</option><option>Büro</option><option>Laden, Lager oder Werkstatt</option><option>Keller</option><option>Dachboden</option><option>Garage oder Schuppen</option><option>Sperrmüll</option><option>Tapeten oder Teppich entfernen</option><option>Endreinigung</option><option>Umzug</option><option>Einlagerung</option></select></label>
+<label>Was soll geräumt werden?<select name="was"><option>Ganze Wohnung</option><option>Ganzes Haus</option><option>Haushaltsauflösung</option><option>Nachlass</option><option>Messie-Wohnung</option><option>Büro</option><option>Laden, Lager oder Werkstatt</option><option>Keller</option><option>Dachboden</option><option>Garage oder Schuppen</option><option>Sperrmüll</option><option>Tapeten oder Teppich entfernen</option><option>Endreinigung</option><option>Umzug</option><option>Einlagerung</option><option>Renovierung</option><option>Grundreinigung</option><option>Rückbau oder Demontage</option><option>Schwermüll (Bauschutt, Steine)</option><option>Möbeltaxi oder Transport</option></select></label>
 <label>Ort oder Stadtteil<input name="ort" value="{E(ort)}" autocomplete="address-level2"></label>
 <label>Wunschtermin<input name="termin" placeholder="z. B. Ende November"></label>
 <label class="breit">Kurze Beschreibung<textarea name="nachricht" placeholder="Wie viele Zimmer? Welches Stockwerk? Gibt es einen Aufzug?"></textarea></label>
@@ -575,7 +589,7 @@ def seitenkasten(titel, knopf, preis_ab=None):
     preis = (f'<p class="kasten-preis">{"ab " + f"{preis_ab:,}".replace(",", ".") + " € · " if preis_ab else ""}<a href="preise.html#rechner">Preise &amp; Kostenrechner</a></p>')
     return f"""<aside class="kasten" aria-label="Kostenlose Besichtigung">
 <p class="kasten-titel">{E(titel)}</p>{preis}
-<ul class="haken"><li>{HAKEN}Besichtigung kostenlos</li><li>{HAKEN}Festpreis vor Beginn</li><li>{HAKEN}Getrennte Entsorgung</li></ul>
+<ul class="haken"><li>{HAKEN}Besichtigung kostenlos</li><li>{HAKEN}Festpreis vor Beginn</li><li>{HAKEN}Vollversichert</li><li>{HAKEN}Wertanrechnung</li></ul>
 <a class="knopf breit" href="#anfrage">{E(knopf)}</a>
 <p class="klein">{('oder anrufen: ' + tel_link() + '<br>') if F['telefon'] else ''}oder per E-Mail: <a href="mailto:{F['email']}">{F['email']}</a></p>
 </aside>"""
@@ -599,7 +613,10 @@ START_FAQ = [
     {"q": "Brauche ich eine Halteverbotszone?", "a": "Ob vor dem Haus genug Platz für den Wagen ist, sehen wir bei der Besichtigung. Ist eine Halteverbotszone nötig, stellen Sie den Antrag selbst über den Hamburg-Service – laut Stadt spätestens 14 Tage vor dem Termin."},
     {"q": "Woran erkenne ich eine seriöse Entrümpelungsfirma?", "a": "An einem vollständigen Impressum, einer Besichtigung vor dem Preis und einem festen Gesamtpreis. Vorsicht bei niedrigen Kubikmeterpreisen am Telefon und bei plötzlichen Aufschlägen vor Ort. Mehr im Ratgeber „Seriöse Entrümpelungsfirma erkennen“."},
     {"q": "Kann ich die Entrümpelung von der Steuer absetzen?", "a": "Teilweise. Die Arbeitskosten einer Entrümpelung im eigenen Haushalt können als haushaltsnahe Dienstleistung nach § 35a EStG zählen: Die Einkommensteuer sinkt um 20 % dieser Kosten, höchstens um 4.000 € im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen – Barzahlung zählt nicht. Mehr dazu im Ratgeber „Entrümpelung steuerlich absetzen“."},
-    {"q": "Was passiert mit gut erhaltenen Möbeln?", "a": "Was noch gut ist, können Sie vor der Räumung verschenken oder spenden – Anlaufstellen stehen im Ratgeber „Möbel spenden in Hamburg“. Was danach übrig bleibt, nehmen wir mit und entsorgen es getrennt."},
+    {"q": "Was passiert mit gut erhaltenen Möbeln?", "a": "Was noch Wert hat, rechnen wir an – das senkt Ihren Festpreis. Was angerechnet wird, besprechen wir bei der Besichtigung. Sie können gut Erhaltenes auch vorher verschenken oder spenden, Anlaufstellen stehen im Ratgeber „Möbel spenden in Hamburg“. Was danach übrig bleibt, nehmen wir mit und entsorgen es getrennt."},
+    {"q": "Sind Sie versichert?", "a": "Ja, Hinnerk ist vollversichert mit einer Betriebshaftpflicht. Geht beim Räumen doch einmal etwas zu Bruch, etwa im Treppenhaus, ist das abgedeckt."},
+    {"q": "Wie schnell melden Sie sich?", "a": "Meist in unter 2 Stunden – Montag bis Samstag von 8 bis 20 Uhr. Am schnellsten geht es per Telefon oder WhatsApp."},
+    {"q": "Räumen Sie auch am Wochenende?", "a": "Ja, Termine sind auch am Wochenende möglich – ohne Aufpreis."},
     {"q": "Was passiert mit Dokumenten und Fotos?", "a": "Wichtige Papiere nehmen Sie am besten vorher an sich. Was wir beim Räumen finden und wichtig aussieht, legen wir für Sie zur Seite."},
 ]
 
