@@ -512,14 +512,6 @@
    {
     "titel": "Gesetze im Internet: § 35a EStG",
     "url": "https://www.gesetze-im-internet.de/estg/__35a.html"
-   },
-   {
-    "titel": "FIM-Portal (Bund): Haushaltsnahe Dienstleistungen steuerlich berücksichtigen",
-    "url": "https://www.fimportal.de/api/v0/leistung-stammtexte/L100009/6000304-99102008000000/pvog/de/pdf"
-   },
-   {
-    "titel": "FIM-Portal (Bund): Handwerkerleistungen, steuerliche Berücksichtigung",
-    "url": "https://www.fimportal.de/api/v0/leistung-stammtexte/L100009/6000054-99102008000000/pvog/de/pdf"
    }
   ]
  },
@@ -622,10 +614,6 @@
    {
     "titel": "hamburg.de (BUKEA): Problemstoffe richtig entsorgen",
     "url": "https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/abfall-entsorgung/siedlungsabfaelle/problemstoffe-159990"
-   },
-   {
-    "titel": "FIM-Portal (Hamburg): Entsorgung von Problemstoffen",
-    "url": "https://www.fimportal.de/api/v0/xzufi-services/S100002/S1000020010000011685/de/pdf"
    }
   ]
  },
