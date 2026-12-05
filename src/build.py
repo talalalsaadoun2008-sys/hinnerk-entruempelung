@@ -439,7 +439,7 @@ def dinge():
 """
 
 
-ABLAUF = [("post", "Anfrage", "Sie schreiben kurz, was raus soll: Wohnung, Haus, Keller oder ein paar Möbel. Ein Foto hilft, ist aber kein Muss."),
+ABLAUF = [("post", "Anfrage", "Sie schreiben kurz, was raus soll: Wohnung, Haus, Keller oder ein paar Möbel. Ein Foto hilft, ist aber kein Muss" + (" – am schnellsten per WhatsApp." if F.get("whatsapp") else ".")),
           ("auge", "Besichtigung", "Hinnerk kommt vorbei und sieht sich Räume, Treppen und den Weg zum Wagen an. Kostenlos und unverbindlich."),
           ("euro", "Festpreis", "Sie bekommen einen festen Preis, bevor wir anfangen. Was wir gesehen haben, ist darin enthalten."),
           ("kisten", "Räumung", "Am vereinbarten Tag räumen wir. Was Sie behalten möchten, bleibt stehen – vorher klar abgesprochen."),
