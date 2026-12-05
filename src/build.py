@@ -62,9 +62,9 @@ BEZIRKE_INDEXIEREN = False
 KERN_ORTE = ["Altona-Altstadt", "Altona-Nord", "Ottensen", "Bahrenfeld", "Sternschanze", "St. Pauli", "Eimsbüttel", "Eppendorf",
              "Winterhude", "Barmbek-Nord", "Wandsbek", "Rahlstedt", "Blankenese", "Harburg", "Bergedorf"]
 # Ab-Preis je Leistung (aus PREISE, siehe preise()). None = nur Link zum Rechner.
-L_PREIS = {"keller-entruempeln-hamburg": 290, "dachboden-entruempeln-hamburg": 290, "garage-entruempeln-hamburg": 290,
-           "wohnungsaufloesung-hamburg": 690, "haushaltsaufloesung-hamburg": 690, "nachlassaufloesung-hamburg": 690,
-           "hausaufloesung-hamburg": 2490, "messie-wohnung-raeumen-hamburg": 1890, "sperrmuell-abholen-hamburg": 129}
+L_PREIS = {"keller-entruempeln-hamburg": 190, "dachboden-entruempeln-hamburg": 190, "garage-entruempeln-hamburg": 190,
+           "wohnungsaufloesung-hamburg": 300, "haushaltsaufloesung-hamburg": 300, "nachlassaufloesung-hamburg": 300,
+           "hausaufloesung-hamburg": 1000, "messie-wohnung-raeumen-hamburg": 790, "sperrmuell-abholen-hamburg": 129}
 ORT_FOTOS = ["hero", "wohnung", "kartons", "haushalt", "transporter", "speicher"]
 
 
@@ -635,7 +635,7 @@ def write(path, text):
 
 
 START_FAQ = [
-    {"q": "Was kostet eine Entrümpelung in Hamburg?", "a": "Das hängt davon ab, wie viel raus muss, in welchem Stockwerk und wie weit der Weg zum Wagen ist. Darum besichtigt Hinnerk kostenlos und nennt Ihnen danach einen festen Preis. Zur Orientierung: Keller ab 290 €, 1-Zimmer-Wohnung ab 690 €, Haus ab 2.490 € – alle Richtpreise und einen Kostenrechner finden Sie auf der Seite Preise."},
+    {"q": "Was kostet eine Entrümpelung in Hamburg?", "a": "Das hängt davon ab, wie viel raus muss, in welchem Stockwerk und wie weit der Weg zum Wagen ist. Darum besichtigt Hinnerk kostenlos und nennt Ihnen danach einen festen Preis. Zur Orientierung: Keller ab 190 €, 1-Zimmer-Wohnung ab 300 €, Haus ab 1.000 € – alle Richtpreise und einen Kostenrechner finden Sie auf der Seite Preise."},
     {"q": "Ist die Besichtigung kostenlos?", "a": "Ja, kostenlos und unverbindlich. Hinnerk sieht sich die Räume, die Treppen und den Weg zum Wagen an und nennt Ihnen danach einen festen Preis. Ob Sie den Auftrag geben, entscheiden Sie danach in Ruhe."},
     {"q": "Was ist im Festpreis enthalten?", "a": "Die Arbeit, der Transport und die getrennte Entsorgung der Sachen – auch Kellerabteil oder Bodenraum, wenn Sie uns vorher sagen, dass sie dazugehören. Was vereinbart ist, gilt, ohne Aufschläge vor Ort. Streichen und Reparaturen gehören nicht zur Räumung."},
     {"q": "Muss ich vorher aufräumen oder etwas vorsortieren?", "a": "Nein. Wichtig ist nur, dass klar ist, was bleiben soll – das besprechen wir bei der Besichtigung. Wichtige Papiere und Wertsachen nehmen Sie am besten vorher an sich."},
@@ -702,7 +702,7 @@ def ratgeberseite(r):
 <p class="hinweis-start">Sie möchten das nicht selbst erledigen? Hinnerk übernimmt die <a href="./">Entrümpelung in Hamburg</a>: kostenlose Besichtigung, danach ein fester Preis.</p>
 <p class="stand">Stand: {date.today().strftime('%m/%Y')}</p>
 {quellen}
-</article>{seitenkasten('Kostenlose Besichtigung', 'Besichtigung anfragen', 290 if 'kost' in r['slug'] else None)}</div>
+</article>{seitenkasten('Kostenlose Besichtigung', 'Besichtigung anfragen', 190 if 'kost' in r['slug'] else None)}</div>
 </section>
 """
     page += kontakt_karte(r["frage"])
@@ -769,17 +769,17 @@ def kontakt():
 
 
 # Richtpreise (Talal 28.10.2026: „Mach, was du denkst“ – Vorschlag am Hamburger Markt, von Talal freizugeben).
-PREISE = [("Keller, Dachboden oder Garage", "bis ca. 10 m²", 290),
-          ("1-Zimmer-Wohnung", "ca. 30–40 m²", 690),
-          ("2-Zimmer-Wohnung", "ca. 45–60 m²", 890),
-          ("3-Zimmer-Wohnung", "ca. 65–80 m²", 1290),
-          ("4-Zimmer-Wohnung", "ca. 85–100 m²", 1690),
-          ("Haus", "ab ca. 100 m²", 2490),
-          ("Messie-Wohnung", "je nach Füllgrad", 1890),
+PREISE = [("Keller, Dachboden oder Garage", "bis ca. 10 m²", 190),
+          ("1-Zimmer-Wohnung", "ca. 30–40 m²", 300),
+          ("2-Zimmer-Wohnung", "ca. 45–60 m²", 450),
+          ("3-Zimmer-Wohnung", "ca. 65–80 m²", 650),
+          ("4-Zimmer-Wohnung", "ca. 85–100 m²", 850),
+          ("Haus", "ab ca. 100 m²", 1000),
+          ("Messie-Wohnung", "je nach Füllgrad", 790),
           ("Sperrmüll-Abholung", "bis 2 m³, jeder weitere m³ 39 €", 129)]
 # Rechner: € pro m² Wohnfläche je Füllgrad, Aufschlag je Etage ohne Aufzug, Mindestpreis
-RECHNER = {"fuell": [("Wenig drin", 18), ("Normal möbliert", 26), ("Sehr voll", 38), ("Messie-Wohnung", 55)],
-           "etage_prozent": 5, "etage_max": 5, "extra_raum": 150, "minimum": 290, "spanne": 0.2}
+RECHNER = {"fuell": [("Wenig drin", 8), ("Normal möbliert", 11), ("Sehr voll", 16), ("Messie-Wohnung", 23)],
+           "etage_prozent": 5, "etage_max": 5, "extra_raum": 60, "minimum": 190, "spanne": 0.2}
 
 PREIS_FAQ = [
     {"q": "Ist der Preis aus dem Rechner verbindlich?", "a": "Nein. Der Rechner zeigt einen Richtwert. Verbindlich ist der Festpreis, den Sie nach der kostenlosen Besichtigung bekommen. Er ändert sich danach nicht."},
