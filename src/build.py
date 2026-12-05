@@ -700,15 +700,15 @@ def ratgeberseite(r):
 
 def ueber_uns():
     k, ld = krumen([("Startseite", "./"), ("Über Hinnerk", None)])
-    t = "Über Hinnerk – Entrümpelung aus Hamburg-Altona | Hinnerk"
-    d = "Wer hinter Hinnerk steht: ein Entrümpelungsbetrieb aus Hamburg-Altona. Unsere Grundsätze: kostenlose Besichtigung, fester Preis, getrennte Entsorgung, Diskretion."
+    t = f"Über Hinnerk – Entrümpelung aus Hamburg-{F['stadtteil']} | Hinnerk"
+    d = f"Wer hinter Hinnerk steht: ein Entrümpelungsbetrieb aus Hamburg-{F['stadtteil']}. Unsere Grundsätze: kostenlose Besichtigung, fester Preis, getrennte Entsorgung, Diskretion."
     schema = [ld, {"@type": "AboutPage", "url": BASE + "ueber-hinnerk.html", "name": t, "about": {"@id": BASE + "#firma"}}]
     page = head(t, d, "ueber-hinnerk.html", schema, preload="hero") + bar()
-    page += held("Moin, wir sind Hinnerk.", "Ein Entrümpelungsbetrieb aus Hamburg-Altona – für ganz Hamburg.", "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Über uns", klein=True)
+    page += held("Moin, wir sind Hinnerk.", f"Ein Entrümpelungsbetrieb aus Hamburg-{F['stadtteil']} – für ganz Hamburg.", "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Über uns", klein=True)
     page += f"""<section class="abschnitt" aria-label="Über Hinnerk">
 <div class="lesen"><div class="text">{k}
 <h2>Wer hinter Hinnerk steht</h2>
-<p>Hinnerk ist ein Entrümpelungsbetrieb aus Hamburg. Inhaber ist {E(F['inhaber'])}, unsere Anschrift ist {E(F['strasse'])}, {F['plz']} {E(F['ort'])}-Altona. Von hier aus räumen wir in allen sieben Bezirken und allen 99 Hamburger Stadtteilen.</p>
+<p>Hinnerk ist ein Entrümpelungsbetrieb aus Hamburg. Inhaber ist {E(F['inhaber'])}, unsere Anschrift ist {E(F['strasse'])}, {F['plz']} {E(F['ort'])}-{E(F['stadtteil'])}. Von hier aus räumen wir in allen sieben Bezirken und allen 99 Hamburger Stadtteilen.</p>
 <h2>Warum „Hinnerk“?</h2>
 <p>Hinnerk ist Plattdeutsch für Heinrich – ein alter norddeutscher Name, so hamburgisch wie Speicher und Fleet. Der freundliche Kerl mit der Schiffermütze in unserem Logo ist unser Maskottchen.</p>
 <h2>Woran wir uns halten</h2>
@@ -838,7 +838,7 @@ def ratgeber_uebersicht():
 def llms_txt():
     zeilen = [f"# {F['name']}", "",
               f"> Entrümpelung, Haushaltsauflösung und Wohnungsauflösung in allen 99 Hamburger Stadtteilen. Erst kostenlose Besichtigung, dann ein fester Preis. Entsorgung getrennt über die Recyclinghöfe der Stadtreinigung Hamburg.", "",
-              f"Inhaber: {F['inhaber']}. Anschrift: {F['strasse']}, {F['plz']} {F['ort']} (Altona). E-Mail: {F['email']}." + (f" Telefon: {F['telefon']}." if F['telefon'] else ""),
+              f"Inhaber: {F['inhaber']}. Anschrift: {F['strasse']}, {F['plz']} {F['ort']} ({F['stadtteil']}). E-Mail: {F['email']}." + (f" Telefon: {F['telefon']}." if F['telefon'] else ""),
               "Einsatzgebiet: ganz Hamburg, alle 7 Bezirke (Hamburg-Mitte, Altona, Eimsbüttel, Hamburg-Nord, Wandsbek, Bergedorf, Harburg).",
               "Ablauf: Anfrage, kostenlose Besichtigung vor Ort, fester Preis vor Beginn, Räumung am vereinbarten Tag, getrennte Entsorgung.", "",
               "## Leistungen", ""]
@@ -890,7 +890,7 @@ def start_ratgeber():
 
 def startseite():
     t = f"Entrümpelung Hamburg ✓ Haushaltsauflösung ✓ ab {PREISE[0][2]} € | Hinnerk"
-    d = "Entrümpelung in Hamburg: Wohnung, Haus, Keller, Nachlass, Messie-Wohnung, Büro. ✓ Kostenlose Besichtigung ✓ Festpreis ✓ In allen 99 Stadtteilen. Hinnerk aus Altona."
+    d = "Entrümpelung in Hamburg: Wohnung, Haus, Keller, Nachlass, Messie-Wohnung, Büro. ✓ Kostenlose Besichtigung ✓ Festpreis ✓ In allen 99 Stadtteilen. Hinnerk aus " + F["stadtteil"] + "."
     page = head(t, d, "index.html", [faq_schema(START_FAQ), {"@type": "WebSite", "url": BASE, "name": "Hinnerk – Entrümpelung Hamburg", "inLanguage": "de"}], preload="hero")
     page += bar()
     page += held("Entrümpelung in Hamburg", "Wohnung, Haus, Keller oder Nachlass: Hinnerk besichtigt kostenlos und räumt zum festen Preis.",
