@@ -250,7 +250,26 @@ def firma_schema():
     return s
 
 
+def kurz_titel(t, grenze=62):
+    """Google schneidet Titel ab ca. 60 Zeichen ab – dann lieber den Marken-Anhang weglassen als das Keyword."""
+    if len(t) > grenze and t.endswith(" | Hinnerk"):
+        t = t[:-len(" | Hinnerk")]
+    return t
+
+
+def kurz_beschreibung(d, grenze=158):
+    """Beschreibung bis ca. 158 Zeichen: am letzten Satzende kürzen, sonst am letzten Wort mit …"""
+    if len(d) <= grenze:
+        return d
+    cut = d[:grenze]
+    ende = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if ende >= 90:
+        return cut[:ende + 1]
+    return cut[:cut.rfind(" ")].rstrip(" ,;:–-") + " …"
+
+
 def head(title, desc, path, schema=None, robots="index,follow", preload=None):
+    title, desc = kurz_titel(title), kurz_beschreibung(desc)
     graph = [firma_schema()] + (schema or [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     canon = BASE + ("" if path == "index.html" else path)
