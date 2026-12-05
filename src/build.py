@@ -615,7 +615,22 @@ def seitenkasten(titel, knopf, preis_ab=None):
 </aside>"""
 
 
+# Echtes Änderungsdatum je Seite (für Sitemap-lastmod und dateModified): ändert sich nur, wenn sich der Inhalt ändert.
+LASTMOD_DATEI = SRC / "lastmod.json"
+LASTMOD = json.loads(LASTMOD_DATEI.read_text(encoding="utf-8")) if LASTMOD_DATEI.exists() else {}
+SEITEN_DATUM = {}
+
+
+def stand(key, inhalt):
+    h = hashlib.md5(inhalt.encode("utf-8")).hexdigest()[:16]
+    if LASTMOD.get(key, {}).get("h") != h:
+        LASTMOD[key] = {"h": h, "d": HEUTE}
+    return LASTMOD[key]["d"]
+
+
 def write(path, text):
+    if path.endswith(".html"):
+        SEITEN_DATUM[path] = stand(path, re.sub(r'"dateModified": "[0-9-]+"', "", text))
     (OUT / path).write_text(text, encoding="utf-8")
 
 
@@ -671,7 +686,7 @@ def ratgeberseite(r):
     text_kurz = r["kurz"]
     schema = [ld, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": r["frage"],
               "acceptedAnswer": {"@type": "Answer", "text": text_kurz}}]},
-              {"@type": "Article", "headline": r["frage"], "inLanguage": "de", "dateModified": HEUTE,
+              {"@type": "Article", "headline": r["frage"], "inLanguage": "de", "dateModified": stand("ratgeber:" + r["slug"], json.dumps(r, sort_keys=True, ensure_ascii=False)),
                "author": {"@type": "Person", "name": F["inhaber"], "jobTitle": "Inhaber", "worksFor": {"@id": BASE + "#firma"}, "url": BASE + "ueber-hinnerk.html"},
                "publisher": {"@id": BASE + "#firma"}, "image": BASE + "img/" + FOTOS[r["foto"]]["datei"]}]
     page = head(r["title"], r["description"], r["slug"] + ".html", schema, preload=r["foto"]) + bar()
@@ -1196,7 +1211,7 @@ def rechtliches():
 
 
 def sitemap(pfade):
-    urls = "".join(f"<url><loc>{BASE}{'' if p == 'index.html' else p}</loc><lastmod>{HEUTE}</lastmod></url>" for p in pfade)
+    urls = "".join(f"<url><loc>{BASE}{'' if p == 'index.html' else p}</loc><lastmod>{SEITEN_DATUM.get(p, HEUTE)}</lastmod></url>" for p in pfade)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckAssistBot"]
@@ -1259,4 +1274,6 @@ if __name__ == "__main__":
     bewerten_seite()
     pfade = ["index.html"] + [l["slug"] + ".html" for l in LEIST] + ["preise.html", "ratgeber.html", "ueber-hinnerk.html", "kontakt.html"] + [r["slug"] + ".html" for r in RAT] + ["einsatzgebiet.html"] + [o["slug"] + ".html" for o in ORTE if ALLE_ORTE_INDEXIEREN or o["name"] in KERN_ORTE] + ([e["slug"] + ".html" for e in BZ] if BEZIRKE_INDEXIEREN else []) + [u["slug"] + ".html" for u in UMLAND]
     sitemap(pfade)
+    if OUT == ROOT:
+        LASTMOD_DATEI.write_text(json.dumps(LASTMOD, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Fertig: {len(pfade)} Seiten in der Sitemap, Ausgabe: {OUT}")
