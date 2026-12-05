@@ -17,7 +17,7 @@ UMLAND_NAMEN = ["Norderstedt", "Pinneberg", "Ahrensburg", "Wedel", "Elmshorn", "
 bz.namen.extend(UMLAND_NAMEN)
 bz.namen.sort(key=len, reverse=True)
 ROOT = bz.ROOT
-VERBOTEN = bz.VERBOTEN + ["Nr. 1", "N°1", "Nummer 1", "Minuten", "ab 290", "ab 690", "ab 129", "ab 1.890", "ab 2.490", "Hammer", "Gründung"]
+VERBOTEN = bz.VERBOTEN + ["Nr. 1", "N°1", "Nummer 1", "Minuten", "ab 190", "ab 300", "ab 129", "ab 790", "ab 1.000", "Hammer", "Gründung"]
 ERLAUBT = set(bz.ERLAUBT) | {Path(p).name for p in glob.glob(str(ROOT / "*.html"))}
 ORTSNAMEN = {o["name"] for o in bz.ORTE}
 
