@@ -313,7 +313,7 @@ def bar():
             if F["telefon"] else f'<a class="kopf-knopf" href="#anfrage" aria-label="Anfrage an Hinnerk">{icon("post", 22)}<span>Anfrage</span></a>')
     menue_tel = f'<a class="knopf knopf-gelb" href="tel:{F["telefon_link"]}">Anrufen: {F["telefon"]}</a>' if F["telefon"] else ""
     menue_leist = "".join(f'<a href="{l["slug"]}.html">{E(l["name"])}</a>' for l in LEIST)
-    return f"""<div class="laufband" aria-label="Unsere Versprechen"><div class="lauf">{band}{band.replace('<span>', '<span aria-hidden="true">')}</div></div>
+    return f"""<div class="laufband" role="region" aria-label="Unsere Versprechen"><div class="lauf">{band}{band.replace('<span>', '<span aria-hidden="true">')}</div></div>
 <header class="kopf">
 <details class="menue"><summary aria-label="Menü öffnen"><span></span><span></span><span></span></summary>
 <nav aria-label="Menü">{nav}<a href="ueber-hinnerk.html">Über Hinnerk</a><a href="kontakt.html">Kontakt</a><hr>{menue_leist}<a class="knopf" href="{mailto('Anfrage Entrümpelung', ANFRAGE_TEXT)}">Kostenlos anfragen</a>{menue_tel}</nav></details>
@@ -403,7 +403,7 @@ def leistungs_reihe(titel="Was Hinnerk räumt", ausser=None):
         karten.append(f'<li><a class="karte" href="{l["slug"]}.html">{foto(L_FOTO[l["slug"]], sizes="300px")}'
                       f'<span class="karte-text"><b>{E(l["name"])}</b><span>{E(l["kurz"])}</span><em>Mehr erfahren {PFEIL}</em></span></a></li>')
     return f"""<section class="abschnitt" id="leistungen" aria-labelledby="leist-h">
-<div class="kopfzeile"><h2 id="leist-h" data-auf>{E(titel)}</h2><div class="pfeile" aria-hidden="true"><button type="button" data-schieb="-1">‹</button><button type="button" data-schieb="1">›</button></div></div>
+<div class="kopfzeile"><h2 id="leist-h" data-auf>{E(titel)}</h2><div class="pfeile"><button type="button" data-schieb="-1" aria-label="Zurück blättern">‹</button><button type="button" data-schieb="1" aria-label="Weiter blättern">›</button></div></div>
 <ul class="reihe" data-reihe>{''.join(karten)}</ul>
 </section>
 """
@@ -451,7 +451,7 @@ def ablauf(titel, text):
                 for i, (ic, n, t) in enumerate(ABLAUF))
     return f"""<section class="abschnitt" id="ablauf" aria-labelledby="ablauf-h">
 <div class="ablauf-kopf"><div><p class="eyebrow">So läuft’s</p><h2 id="ablauf-h" data-auf>{E(titel)}</h2></div><p data-auf>{E(text)}</p></div>
-<ol class="schritte">{k}</ol>
+<ol class="schritte" tabindex="0" aria-label="Ablauf in Schritten">{k}</ol>
 </section>
 """
 
@@ -785,7 +785,7 @@ def preise():
     zeilen = "".join(f'<tr><th scope="row">{E(n)}<span class="klein-zeile">{E(z)}</span></th><td>ab {f"{p:,}".replace(",", ".")} €</td></tr>' for n, z, p in PREISE)
     fuell = "".join(f'<label class="fuell-wahl"><input type="radio" name="fuell" value="{w}"{" checked" if i == 1 else ""}><span>{E(n)}</span></label>' for i, (n, w) in enumerate(RECHNER["fuell"]))
     etagen = "".join(f'<option value="{i}">{"Erdgeschoss oder Aufzug" if i == 0 else f"{i}. Stock ohne Aufzug" if i < RECHNER["etage_max"] else f"{i}. Stock oder höher, ohne Aufzug"}</option>' for i in range(RECHNER["etage_max"] + 1))
-    page += f"""<section class="abschnitt" aria-label="Preise">
+    page += f"""<section class="abschnitt" aria-label="Richtpreise">
 <div class="lesen"><div class="text">{k}
 <h2>Richtpreise für Hamburg</h2>
 <p>Alle Preise inklusive Arbeit, Transport und Entsorgung. Es sind Ab-Preise: Was es bei Ihnen genau kostet, hängt vor allem von der Menge ab. Nach der kostenlosen Besichtigung nennen wir einen festen Preis.</p>
