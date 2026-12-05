@@ -1351,5 +1351,50 @@
     "url": "https://www.stadtreinigung.hamburg/entsorgung-recycling/recyclinghoefe/"
    }
   ]
+ },
+ {
+  "slug": "halteverbotszone-beantragen-hamburg",
+  "frage": "Wie beantrage ich eine Halteverbotszone in Hamburg?",
+  "kurz_titel": "Halteverbotszone beantragen",
+  "title": "Halteverbotszone in Hamburg beantragen: Frist & Kosten 2026",
+  "description": "Halteverbotszone für Umzug oder Entrümpelung in Hamburg: online beantragen, mindestens 14 Tage vorher, Schilder 4 Tage vorher, Gebühr 30 bis 200 €.",
+  "foto": "transporter",
+  "kurz": "In Hamburg beantragen Sie eine Halteverbotszone online über das Hamburg-Serviceportal – laut Stadt mindestens 14 Tage, bevor sie eingerichtet werden soll. Die Schilder müssen mindestens 4 Tage vor der Nutzung stehen. Die Gebühr liegt je nach Dauer und Umfang zwischen 30 und 200 €, dazu kommen die Kosten für die Schilder.",
+  "abschnitte": [
+   {
+    "h2": "Wann brauche ich eine Halteverbotszone?",
+    "html": "<p>Bei einer Entrümpelung oder einem Umzug muss der Wagen nah an den Hauseingang. In vielen Hamburger Straßen ist das schwierig, besonders in dicht beparkten Altbauvierteln. Jeder Meter mehr Tragestrecke kostet Zeit. Eine Halteverbotszone hält den Platz vor dem Haus für den Termin frei.</p><p>Ob Sie eine brauchen, sehen wir bei der kostenlosen Besichtigung. Oft reicht der Platz auch ohne.</p>"
+   },
+   {
+    "h2": "So beantragen Sie die Zone",
+    "html": "<ol><li><b>Online-Antrag stellen:</b> Den Hauptantrag nimmt die Stadt nur über ihren Online-Dienst an: <a href=\"https://serviceportal.hamburg.de/HamburgGateway/Service/Entry/SONNUSTR\">Sondernutzung im öffentlichen Raum beantragen</a>. Die zuständige Stelle ergibt sich aus der Adresse.</li><li><b>Frist einhalten:</b> mindestens 14 Tage vor der beabsichtigten Einrichtung.</li><li><b>Bescheid abwarten:</b> Wird der Antrag genehmigt, bekommen Sie eine straßenverkehrsrechtliche Anordnung, die festlegt, wie und wie lange beschildert wird.</li></ol><p>Voraussetzung ist ein berechtigtes Interesse – ein Umzug oder eine Räumung mit großem Wagen gehört dazu. Wird an zwei Adressen geladen oder entladen, braucht jede Adresse ihre eigene Zone.</p>"
+   },
+   {
+    "h2": "Schilder: mindestens 4 Tage vorher",
+    "html": "<p>Laut Stadt müssen die Verkehrsschilder mindestens 4 Tage vor der Nutzung der Zone stehen. Es dürfen nur Schilder nach der Straßenverkehrsordnung aufgestellt werden. Schilder bekommen Sie bei einem Schilderverleih, viele Anbieter stellen sie auch auf und holen sie wieder ab. Im Schadensfall kann die antragstellende Person haften.</p>"
+   },
+   {
+    "h2": "Was kostet eine Halteverbotszone?",
+    "html": "<p>Die Gebühr der Stadt liegt zwischen <b>30 und 200 €</b>. Sie richtet sich nach Dauer und Umfang der Erlaubnis. Dazu kommen die Kosten für das Ausleihen und Aufstellen der Schilder.</p>"
+   },
+   {
+    "h2": "Keine Kartons oder Stühle",
+    "html": "<p>Einen Parkplatz mit Leinen, Bändern, Kartons oder Stühlen freizuhalten, ist nicht erlaubt – darauf weist die Stadt ausdrücklich hin. Nur eine genehmigte Zone mit echten Schildern hält den Platz rechtssicher frei.</p>"
+   },
+   {
+    "h2": "Wie Hinnerk hilft",
+    "html": "<p>Bei der kostenlosen Besichtigung sehen wir uns an, wo der Wagen stehen kann und wie weit getragen werden muss. Ist eine Halteverbotszone sinnvoll, sagen wir es Ihnen früh genug, damit die 14 Tage Vorlauf reichen. Den Antrag stellen Sie selbst. Den Termin legen wir so, dass er zur genehmigten Zeit passt. Mehr zum Ablauf bei <a href=\"wohnungsaufloesung-hamburg.html\">Wohnungsauflösung</a> und <a href=\"umzug-hamburg.html\">Umzug</a>.</p>"
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Hamburg Service: Halteverbotszone beantragen",
+    "url": "https://www.hamburg.de/service/info/11263054/n0/"
+   },
+   {
+    "titel": "Hamburg Serviceportal: Sondernutzung im öffentlichen Raum beantragen",
+    "url": "https://serviceportal.hamburg.de/HamburgGateway/Service/Entry/SONNUSTR"
+   }
+  ]
  }
 ]
