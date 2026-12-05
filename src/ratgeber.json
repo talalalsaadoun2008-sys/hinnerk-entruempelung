@@ -153,7 +153,7 @@
   "abschnitte": [
    {
     "h2": "Wer ist zuständig?",
-    "html": "<ul><li><b>Mitbewohnende Angehörige:</b> Lebten Ehepartner, Lebenspartner oder Familienangehörige mit in der Wohnung, treten sie grundsätzlich in den Mietvertrag ein – außer sie widersprechen innerhalb eines Monats.</li><li><b>Erben:</b> Lebte der Verstorbene allein, geht der Mietvertrag auf die Erben über. Sie übernehmen Rechte und Pflichten, also auch Miete und Räumung.</li><li><b>Niemand will erben:</b> Wer das Erbe ausschlägt, muss die Wohnung nicht räumen. Gibt es keine Erben, bleibt die Räumung am Ende beim Vermieter.</li></ul><p>Der Vermieter darf die Wohnung nicht einfach selbst ausräumen. Solange die Erben nicht feststehen, kann er beim Nachlassgericht einen Nachlasspfleger beantragen. Mehr dazu im Ratgeber <a href=\"erbe-ausgeschlagen-wer-raeumt-wohnung.html\">Erbe ausgeschlagen – wer räumt die Wohnung?</a></p>"
+    "html": "<ul><li><b>Mitbewohnende Angehörige:</b> Lebten Ehepartner, Lebenspartner oder Familienangehörige mit in der Wohnung, treten sie grundsätzlich in den Mietvertrag ein – außer sie widersprechen innerhalb eines Monats.</li><li><b>Erben:</b> Lebte der Verstorbene allein, geht der Mietvertrag auf die Erben über. Sie übernehmen Rechte und Pflichten, also auch Miete und Räumung.</li><li><b>Niemand will erben:</b> Wer das Erbe ausschlägt, muss die Wohnung nicht räumen. Schlagen alle aus oder sind keine Erben bekannt, geht es über das Nachlassgericht weiter (siehe unten).</li></ul><p>Der Vermieter darf die Wohnung nicht einfach selbst ausräumen. Solange die Erben nicht feststehen, kann er beim Nachlassgericht einen Nachlasspfleger beantragen. Mehr dazu im Ratgeber <a href=\"erbe-ausgeschlagen-wer-raeumt-wohnung.html\">Erbe ausgeschlagen – wer räumt die Wohnung?</a></p>"
    },
    {
     "h2": "Welche Fristen gelten?",
@@ -162,6 +162,10 @@
    {
     "h2": "Wer bezahlt die Räumung?",
     "html": "<ul><li><b>Die Erben, aus dem Nachlass:</b> Räumungskosten, offene Miete und andere Schulden des Verstorbenen gehören zu den Nachlassverbindlichkeiten. Dafür haften die Erben (<a href=\"https://www.gesetze-im-internet.de/bgb/__1967.html\">§ 1967 BGB</a>).</li><li><b>Wer beauftragt, zahlt erst einmal:</b> Wer selbst eine Firma bestellt, ist deren Vertragspartner – auch wenn er am Ende gar nicht erbt.</li><li><b>Mehr Schulden als Vermögen?</b> Dann kommt eine Ausschlagung in Frage, oder die Haftung wird auf den Nachlass beschränkt. Räumen oder verkaufen Sie vorher nichts, das kann als Annahme des Erbes gelten. Lassen Sie sich dazu beraten.</li></ul><p>Für die Erbschaftsteuer können Erben für Bestattung und Abwicklung pauschal 15.000 € abziehen, ohne einzelne Belege (Erbfälle ab 2025). Ob Räumungskosten in Ihrem Fall extra zählen, klärt ein Steuerberater.</p>"
+   },
+   {
+    "h2": "Erbe ausgeschlagen oder keine Erben: Wer räumt?",
+    "html": "<ul><li><b>Frist:</b> Ausschlagen kann man innerhalb von sechs Wochen, nachdem man vom Erbe erfahren hat. Die Erklärung geht an das Nachlassgericht, also das Amtsgericht am letzten Wohnort des Verstorbenen (<a href=\"https://www.gesetze-im-internet.de/bgb/__1944.html\">§ 1944 BGB</a>).</li><li><b>Nach der Ausschlagung:</b> Sie werden nicht Mieter, müssen weder Miete zahlen noch räumen. Das Erbe geht an die Nächsten in der Erbfolge.</li><li><b>Bis dahin nichts mitnehmen:</b> Wer Möbel, Wertsachen oder Geld an sich nimmt, verkauft oder entsorgt, kann das Erbe damit annehmen. Auch nach der Ausschlagung dürfen Sie Nachlass nicht behalten oder verwerten. Unterlagen sichten und Schlüssel abgeben ist etwas anderes – im Zweifel vorher beraten lassen.</li><li><b>Alle schlagen aus:</b> Stellt das Nachlassgericht fest, dass es keine anderen Erben gibt, erbt am Ende der Staat.</li><li><b>Erben unbekannt:</b> Der Vermieter darf die Wohnung nicht einfach öffnen und leer räumen. Er beantragt beim Nachlassgericht einen Nachlasspfleger (<a href=\"https://www.gesetze-im-internet.de/bgb/__1961.html\">§ 1961 BGB</a>). Der kümmert sich um Kündigung und Räumung; bezahlt wird aus dem Nachlass.</li></ul><p>Räumen darf also nur, wer zuständig ist: der Erbe, der Nachlasspfleger oder der Vermieter mit dessen Zustimmung. Vermieter finden mehr dazu auf <a href=\"/entruempelung-fuer-vermieter-hamburg.html\">Entrümpelung für Vermieter</a>.</p>"
    },
    {
     "h2": "Was kostet die Räumung in Hamburg?",
@@ -204,6 +208,30 @@
    {
     "titel": "Rose & Partner: Kosten bei der Erbschaftsteuer absetzen (08/2026)",
     "url": "https://www.rosepartner.de/blog/kosten-bei-der-erbschaftsteuer-absetzen.html"
+   },
+   {
+    "titel": "Verbraucherzentrale NRW: Erbe ausschlagen – das müssen Sie wissen",
+    "url": "https://www.verbraucherzentrale.nrw/wissen/geld-versicherungen/kredit-schulden-insolvenz/erbe-ausschlagen-das-muessen-sie-wissen-32411"
+   },
+   {
+    "titel": "§ 1944 BGB – Ausschlagungsfrist",
+    "url": "https://www.gesetze-im-internet.de/bgb/__1944.html"
+   },
+   {
+    "titel": "§ 1961 BGB – Nachlasspflegschaft auf Antrag",
+    "url": "https://www.gesetze-im-internet.de/bgb/__1961.html"
+   },
+   {
+    "titel": "Haufe: Nachlasspflegschaft beim Tod des Mieters",
+    "url": "https://www.haufe.de/id/beitrag/nachlasspflegschaft-HI3268946.html"
+   },
+   {
+    "titel": "immowelt: Tod des Mieters – was passiert mit der Mietwohnung?",
+    "url": "https://www.immowelt.de/ratgeber/vermieten/mieter-stirbt"
+   },
+   {
+    "titel": "Kanzlei Herfurtner: Pflichten trotz Erbausschlagung",
+    "url": "https://kanzlei-herfurtner.de/pflichten-trotz-erbausschlagung/"
    }
   ]
  },
@@ -379,7 +407,7 @@
   "slug": "recyclinghof-hamburg-was-darf-hin",
   "frage": "Was darf man auf den Recyclinghof in Hamburg bringen?",
   "kurz_titel": "Recyclinghof Hamburg",
-  "title": "Recyclinghof Hamburg: Was darf hin, was kostet etwas? | Hinnerk",
+  "title": "Recyclinghof Hamburg: Was ist kostenlos, was kostet Gebühr? | Hinnerk",
   "description": "Was Hamburger Privathaushalte auf den 12 Recyclinghöfen kostenlos abgeben können, was Gebühren kostet und was gar nicht angenommen wird – nach Infos der Stadtreinigung 2026.",
   "foto": "kartons",
   "kurz": "Hamburger Privathaushalte können auf den 12 Recyclinghöfen der Stadtreinigung vieles kostenlos abgeben – in haushaltsüblicher Menge: Sperrmüll bis 2 m Länge, Altholz, Schrott, Elektrogeräte, Textilien, Grünabfälle, Altpapier und vieles mehr. Kfz-Teile, Gartenlauben und gemischte Baustellenabfälle werden nicht angenommen. Für Bauschutt gibt es Grenzen.",
