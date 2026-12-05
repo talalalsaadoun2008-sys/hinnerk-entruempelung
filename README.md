@@ -5,7 +5,8 @@ Website für hinnerk-entruempelung.de (statisches HTML, GitHub Pages).
 - Daten: `src/site.json` (Firma, Google-Bewertung, Kundenstimmen, Versprechen), `src/leistungen.json` (21 Leistungen), `src/ratgeber.json` (32 Ratgeber, je mit `quellen`), `src/stadtteile.json` (99 Hamburger Stadtteile, recherchiert mit Quellen), `src/bezirke/`, `src/umland/`
 - Bauen: `python3 src/build.py` (schreibt ins Hauptverzeichnis) oder `python3 src/build.py --out DIR` für eine Vorschau
 - Branch `main` = live (erst nach Freigabe durch Talal). Arbeiten auf Branch `vorschau`.
-- Branch `adresse-gerstenkamp`: fertiger Adresswechsel auf Gerstenkamp 1A, 22081 Hamburg (Barmbek-Süd) – nur nach Talals Ja übernehmen.
+- Adresse seit 05.12.2026: Gerstenkamp 1A, 22081 Hamburg (Barmbek-Süd), wie im Google-Profil (Talal: „die echte Adresse für alles“). Steht nur in `src/site.json`.
+- Preise seit 05.12.2026: Keller 190, 1-Zi 300, 2-Zi 450, 3-Zi 650, 4-Zi 850, Haus 1.000, Messie 790, Sperrmüll 129 €. Talal: „immer billige Preise“.
 - Schriften lokal (Figtree), keine Cookies, Formular öffnet E-Mail, WhatsApp-Knopf über `firma.whatsapp`.
 
 ## Wichtige Einstellungen
