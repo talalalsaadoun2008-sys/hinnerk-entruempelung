@@ -17,4 +17,5 @@ Website für hinnerk-entruempelung.de (statisches HTML, GitHub Pages).
 
 ## Nach dem Livegang
 - Geänderte Seiten per IndexNow melden (Schlüssel in `src/indexnow.key`) – geht an Bing, Yandex u. a.
-- Google Search Console: Konto noch klären (nicht im Hinnerk-Google-Konto).
+- Google Search Console: URL-Property `https://hinnerk-entruempelung.de/` liegt im Google-Konto authuser=0 (nicht im Hinnerk-Profil-Konto). Sitemap dort eingereicht. Indexierungs-Anträge: ca. 10 pro Tag, das Kontingent teilt sich das Konto mit anderen Projekten.
+- Stand 05.12.2026: 12 Seiten indexiert, 73 „Gecrawlt – nicht indexiert“, 71 „Gefunden – nicht indexiert“; 90 Tage: 20 Klicks, 1.140 Impressionen, Ø Position 52,7; externe Links: nur ta-abriss-hamburg.de (dort inzwischen entfernt).
