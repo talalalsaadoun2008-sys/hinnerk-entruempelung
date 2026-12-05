@@ -332,9 +332,10 @@ def google_chip(cls="g-chip"):
     """Google-Bewertung als Link zum Profil – Zahlen kommen aus site.json und werden dort gepflegt."""
     if not GOOGLE:
         return ""
-    n = GOOGLE["anzahl"]
+    n = GOOGLE.get("anzahl")
+    anz = f' · {n} {"Bewertung" if n == 1 else "Bewertungen"}' if n else ""
     return (f'<a class="{cls}" href="{E(GOOGLE["profil"])}" target="_blank" rel="noopener">{STERNE}'
-            f'<span><b>{E(GOOGLE["sterne"])}</b> bei Google · {n} {"Bewertung" if n == 1 else "Bewertungen"}</span></a>')
+            f'<span><b>{E(GOOGLE["sterne"])}</b> bei Google{anz}</span></a>')
 
 
 def stimmen(hid="st-h"):
@@ -1191,6 +1192,19 @@ def sitemap(pfade):
         write("BingSiteAuth.xml", (SRC / "BingSiteAuth.xml").read_text())
 
 
+def bewerten_seite():
+    """Kurzlink hinnerk-entruempelung.de/bewerten -> Google-Bewertungsformular (für QR-Karte, WhatsApp, Rechnung)."""
+    if not GOOGLE:
+        return
+    z = E(GOOGLE["bewerten"])
+    write("bewerten.html", f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hinnerk bewerten</title><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url={z}">
+<link rel="canonical" href="{z}"><link rel="icon" href="/favicon.svg"></head>
+<body style="font-family:system-ui,sans-serif;padding:40px;text-align:center"><p>Danke, dass Sie Hinnerk bewerten!</p>
+<p><a href="{z}">Weiter zur Bewertung auf Google</a></p></body></html>
+""")
+
+
 def favicon():
     write("favicon.svg", mascot(64).replace('width="64" height="64" aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg" width="64" height="64"') + "\n")
 
@@ -1223,6 +1237,7 @@ if __name__ == "__main__":
     einsatzgebiet()
     rechtliches()
     favicon()
+    bewerten_seite()
     pfade = ["index.html"] + [l["slug"] + ".html" for l in LEIST] + ["preise.html", "ratgeber.html", "ueber-hinnerk.html", "kontakt.html"] + [r["slug"] + ".html" for r in RAT] + ["einsatzgebiet.html"] + [o["slug"] + ".html" for o in ORTE if ALLE_ORTE_INDEXIEREN or o["name"] in KERN_ORTE] + ([e["slug"] + ".html" for e in BZ] if BEZIRKE_INDEXIEREN else []) + [u["slug"] + ".html" for u in UMLAND]
     sitemap(pfade)
     print(f"Fertig: {len(pfade)} Seiten in der Sitemap, Ausgabe: {OUT}")

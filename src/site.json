@@ -180,7 +180,7 @@
   ],
   "google": {
     "sterne": "5,0",
-    "anzahl": 1,
+    "anzahl": null,
     "profil": "https://www.google.com/maps/place/?q=place_id:ChIJWTmj_OeJsUcReJagqWFfXHI",
     "bewerten": "https://g.page/r/CXiWoKlhX1xyEBM/review"
   },
