@@ -295,6 +295,7 @@ def head(title, desc, path, schema=None, robots="index,follow", preload=None):
 <link rel="preload" href="assets/fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 {pre}<link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{ld}</script>
+<!--gc--><script data-goatcounter="https://hinnerk-entruempelung.goatcounter.com/count" async src="/goatcounter-count.js"></script><script>document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n='';if(h.indexOf('tel:')===0)n='klick-telefon';else if(h.indexOf('https://wa.me/')===0)n='klick-whatsapp';else if(h.indexOf('mailto:')===0)n='klick-email';if(n)window.goatcounter.count({{path:n,title:location.pathname,event:true}});}});</script><!--/gc-->
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -630,7 +631,7 @@ def stand(key, inhalt):
 
 def write(path, text):
     if path.endswith(".html"):
-        SEITEN_DATUM[path] = stand(path, re.sub(r'"dateModified": "[0-9-]+"', "", text))
+        SEITEN_DATUM[path] = stand(path, re.sub(r'<!--gc-->.*?<!--/gc-->\n?', "", re.sub(r'"dateModified": "[0-9-]+"', "", text), flags=re.S))
     (OUT / path).write_text(text, encoding="utf-8")
 
 
@@ -1192,10 +1193,10 @@ def rechtliches():
     seite("datenschutz.html", "Datenschutz", f"""<h2>1. Verantwortlicher</h2>
 <p>Hinnerk – Entrümpelung Hamburg, Inhaber {E(F['inhaber'])}, {E(F['strasse'])}, {F['plz']} {E(F['ort'])}<br>{tel}E-Mail: <a href="mailto:{F['email']}">{F['email']}</a></p>
 <h2>2. Hosting</h2><p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit des Abrufs sowie Browser-Informationen, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist eine Tochter der Microsoft Corporation; Microsoft ist nach dem EU-US Data Privacy Framework zertifiziert, auf dessen Grundlage Daten in die USA übermittelt werden dürfen.</p>
-<h2>3. Schriftarten und Bilder</h2><p>Schriftarten und Bilder dieser Website sind lokal eingebunden. Beim Aufruf werden keine Verbindungen zu Google oder anderen Anbietern aufgebaut.</p>
+<h2>3. Schriftarten und Bilder</h2><p>Schriftarten und Bilder dieser Website sind lokal eingebunden. Dafür werden beim Aufruf keine Verbindungen zu Google oder anderen Anbietern aufgebaut.</p>
 <h2>4. Anfrageformular, E-Mail und Telefon</h2><p>Das Anfrageformular speichert keine Daten auf dieser Website, sondern öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, Telefonnummer, Beschreibung des Auftrags, Wunschtermin), um Ihre Anfrage zu bearbeiten und ein Angebot zu erstellen. Rechtsgrundlage ist die Anbahnung oder Erfüllung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO). Wir löschen die Daten, wenn sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 {DS_WHATSAPP if F.get("whatsapp") else ""}
-<h2>5. Cookies</h2><p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Werbedienste.</p>
+<h2>5. Cookies und Besucherzählung</h2><p>Diese Website setzt keine Cookies und verwendet keine Werbedienste.</p><p>Um zu sehen, wie viele Menschen unsere Seite aufrufen und wie oft jemand auf „Anrufen“, „WhatsApp“ oder „E-Mail“ klickt, nutzen wir den Zähldienst GoatCounter (<a href="https://www.goatcounter.com" target="_blank" rel="noopener">goatcounter.com</a>). Dabei werden beim Aufruf einer Seite die Adresse der Seite, die Seite, von der Sie kommen, Browser, Betriebssystem, Bildschirmbreite und das Land übermittelt. Das Land wird aus Ihrer IP-Adresse abgeleitet. GoatCounter speichert diese Angaben nur zusammengefasst als Zählerstände, setzt keine Cookies und legt keine Nutzerprofile an. Rückschlüsse auf Ihre Person sind uns damit nicht möglich. Rechtsgrundlage ist unser berechtigtes Interesse, unser Angebot und die Erreichbarkeit zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Sie können widersprechen, zum Beispiel indem Sie die Adresse goatcounter.com in Ihrem Browser oder Werbeblocker sperren. Mehr dazu: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">Datenschutz bei GoatCounter</a>.</p>
 <h2>6. Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Hamburg beim Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit.</p>""")
     p = head("Seite nicht gefunden | Hinnerk", "Diese Seite gibt es nicht.", "404.html", robots="noindex,follow") + bar()
     p += held("Leer geräumt.", "Diese Seite gibt es nicht (mehr). Zurück zur Startseite oder zu allen Stadtteilen.", "Zur Startseite", "./", "hero", klein=True)
