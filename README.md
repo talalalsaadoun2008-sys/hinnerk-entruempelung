@@ -8,6 +8,7 @@ Website für hinnerk-entruempelung.de (statisches HTML, GitHub Pages).
 - Adresse seit 05.12.2026: Gerstenkamp 1A, 22081 Hamburg (Barmbek-Süd), wie im Google-Profil (Talal: „die echte Adresse für alles“). Steht nur in `src/site.json`.
 - Preise seit 05.12.2026: Keller 190, 1-Zi 300, 2-Zi 450, 3-Zi 650, 4-Zi 850, Haus 1.000, Messie 790, Sperrmüll 129 €. Talal: „immer billige Preise“.
 - Schriften lokal (Figtree), keine Cookies, Formular öffnet E-Mail, WhatsApp-Knopf über `firma.whatsapp`.
+- Besucherzähler seit 08.12.2026: GoatCounter (hinnerk-entruempelung.goatcounter.com, gleicher Login wie die T&A-Zähler), Skript lokal als `goatcounter-count.js`, eingebunden in `head()` in `src/build.py` zwischen `<!--gc-->` und `<!--/gc-->` (zählt auch Klicks auf Telefon, WhatsApp, E-Mail). Der Block zählt nicht als Inhaltsänderung für lastmod. Datenschutz Abschnitt 5 beschreibt ihn.
 
 ## Wichtige Einstellungen
 - Adresse: `firma.strasse`, `firma.plz`, `firma.stadtteil` (der Stadtteil steht auch in Über-uns, Startseiten-Beschreibung und llms.txt).
