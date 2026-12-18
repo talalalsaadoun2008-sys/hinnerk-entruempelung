@@ -420,3 +420,7 @@ a.kontakt-zeile:hover{box-shadow:0 0 0 2px var(--blau)}
 .held-preise{font-size:15px;color:rgba(255,255,255,.9);margin:-12px 0 22px}
 .held-preise b{color:var(--gelb);font-weight:700;white-space:nowrap}
 @media (max-width:900px){.handy-leiste.drei{grid-template-columns:1fr 1fr 1fr}.handy-leiste a.wa{background:#25D366;color:#0b2e1a}}
+/* Held: Knöpfe nebeneinander + WhatsApp-Hinweis (seit 18.12.2026, SEO-Plan Phase 1) */
+.held-knoepfe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.held-text p.held-hinweis{font-size:14px;margin:12px 0 0;color:rgba(255,255,255,.85);max-width:64ch}
+@media (max-width:600px){.held-knoepfe{gap:10px}.held-knoepfe .knopf{width:100%}}

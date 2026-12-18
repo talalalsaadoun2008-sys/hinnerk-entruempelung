@@ -54,13 +54,16 @@ L_ICON = {"hausaufloesung-hamburg": "haus", "dachboden-entruempeln-hamburg": "da
           "schwermuell-abholen-hamburg": "kisten", "moebeltaxi-hamburg": "lkw"}
 ZUSATZ = {"tapeten-teppich-entfernen-hamburg", "endreinigung-hamburg", "umzug-hamburg", "einlagerung-hamburg",
           "renovierung-hamburg", "grundreinigung-hamburg", "rueckbau-demontage-hamburg", "schwermuell-abholen-hamburg", "moebeltaxi-hamburg"}
-# Talal (27.10.2026): alle 99 Stadtteile bei Google lassen. True = alle indexierbar.
-# False = nur KERN_ORTE indexierbar (Schutz gegen Googles Doorway-Regel, siehe Obsidian „Google-Leitfaden – was Google mag“).
-ALLE_ORTE_INDEXIEREN = True
+# Stadtteilseiten bei Google: Talal (27.10.2026) wollte zuerst alle 99 bei Google lassen.
+# Neu seit 18.12.2026 (SEO-Plan Phase 1, Talal: „jetzt absofort“): Google nahm nur 12 von rund 160 Seiten auf, deshalb sind
+# nur noch Stadtteile in src/index_orte.json indexierbar (Stadtteile mit Google-Impressionen in der Search Console,
+# 90 Tage bis 16.12.2026, plus Barmbek). Alle anderen bleiben online (noindex,follow, nicht in der Sitemap) und kommen
+# in Wellen zurück, sobald ihre Seite mindestens 3 praktische Ortsinfos hat (Parken, Bauart, Recyclinghof, typische
+# Aufträge) -> dann den Slug in src/index_orte.json eintragen. True = wieder alle indexierbar.
+ALLE_ORTE_INDEXIEREN = False
+INDEX_ORTE = set(json.loads((SRC / "index_orte.json").read_text(encoding="utf-8"))["slugs"])
 # Bezirks-Seiten (Leistung × Bezirk): seit 14.11.2026 auf noindex (Talals Entscheidung), bleiben online
 BEZIRKE_INDEXIEREN = False
-KERN_ORTE = ["Altona-Altstadt", "Altona-Nord", "Ottensen", "Bahrenfeld", "Sternschanze", "St. Pauli", "Eimsbüttel", "Eppendorf",
-             "Winterhude", "Barmbek-Süd", "Barmbek-Nord", "Uhlenhorst", "Wandsbek", "Rahlstedt", "Blankenese", "Harburg", "Bergedorf"]
 # Ab-Preis je Leistung (aus PREISE, siehe preise()). None = nur Link zum Rechner.
 L_PREIS = {"keller-entruempeln-hamburg": 190, "dachboden-entruempeln-hamburg": 190, "garage-entruempeln-hamburg": 190,
            "wohnungsaufloesung-hamburg": 300, "haushaltsaufloesung-hamburg": 300, "nachlassaufloesung-hamburg": 300,
@@ -82,6 +85,13 @@ def ortslug(name):
 for o in ORTE:
     o["slug"] = ortslug(o["name"])
 SLUG_BY_NAME = {o["name"]: o["slug"] for o in ORTE}
+_fehlt = INDEX_ORTE - {o["slug"] for o in ORTE}
+assert not _fehlt, f"index_orte.json: unbekannte Slugs {sorted(_fehlt)}"
+
+
+def ort_indexiert(o):
+    return ALLE_ORTE_INDEXIEREN or o["slug"] in INDEX_ORTE
+
 BEZ_SLUG = {"Hamburg-Mitte": "hamburg-mitte", "Altona": "altona", "Eimsbüttel": "eimsbuettel", "Hamburg-Nord": "hamburg-nord",
             "Wandsbek": "wandsbek", "Bergedorf": "bergedorf", "Harburg": "harburg"}
 L_BY_SLUG = {l["slug"]: l for l in LEIST}
@@ -332,12 +342,20 @@ def held_preise():
     return '<p class="held-preise">' + " · ".join(f'{E(n)} <b>ab {v:,} €</b>'.replace(",", ".") for n, v in teile) + '</p>'
 
 
-def held(h1, satz, knopf, href, bild_key, eyebrow=None, klein=False, chip="", preise=""):
+def held(h1, satz, knopf, href, bild_key, eyebrow=None, klein=False, chip=None, preise="", wa=True):
+    # Seit 18.12.2026 (SEO-Plan Phase 1, Vorbild der Top-Entrümpler): Google-Sterne und WhatsApp-Foto-Anfrage
+    # stehen auf jeder Seite ganz oben. chip=None -> Google-Chip automatisch, chip="" -> keiner.
     eb = f'<p class="eyebrow hell">{E(eyebrow)}</p>' if eyebrow else ""
+    if chip is None:
+        chip = google_chip("g-chip g-chip-held")
+    wa_k = (f'<a class="knopf knopf-wa" href="{wa_link()}" target="_blank" rel="noopener">{icon("chat", 22)}<span>Fotos per WhatsApp</span></a>'
+            if (wa and F.get("whatsapp") and F.get("telefon_link")) else "")
+    hinweis = ('<p class="held-hinweis">Fotos schicken, erste Einschätzung bekommen – Antwort meist in unter 2 Stunden.</p>'
+               if wa_k else "")
     return f"""<section class="held{' held-klein' if klein else ''}" aria-labelledby="h1">
 <div class="held-karte">
 {foto(bild_key, lazy=False)}
-<div class="held-text">{eb}<h1 id="h1">{h1}</h1><p>{E(satz)}</p>{preise}<a class="knopf knopf-weiss" href="{href}">{E(knopf)}</a>{chip}</div>
+<div class="held-text">{eb}<h1 id="h1">{h1}</h1><p>{E(satz)}</p>{preise}<div class="held-knoepfe"><a class="knopf knopf-weiss" href="{href}">{E(knopf)}</a>{wa_k}</div>{hinweis}{chip}</div>
 </div>
 </section>
 """
@@ -989,7 +1007,7 @@ def ortsseite(o, alle_im_bezirk):
               "containedInPlace": {"@type": "City", "name": "Hamburg"}}}]
     bk = pick(n, ORT_FOTOS)
     page = head(title, desc, o["slug"] + ".html", schema, preload=bk,
-                robots="index,follow" if (ALLE_ORTE_INDEXIEREN or n in KERN_ORTE) else "noindex,follow") + bar()
+                robots="index,follow" if ort_indexiert(o) else "noindex,follow") + bar()
     v = {"o": n, "b": b}
     page += held(f"Entrümpelung {E(n)}", pick(n + "lead", LEAD_VARIANTEN).format(**v),
                  f"Besichtigung in {n}" if len(n) <= 16 else "Kostenlos besichtigen", "#anfrage", bk, eyebrow=f"Bezirk {b}", klein=True)
@@ -1273,7 +1291,7 @@ if __name__ == "__main__":
     rechtliches()
     favicon()
     bewerten_seite()
-    pfade = ["index.html"] + [l["slug"] + ".html" for l in LEIST] + ["preise.html", "ratgeber.html", "ueber-hinnerk.html", "kontakt.html"] + [r["slug"] + ".html" for r in RAT] + ["einsatzgebiet.html"] + [o["slug"] + ".html" for o in ORTE if ALLE_ORTE_INDEXIEREN or o["name"] in KERN_ORTE] + ([e["slug"] + ".html" for e in BZ] if BEZIRKE_INDEXIEREN else []) + [u["slug"] + ".html" for u in UMLAND]
+    pfade = ["index.html"] + [l["slug"] + ".html" for l in LEIST] + ["preise.html", "ratgeber.html", "ueber-hinnerk.html", "kontakt.html"] + [r["slug"] + ".html" for r in RAT] + ["einsatzgebiet.html"] + [o["slug"] + ".html" for o in ORTE if ort_indexiert(o)] + ([e["slug"] + ".html" for e in BZ] if BEZIRKE_INDEXIEREN else []) + [u["slug"] + ".html" for u in UMLAND]
     sitemap(pfade)
     if OUT == ROOT:
         LASTMOD_DATEI.write_text(json.dumps(LASTMOD, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
