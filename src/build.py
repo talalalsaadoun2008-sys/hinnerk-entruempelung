@@ -787,6 +787,79 @@ def kontakt():
     write("kontakt.html", page)
 
 
+# ---------------------------------------------------------------- 24/7-Notdienst
+# Entwurf 20.12.2026 (Talal: „Ich brauche eine Seite für Notfalltermine 24/7 … ein Symbol auf der Startseite,
+# wenn man drauf drückt, kommt man auf die Seite, wo man uns kontaktieren kann“). Live erst nach Talals Ja.
+NOTFALL_SLUG = "notfall-entruempelung-hamburg"
+
+
+def notdienst_badge():
+    return (f'<a class="nd-badge" href="{NOTFALL_SLUG}.html" aria-label="24/7 Notdienst: Notfall-Termine rund um die Uhr">'
+            '<span class="nd-247">24/7</span><span class="nd-wort">Notdienst</span></a>')
+
+
+NOTFALL_FAELLE = [("schluessel", "Übergabe steht kurz bevor", "Die Wohnung muss in wenigen Tagen leer sein, und es steht noch alles drin."),
+                  ("kalender", "Eine Frist läuft ab", "Kündigung, Räumungsfrist oder fester Termin mit dem Vermieter."),
+                  ("haus", "Wasser- oder Brandschaden", "Kaputte Möbel und Sachen müssen schnell raus, damit getrocknet und saniert werden kann."),
+                  ("koffer", "Todesfall in der Familie", "Die Wohnung soll bis zum Monatsende geräumt sein. Wir übernehmen das mit Ruhe."),
+                  ("besen", "Messie-Wohnung", "Der Vermieter drängt. Wir räumen diskret und zügig."),
+                  ("akten", "Büro oder Laden", "Der Mietvertrag endet, die Fläche muss sofort frei sein.")]
+NOTFALL_SCHRITTE = [("telefon", "Anrufen oder schreiben", "Rund um die Uhr, auch nachts, am Wochenende und an Feiertagen."),
+                    ("chat", "Fotos schicken", "Ein paar Handyfotos reichen für eine erste Einschätzung."),
+                    ("euro", "Festen Preis bekommen", "Nach Fotos oder kurzer Besichtigung nennen wir einen festen Preis."),
+                    ("lkw", "Wir räumen", "So schnell es geht, bis alles besenrein ist.")]
+NOTFALL_FAQ = [
+    {"q": "Sind Sie wirklich rund um die Uhr erreichbar?", "a": "Ja. Für Notfälle erreichen Sie Hinnerk 24 Stunden am Tag, 7 Tage die Woche – auch am Wochenende und an Feiertagen. Am schnellsten per Anruf oder WhatsApp."},
+    {"q": "Wie schnell können Sie kommen?", "a": "Das hängt von der Größe und der Uhrzeit ab. Wir sagen es Ihnen direkt am Telefon, ehrlich und verbindlich."},
+    {"q": "Kostet ein Notfall-Einsatz mehr?", "a": "Sie bekommen vor Beginn einen festen Preis. Ob ein Zuschlag für Nacht oder Feiertag dazukommt, sagen wir Ihnen vorher – ohne Überraschungen."},
+    {"q": "Was sollte ich vorbereiten?", "a": "Nichts Besonderes. Hilfreich sind ein paar Fotos, die Adresse mit Stockwerk und der Termin, bis wann alles leer sein muss."},
+    {"q": "Gilt der Notdienst in ganz Hamburg?", "a": "Ja, in allen 99 Hamburger Stadtteilen und allen sieben Bezirken."},
+]
+
+
+def notfall():
+    k, ld = krumen([("Startseite", "./"), ("24/7 Notdienst", None)])
+    t = "Notfall-Entrümpelung Hamburg 24/7 – rund um die Uhr | Hinnerk"
+    d = "Entrümpelung im Notfall: Übergabe steht an, Frist läuft ab, Wasserschaden? Hinnerk ist rund um die Uhr erreichbar, 7 Tage die Woche, in ganz Hamburg."
+    schema = [ld, faq_schema(NOTFALL_FAQ), {"@type": "Service", "name": "Notfall-Entrümpelung Hamburg (24/7)", "serviceType": "Entrümpelung im Notfall",
+              "url": BASE + NOTFALL_SLUG + ".html", "provider": {"@id": BASE + "#firma"}, "areaServed": {"@type": "City", "name": "Hamburg"}}]
+    page = head(t, d, NOTFALL_SLUG + ".html", schema, preload="transporter") + bar()
+    tel = f"tel:{F['telefon_link']}"
+    page += held("Notfall-Entrümpelung – rund um die Uhr", "Übergabe steht an, Frist läuft ab, Wasserschaden? Rufen Sie Hinnerk an – Tag und Nacht, auch am Wochenende und an Feiertagen.",
+                 f"Jetzt anrufen: {F['telefon']}", tel, "transporter", eyebrow="24/7 Notdienst", klein=True).replace(
+        '<div class="held-karte">', '<div class="held-karte"><span class="nd-badge" aria-hidden="true"><span class="nd-247">24/7</span><span class="nd-wort">Notdienst</span></span>', 1).replace(
+        'class="knopf knopf-weiss"', 'class="knopf knopf-rot"', 1)
+    page += f'<section class="abschnitt" aria-label="Pfad">{k}</section>'
+    wa = (f'<a class="knopf knopf-wa" href="{wa_link("Hallo Hinnerk, ich habe einen Notfall. Ort und bis wann: ")}" target="_blank" rel="noopener">{icon("chat", 22)}<span>Fotos per WhatsApp</span></a>'
+          if F.get("whatsapp") else "")
+    page += f"""<section class="abschnitt" aria-labelledby="nr-h" style="padding-top:28px">
+<div class="notruf">
+<div><p class="nd-marke"><span class="nd-247">24/7</span><span class="nd-wort">Notdienst</span></p><h2 id="nr-h">Notfall? Melden Sie sich sofort.</h2>
+<p>Rufen Sie an oder schicken Sie Fotos per WhatsApp. Wir sagen Ihnen schnell, wann wir kommen können und was es kostet.</p></div>
+<div class="notruf-wege"><a class="knopf knopf-weiss" href="{tel}">{icon("telefon", 22)}<span>Anrufen: {E(F['telefon'])}</span></a>{wa}<a class="knopf knopf-rand" href="#anfrage">{icon("post", 22)}<span>Formular ausfüllen</span></a></div>
+</div>
+</section>
+"""
+    faelle = "".join(f'<li data-auf style="--d:{i * 60}ms"><span class="kreisicon klein">{icon(ic, 30)}</span><h3>{E(n)}</h3><p>{E(x)}</p></li>' for i, (ic, n, x) in enumerate(NOTFALL_FAELLE))
+    page += f"""<section class="abschnitt" aria-labelledby="nf-h">
+<p class="eyebrow" style="color:var(--rot)">Wann wir sofort helfen</p><h2 id="nf-h" data-auf>Typische Notfälle</h2>
+<ul class="nd-faelle">{faelle}</ul>
+</section>
+"""
+    schritte = "".join(f'<li data-auf style="--d:{i * 60}ms"><span class="nr">{i + 1}</span><span class="kreisicon klein">{icon(ic, 30)}</span><h3>{E(n)}</h3><p>{E(x)}</p></li>' for i, (ic, n, x) in enumerate(NOTFALL_SCHRITTE))
+    page += f"""<section class="abschnitt" aria-labelledby="ns-h">
+<div class="ablauf-kopf"><div><p class="eyebrow">So läuft’s</p><h2 id="ns-h" data-auf>Vom Anruf bis zur leeren Wohnung</h2></div><p data-auf>Auch im Notfall gilt: Sie kennen den Preis, bevor jemand eine Kiste anfasst.</p></div>
+<ol class="schritte nd-schritte" tabindex="0" aria-label="Ablauf im Notfall">{schritte}</ol>
+</section>
+"""
+    page += fragen("Fragen zum Notdienst", NOTFALL_FAQ, n=len(NOTFALL_FAQ))
+    an = anfrage("Notdienst")
+    if F.get("erreichbar"):
+        an = an.replace(" · erreichbar " + E(F["erreichbar"]["text"]), " · im Notfall rund um die Uhr erreichbar", 1)
+    page += an + fuss()
+    write(NOTFALL_SLUG + ".html", page)
+
+
 # Richtpreise (Talal 28.10.2026: „Mach, was du denkst“ – Vorschlag am Hamburger Markt, von Talal freizugeben).
 PREISE = [("Keller, Dachboden oder Garage", "bis ca. 10 m²", 190),
           ("1-Zimmer-Wohnung", "ca. 30–40 m²", 300),
@@ -928,7 +1001,7 @@ def startseite():
     page = head(t, d, "index.html", [faq_schema(START_FAQ), {"@type": "WebSite", "url": BASE, "name": "Hinnerk – Entrümpelung Hamburg", "inLanguage": "de"}], preload="hero")
     page += bar()
     page += held("Entrümpelung in Hamburg", "Wohnung, Haus, Keller oder Nachlass: Hinnerk besichtigt kostenlos und räumt zum festen Preis.",
-                 "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Platz schaffen", chip=google_chip("g-chip g-chip-held"), preise=held_preise())
+                 "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Platz schaffen", chip=google_chip("g-chip g-chip-held"), preise=held_preise()).replace('<div class="held-karte">', '<div class="held-karte">' + notdienst_badge(), 1)
     page += zwei_karten([("nachlassaufloesung-hamburg.html", "nachlass", "Sorgfältig und mit Ruhe", "Nachlass auflösen"),
                          ("dachboden-entruempeln-hamburg.html", "speicher", "Endlich wieder Platz", "Dachboden & Speicher")])
     page += vorteile(ab_preis=True)
@@ -1278,6 +1351,7 @@ if __name__ == "__main__":
     ratgeber_uebersicht()
     ueber_uns()
     kontakt()
+    notfall()
     preise()
     llms_txt()
     for o in ORTE:
@@ -1291,7 +1365,7 @@ if __name__ == "__main__":
     rechtliches()
     favicon()
     bewerten_seite()
-    pfade = ["index.html"] + [l["slug"] + ".html" for l in LEIST] + ["preise.html", "ratgeber.html", "ueber-hinnerk.html", "kontakt.html"] + [r["slug"] + ".html" for r in RAT] + ["einsatzgebiet.html"] + [o["slug"] + ".html" for o in ORTE if ort_indexiert(o)] + ([e["slug"] + ".html" for e in BZ] if BEZIRKE_INDEXIEREN else []) + [u["slug"] + ".html" for u in UMLAND]
+    pfade = ["index.html"] + [l["slug"] + ".html" for l in LEIST] + ["preise.html", "ratgeber.html", "ueber-hinnerk.html", "kontakt.html", NOTFALL_SLUG + ".html"] + [r["slug"] + ".html" for r in RAT] + ["einsatzgebiet.html"] + [o["slug"] + ".html" for o in ORTE if ort_indexiert(o)] + ([e["slug"] + ".html" for e in BZ] if BEZIRKE_INDEXIEREN else []) + [u["slug"] + ".html" for u in UMLAND]
     sitemap(pfade)
     if OUT == ROOT:
         LASTMOD_DATEI.write_text(json.dumps(LASTMOD, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
