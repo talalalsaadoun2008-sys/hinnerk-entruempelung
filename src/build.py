@@ -764,6 +764,27 @@ def ueber_uns():
     write("ueber-hinnerk.html", page)
 
 
+# Google-Empfehlung „Karte hinzufügen“ (21.12.2026): Karte erst nach Klick laden (keine Daten an Google ohne Zustimmung)
+MAPS_CID = "8240566291243505272"
+
+
+def karte_box():
+    adr = f"{F['strasse']}, {F['plz']} {F['ort']}"
+    q = quote(f"Hinnerk Entrümpelung, {adr}")
+    embed = f"https://www.google.com/maps?q={q}&amp;output=embed"
+    return f"""<section class="abschnitt" aria-labelledby="karte-h" style="padding-top:24px">
+<div class="karte-box">
+<div><p class="eyebrow">Standort</p><h2 id="karte-h">So finden Sie Hinnerk</h2>
+<p>Hinnerk Entrümpelung, {E(adr)} (Barmbek-Süd). Wir kommen zu Ihnen – in ganz Hamburg und rund um die Uhr erreichbar.</p>
+<p class="karte-links"><a class="knopf knopf-gelb" href="https://maps.google.com/?cid={MAPS_CID}" target="_blank" rel="noopener">{icon("pin", 22)}<span>Bei Google Maps öffnen</span></a>
+<a class="knopf knopf-weiss" href="https://www.google.com/maps/dir/?api=1&amp;destination={q}" target="_blank" rel="noopener">Route planen</a></p></div>
+<div class="karte-rahmen" id="karte"><div class="karte-platz"><p>Die Karte wird erst geladen, wenn Sie klicken. Dabei werden Daten an Google übertragen (<a href="datenschutz.html#karte">Datenschutz</a>).</p>
+<button type="button" class="knopf knopf-gelb" onclick="var r=document.getElementById('karte');r.innerHTML='&lt;iframe src=&quot;{embed}&quot; title=&quot;Karte: Hinnerk Entrümpelung&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer-when-downgrade&quot; allowfullscreen&gt;&lt;/iframe&gt;';">Karte laden</button></div></div>
+</div>
+</section>
+"""
+
+
 def kontakt():
     k, ld = krumen([("Startseite", "./"), ("Kontakt", None)])
     t = "Kontakt – Entrümpelung Hamburg anfragen | Hinnerk"
@@ -773,6 +794,7 @@ def kontakt():
     page += held("Kontakt", "Schreiben Sie kurz, was geräumt werden soll. Hinnerk meldet sich, besichtigt kostenlos und nennt einen festen Preis.", "Zum Formular", "#anfrage", "wohnung", eyebrow="Hinnerk anfragen", klein=True)
     page += f'<section class="abschnitt" aria-label="Kontaktwege">{k}</section>'
     page += kontakt_karte("Kontakt").replace('<section class="abschnitt"', '<section class="abschnitt" style="padding-top:24px"', 1)
+    page += karte_box()
     page += f"""<section class="abschnitt" aria-label="Gut zu wissen">
 <div class="lesen"><div class="text">
 <h2>Was in Ihre Anfrage gehört</h2>
@@ -1288,7 +1310,8 @@ def rechtliches():
 <h2>4. Anfrageformular, E-Mail und Telefon</h2><p>Das Anfrageformular speichert keine Daten auf dieser Website, sondern öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, Telefonnummer, Beschreibung des Auftrags, Wunschtermin), um Ihre Anfrage zu bearbeiten und ein Angebot zu erstellen. Rechtsgrundlage ist die Anbahnung oder Erfüllung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO). Wir löschen die Daten, wenn sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 {DS_WHATSAPP if F.get("whatsapp") else ""}
 <h2>5. Cookies und Besucherzählung</h2><p>Diese Website setzt keine Cookies und verwendet keine Werbedienste.</p><p>Um zu sehen, wie viele Menschen unsere Seite aufrufen und wie oft jemand auf „Anrufen“, „WhatsApp“ oder „E-Mail“ klickt, nutzen wir den Zähldienst GoatCounter (<a href="https://www.goatcounter.com" target="_blank" rel="noopener">goatcounter.com</a>). Dabei werden beim Aufruf einer Seite die Adresse der Seite, die Seite, von der Sie kommen, Browser, Betriebssystem, Bildschirmbreite und das Land übermittelt. Das Land wird aus Ihrer IP-Adresse abgeleitet. GoatCounter speichert diese Angaben nur zusammengefasst als Zählerstände, setzt keine Cookies und legt keine Nutzerprofile an. Rückschlüsse auf Ihre Person sind uns damit nicht möglich. Rechtsgrundlage ist unser berechtigtes Interesse, unser Angebot und die Erreichbarkeit zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Sie können widersprechen, zum Beispiel indem Sie die Adresse goatcounter.com in Ihrem Browser oder Werbeblocker sperren. Mehr dazu: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">Datenschutz bei GoatCounter</a>.</p>
-<h2>6. Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Hamburg beim Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit.</p>""")
+<h2 id="karte">6. Karte von Google Maps</h2><p>Auf unserer Kontaktseite können Sie eine Karte von Google Maps anzeigen. Die Karte wird erst geladen, wenn Sie auf „Karte laden“ klicken. Erst dann werden Daten wie Ihre IP-Adresse an Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) übertragen; dabei können Daten auch in die USA übermittelt werden. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Mehr dazu: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+<h2>7. Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Hamburg beim Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit.</p>""")
     p = head("Seite nicht gefunden | Hinnerk", "Diese Seite gibt es nicht.", "404.html", robots="noindex,follow") + bar()
     p += held("Leer geräumt.", "Diese Seite gibt es nicht (mehr). Zurück zur Startseite oder zu allen Stadtteilen.", "Zur Startseite", "./", "hero", klein=True)
     p += fuss()
