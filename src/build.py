@@ -408,7 +408,7 @@ def vorteile(ab_preis=False):
          ("pin", "Ganz Hamburg", "In allen 99 Stadtteilen und im Umland unterwegs." if UMLAND else "In allen 99 Stadtteilen und 7 Bezirken unterwegs."),
          ("schild", "Vollversichert", "Mit Betriebshaftpflicht – falls doch einmal etwas zu Bruch geht."),
          ("euro", "Wertanrechnung", "Was noch Wert hat, rechnen wir an. Das senkt Ihren Festpreis."),
-         ("uhr", "Schnelle Rückmeldung", "Meist in unter 2 Stunden, Mo–Sa von 8 bis 20 Uhr."),
+         ("uhr", "Schnelle Rückmeldung", "Meist in unter 2 Stunden – rund um die Uhr, 7 Tage die Woche."),
          ("kalender", "Auch am Wochenende", "Termine auch am Wochenende – ohne Aufpreis.")]
     k = "".join(f'<li data-auf style="--d:{i * 70}ms"><span class="kreisicon">{icon(ic, 46)}</span><h3>{E(t)}</h3><p>{E(p)}</p></li>' for i, (ic, t, p) in enumerate(v))
     return f'<section class="abschnitt vorteile" aria-labelledby="vorteile-h"><h2 id="vorteile-h" class="sr">Was Sie bei Hinnerk bekommen</h2><ul>{k}</ul></section>\n'
@@ -669,7 +669,7 @@ START_FAQ = [
     {"q": "Kann ich die Entrümpelung von der Steuer absetzen?", "a": "Teilweise. Die Arbeitskosten einer Entrümpelung im eigenen Haushalt können als haushaltsnahe Dienstleistung nach § 35a EStG zählen: Die Einkommensteuer sinkt um 20 % dieser Kosten, höchstens um 4.000 € im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen – Barzahlung zählt nicht. Mehr dazu im Ratgeber „Entrümpelung steuerlich absetzen“."},
     {"q": "Was passiert mit gut erhaltenen Möbeln?", "a": "Was noch Wert hat, rechnen wir an – das senkt Ihren Festpreis. Was angerechnet wird, besprechen wir bei der Besichtigung. Sie können gut Erhaltenes auch vorher verschenken oder spenden, Anlaufstellen stehen im Ratgeber „Möbel spenden in Hamburg“. Was danach übrig bleibt, nehmen wir mit und entsorgen es getrennt."},
     {"q": "Sind Sie versichert?", "a": "Ja, Hinnerk ist vollversichert mit einer Betriebshaftpflicht. Geht beim Räumen doch einmal etwas zu Bruch, etwa im Treppenhaus, ist das abgedeckt."},
-    {"q": "Wie schnell melden Sie sich?", "a": "Meist in unter 2 Stunden – Montag bis Samstag von 8 bis 20 Uhr. Am schnellsten geht es per Telefon oder WhatsApp."},
+    {"q": "Wie schnell melden Sie sich?", "a": "Meist in unter 2 Stunden – rund um die Uhr, auch am Wochenende und an Feiertagen. Am schnellsten geht es per Telefon oder WhatsApp."},
     {"q": "Räumen Sie auch am Wochenende?", "a": "Ja, Termine sind auch am Wochenende möglich – ohne Aufpreis."},
     {"q": "Was passiert mit Dokumenten und Fotos?", "a": "Wichtige Papiere nehmen Sie am besten vorher an sich. Was wir beim Räumen finden und wichtig aussieht, legen wir für Sie zur Seite."},
 ]

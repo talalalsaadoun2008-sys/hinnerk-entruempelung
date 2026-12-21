@@ -14,18 +14,11 @@
     "beschreibung": "Entrümpelung, Haushaltsauflösung, Wohnungsauflösung, Nachlassauflösung, Messie-Wohnungen, Büroauflösung und Sperrmüll-Abholung in Hamburg.",
     "whatsapp": true,
     "erreichbar": {
-      "text": "Mo–Sa 8–20 Uhr",
+      "text": "rund um die Uhr, 7 Tage die Woche",
       "schema": {
-        "tage": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ],
-        "von": "08:00",
-        "bis": "20:00"
+        "tage": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "von": "00:00",
+        "bis": "23:59"
       }
     }
   },
