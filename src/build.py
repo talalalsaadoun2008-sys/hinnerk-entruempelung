@@ -1194,7 +1194,8 @@ def nacht_fuss():
     rat = "".join(f'<li><a href="{r["slug"]}.html">{E(r["kurz_titel"])}</a></li>' for r in RAT[:5]) + '<li><a href="ratgeber.html">Alle Fragen</a></li>'
     spalten = (f'<div class="fuss-spalten"><ul><li class="titel">Leistungen</li><li><a href="./">Entrümpelung Hamburg</a></li>{leist}</ul>'
                f'<ul><li class="titel">Bezirke</li>{bez}</ul><ul><li class="titel">Ratgeber</li>{rat}</ul></div>')
-    k = NACHT_BLOECKE["kontakt"].replace('<nav class="fuss-links"', spalten + '<nav class="fuss-links"', 1)
+    partner = "".join(f'<p class="fuss-partner">{E(x["text"])}: <a href="{E(x["url"])}">{E(x["name"])}</a></p>' for x in SITE.get("partner", []))
+    k = NACHT_BLOECKE["kontakt"].replace('<nav class="fuss-links"', spalten + '<nav class="fuss-links"', 1).replace('</nav></div>', '</nav>' + partner + '</div>', 1)
     return f"""</div>
 {k}
 </main>

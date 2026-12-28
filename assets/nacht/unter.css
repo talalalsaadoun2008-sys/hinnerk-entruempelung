@@ -59,3 +59,12 @@
   .e1 .alt{padding-bottom:76px}.e1 .alt .text p,.e1 .alt .text li{font-size:18px}.e1 .alt .text h2{margin-top:40px}
   .e1 .fuss-spalten{grid-template-columns:1fr}
 }
+.e1 .fuss-partner{grid-column:1/-1;margin:0;font-size:15px;color:#3b4865}
+.e1 .fuss-partner a{text-underline-offset:4px}
+/* Website-Check 28.12.2026: Lesbarkeit und Handy */
+.e1 .alt input:not([type=radio]):not([type=checkbox]):not([type=range]),.e1 .alt select,.e1 .alt textarea,.e1 .alt .rechner-form input,.e1 .alt .rechner-form select{font-size:16px}
+.e1 .alt .ansprech span{font-size:14px;letter-spacing:.06em}
+.e1 .alt .vn-label{font-size:14px;letter-spacing:.04em}
+.e1 .alt .nd-wort{font-size:13px}
+@media (max-width:760px){.e1 .fuss-spalten ul{gap:0}.e1 .fuss-spalten a{display:inline-block;padding:8px 0}.e1 .fuss-links a{padding:6px 0}}
+@media (max-width:760px){.e1 .buehne.unter .knopf.rand{white-space:normal;text-align:center;max-width:100%;min-height:58px;padding:10px 22px;line-height:1.2}}
