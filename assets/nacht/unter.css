@@ -1,0 +1,61 @@
+/* Unterseiten im Design der Startseite (seit 28.12.2026). Kopf mit dem Haus bei Nacht, darunter die bisherigen Inhalte. */
+/* Kopfbereich */
+.e1 .buehne.unter{height:auto;min-height:min(80svh,720px);display:flex;align-items:center}
+.e1 .buehne.unter .held{position:relative;left:auto;top:auto;transform:none;width:min(660px,calc(100% - 64px));margin:150px 0 80px max(32px,calc(50% - 688px))}
+.e1 .buehne.unter h1{font-size:clamp(42px,4.6vw,70px);margin-top:10px}
+.e1 .vor-p{font-weight:500;font-size:20px;line-height:1.3;color:#dfe7f7}
+.e1 .buehne.unter .zeit a{color:#fff;text-underline-offset:4px}
+.e1 .buehne.unter .fakten a{text-decoration:none}
+/* Haus: das passende Stockwerk leuchtet */
+.e1 .buehne.unter[data-etage]{background-image:url(haus/kino/breit_basis.webp);background-position:100% 40%}
+.e1 .buehne.unter[data-etage]::before{content:"";position:absolute;inset:0;background:no-repeat 100% 40%/cover;mix-blend-mode:screen;pointer-events:none;filter:brightness(1.15)}
+.e1 .buehne.unter[data-etage=keller]::before{background-image:url(haus/kino/breit_keller.webp);filter:brightness(2.6)}
+.e1 .buehne.unter[data-etage=dach]::before{background-image:url(haus/kino/breit_dach.webp);filter:brightness(2.8)}
+.e1 .buehne.unter[data-etage=garage]::before{background-image:url(haus/kino/breit_garage.webp);filter:brightness(1.6)}
+.e1 .buehne.unter[data-etage=og2]::before{background-image:url(haus/kino/breit_og2.webp)}
+.e1 .buehne.unter[data-etage=og1]::before{background-image:url(haus/kino/breit_og1.webp)}
+.e1 .buehne.unter[data-etage=laden]::before{background-image:url(haus/kino/breit_laden.webp)}
+/* Inhalt im hellen Grau-Blau der Startseite */
+.e1 .alt{padding-bottom:110px}
+.e1 .alt:empty{display:none}
+.e1 .alt .abschnitt{padding-top:clamp(64px,8vw,110px)}
+.e1 .alt h2{font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.e1 .alt .text h2{font-size:clamp(30px,3vw,44px);margin:56px 0 16px}
+.e1 .alt .text h2:first-of-type{margin-top:0}
+.e1 .alt .text p,.e1 .alt .text li{font-size:19px;line-height:1.6;color:#26324f}
+.e1 .alt .text ul,.e1 .alt .text ol{padding-left:1.3em;margin:0 0 1em}
+.e1 .alt .text .chips,.e1 .alt .text .haken{padding-left:0}
+.e1 .alt .text a{text-underline-offset:4px;text-decoration-color:rgba(20,32,58,.4)}
+.e1 .alt .krumen ol{font-size:16px;color:#5a6885}
+.e1 .alt .kasten{border-radius:22px;padding:24px;box-shadow:0 20px 50px rgba(10,26,58,.10)}
+.e1 .alt .kasten-titel{font-size:30px;letter-spacing:-.035em;line-height:1.05;font-weight:600}
+.e1 .alt .kasten .knopf{background:#f2c230;color:#14203a;min-height:58px;font-size:19px}
+.e1 .alt .kasten .knopf:hover{background:#ffd75a}
+.e1 .alt .eyebrow{letter-spacing:0;text-transform:none;font-size:17px;font-weight:500;color:#5a6885}
+.e1 .alt .knopf-wa{background:#fff;color:#0a1a3a}
+/* Startseiten-Abschnitte zwischen den Inhalten */
+.e1 .mehr-antw{padding-top:0}
+.e1 .mehr-antw h3{margin-top:0}
+/* Fuß: alle Unterseiten-Links im gelben Kontaktbereich */
+.e1 .fuss-spalten{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;padding-top:22px;border-top:1px solid rgba(20,32,58,.18)}
+.e1 .fuss-spalten ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start;font-size:16px}
+.e1 .fuss-spalten .titel{font-weight:700;font-size:17px;margin-bottom:4px}
+.e1 .fuss-spalten a{text-underline-offset:4px}
+@media (max-width:1080px){.e1 .fuss-spalten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .e1 .buehne.unter{min-height:0}
+  .e1 .buehne.unter .held{position:relative;left:0;right:0;top:0;margin:0;padding:92px 20px 44px;width:100%;box-sizing:border-box}
+  .e1 .buehne.unter h1{font-size:clamp(34px,10vw,46px)}
+  .e1 .buehne.unter .knoepfe{display:flex}.e1 .buehne.unter .knoepfe .ruf{display:none}.e1 .buehne.unter .zeit{display:block;font-size:16px}
+  .e1 .vor-p{font-size:17px}
+  .e1 .buehne.unter[data-etage]{background-image:url(haus/kino/hoch_basis.webp);background-position:50% 62%}
+  .e1 .buehne.unter[data-etage]::before{background-position:50% 62%}
+  .e1 .buehne.unter[data-etage=keller]::before{background-image:url(haus/kino/hoch_keller.webp)}
+  .e1 .buehne.unter[data-etage=dach]::before{background-image:url(haus/kino/hoch_dach.webp)}
+  .e1 .buehne.unter[data-etage=garage]::before{background-image:url(haus/kino/hoch_garage.webp);filter:brightness(5)}
+  .e1 .buehne.unter[data-etage=og2]::before{background-image:url(haus/kino/hoch_og2.webp)}
+  .e1 .buehne.unter[data-etage=og1]::before{background-image:url(haus/kino/hoch_og1.webp)}
+  .e1 .buehne.unter[data-etage=laden]::before{background-image:url(haus/kino/hoch_laden.webp)}
+  .e1 .alt{padding-bottom:76px}.e1 .alt .text p,.e1 .alt .text li{font-size:18px}.e1 .alt .text h2{margin-top:40px}
+  .e1 .fuss-spalten{grid-template-columns:1fr}
+}

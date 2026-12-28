@@ -285,6 +285,11 @@ def head(title, desc, path, schema=None, robots="index,follow", preload=None, st
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     canon = BASE + ("" if path == "index.html" else path)
     pre = f'<link rel="preload" href="img/{FOTOS[preload]["datei"]}" as="image">\n' if preload else ""
+    if stile is None and NACHT_UNTER:
+        stile = ('<link rel="preload" href="assets/nacht/schrift/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                 '<link rel="stylesheet" href="assets/nacht/e1.css">\n<link rel="stylesheet" href="assets/nacht/hinnerk.css">\n'
+                 '<link rel="stylesheet" href="assets/nacht/alt.css">\n<link rel="stylesheet" href="assets/nacht/unter.css">')
+        viewport = "width=device-width,initial-scale=1,viewport-fit=cover"
     if stile is None:
         stile = f'<link rel="preload" href="assets/fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>\n{pre}<link rel="stylesheet" href="assets/site.css">'
     return f"""<!doctype html>
@@ -319,6 +324,8 @@ VORTEILE_BAND = ["Kostenlose Besichtigung", "Festpreis vor Beginn", "Vollversich
 
 
 def bar():
+    if NACHT_UNTER:
+        return '<div class="seite e1">\n' + NACHT_BLOECKE["fest"] + "\n"
     band = "".join(f'<span>✓ {E(v)}</span><i aria-hidden="true">•</i>' for v in VORTEILE_BAND)
     nav = (f'<a href="./#leistungen">Leistungen</a><a href="./#ablauf">So läuft’s</a>'
            f'<a href="preise.html">Preise</a><a href="einsatzgebiet.html">Stadtteile</a><a href="ratgeber.html">Ratgeber</a>')
@@ -345,6 +352,8 @@ def held_preise():
 
 
 def held(h1, satz, knopf, href, bild_key, eyebrow=None, klein=False, chip=None, preise="", wa=True):
+    if NACHT_UNTER:
+        return nacht_held(h1, satz, knopf, href, eyebrow, klein)
     # Seit 18.12.2026 (SEO-Plan Phase 1, Vorbild der Top-Entrümpler): Google-Sterne und WhatsApp-Foto-Anfrage
     # stehen auf jeder Seite ganz oben. chip=None -> Google-Chip automatisch, chip="" -> keiner.
     eb = f'<p class="eyebrow hell">{E(eyebrow)}</p>' if eyebrow else ""
@@ -379,6 +388,8 @@ def google_chip(cls="g-chip"):
 
 
 def stimmen(hid="st-h"):
+    if NACHT_UNTER:
+        return (NACHT_ZU + NACHT_BLOECKE["stimmen"] + NACHT_AUF) if NACHT_BLOECKE.get("stimmen") else ""
     if not (GOOGLE and STIMMEN):
         return ""
     karten = "".join(
@@ -417,6 +428,8 @@ def vorteile(ab_preis=False):
 
 
 def leistungs_reihe(titel="Was Hinnerk räumt", ausser=None):
+    if NACHT_UNTER:
+        return nacht_leist(titel, ausser)
     karten = []
     for l in LEIST:
         if l["slug"] == ausser:
@@ -468,6 +481,8 @@ ABLAUF = [("post", "Anfrage", "Sie schreiben kurz, was raus soll: Wohnung, Haus,
 
 
 def ablauf(titel, text):
+    if NACHT_UNTER:
+        return NACHT_ZU + NACHT_BLOECKE["ablauf"] + NACHT_AUF
     k = "".join(f'<li data-auf style="--d:{i * 60}ms"><span class="nr">{i + 1}</span><span class="kreisicon klein">{icon(ic, 30)}</span><h3>{E(n)}</h3><p>{E(t)}</p></li>'
                 for i, (ic, n, t) in enumerate(ABLAUF))
     return f"""<section class="abschnitt" id="ablauf" aria-labelledby="ablauf-h">
@@ -545,6 +560,8 @@ def faq_schema(faq):
 
 
 def fragen(titel, faq, n=6):
+    if NACHT_UNTER:
+        return nacht_fragen(titel, faq[:n] if n else faq)
     k = "".join(f'<details name="faq"{" open" if i == 0 else ""}><summary>{E(q["q"])}<span class="plus" aria-hidden="true"></span></summary><p>{E(q["a"])}</p></details>'
                 for i, q in enumerate(faq[:n]))
     return f"""<section class="abschnitt" id="fragen" aria-labelledby="faq-h">
@@ -583,6 +600,8 @@ def anfrage(seite, ort=""):
 
 
 def fuss():
+    if NACHT_UNTER:
+        return nacht_fuss()
     leist = "".join(f'<li><a href="{l["slug"]}.html">{E(l["name"])}</a></li>' for l in LEIST)
     bez = "".join(f'<li><a href="einsatzgebiet.html#{slugify(b)}">{E(b)}</a></li>' for b in BEZIRKE)
     rat = "".join(f'<li><a href="{r["slug"]}.html">{E(r["kurz_titel"])}</a></li>' for r in RAT[:5]) + '<li><a href="ratgeber.html">Alle Fragen</a></li>'
@@ -650,6 +669,8 @@ def stand(key, inhalt):
 
 
 def write(path, text):
+    if NACHT_UNTER and path.endswith(".html") and 'class="seite e1"' in text and '<main id="inhalt">' not in text:
+        raise SystemExit(f"{path}: Kopfbereich fehlt (held() nicht aufgerufen)")
     if path.endswith(".html"):
         SEITEN_DATUM[path] = stand(path, re.sub(r'<!--gc-->.*?<!--/gc-->\n?', "", re.sub(r'"dateModified": "[0-9-]+"', "", text), flags=re.S))
     (OUT / path).write_text(text, encoding="utf-8")
@@ -678,6 +699,8 @@ START_FAQ = [
 
 
 def weitere_fragen(ausser=None, titel="Weitere Fragen"):
+    if NACHT_UNTER:
+        return nacht_mehr_antworten(ausser, titel)
     k = "".join(f'<li><a href="{r["slug"]}.html"><span>{E(r["frage"])}</span>{PFEIL}</a></li>' for r in RAT if r["slug"] != ausser)
     return f"""<section class="abschnitt" aria-labelledby="wf-h">
 <div class="weitere"><div><p class="eyebrow">Ratgeber</p><h2 id="wf-h" data-auf>{E(titel)}</h2></div><ul class="frageliste" data-auf>{k}</ul></div>
@@ -1070,6 +1093,176 @@ NACHT_SCHILDER = """  <div class="schilder" aria-hidden="true">
 """
 
 
+# ---------------------------------------------------------------- Unterseiten im Design der Startseite
+# Seit 28.12.2026: Kopf mit dem Haus bei Nacht (passendes Stockwerk leuchtet), Schrift und Farben der Startseite,
+# gelber Kontaktbereich, Handy-Leiste. Die bisherigen Inhalte stehen in <div class="alt"> und bekommen
+# das alte CSS umgerechnet auf die neuen Farben (assets/nacht/alt.css, wird beim Bauen aus assets/site.css erzeugt).
+NACHT_UNTER = True
+NACHT_BLOECKE = {}
+NACHT_ZU, NACHT_AUF = "</div>\n", '<div class="alt">\n'
+SEITE = {"etage": None}
+ETAGE_FUER = {"keller-entruempeln-hamburg": "keller", "dachboden-entruempeln-hamburg": "dach", "garage-entruempeln-hamburg": "garage",
+              "messie-wohnung-raeumen-hamburg": "og1", "wohnungsaufloesung-hamburg": "og2", "haushaltsaufloesung-hamburg": "og2",
+              "nachlassaufloesung-hamburg": "og2", "bueroaufloesung-hamburg": "laden", "firmenaufloesung-hamburg": "laden"}
+ETAGE_NAME = {"keller": "Keller", "dach": "Dachboden", "garage": "Garage", "og1": "Messie-Wohnung", "og2": "Wohnung", "laden": "Laden und Büro"}
+
+
+def _block(page, start, ende):
+    i = page.index(start)
+    return page[i:page.index(ende, i) + len(ende)]
+
+
+def nacht_bloecke_aus(page):
+    """Kopf, Preise, fünf Fenster, Bewertung, Kontakt und Handy-Leiste genau so wie auf der Startseite."""
+    unter = lambda x: x.replace('href="#oben"', 'href="./"').replace('href="#leistungen"', 'href="./#leistungen"').replace('href="#preise"', 'href="preise.html"')
+    return {"fest": unter(_block(page, '<div class="fest"', '</div></div>')),
+            "kopf": unter(_block(page, '<header class="kopf">', '</header>')),
+            "preise": _block(page, '<section class="preise"', '</section>'),
+            "ablauf": _block(page, '<section class="ablauf"', '</section>'),
+            "stimmen": _block(page, '<section class="stimmen">', '</section>') if '<section class="stimmen">' in page else "",
+            "kontakt": _block(page, '<section class="kontakt"', '</section>'),
+            "unten": _block(page, '<div class="unten-leiste">', '</div></div>')}
+
+
+def nacht_held(h1, satz, knopf, href, eyebrow=None, klein=False):
+    et = SEITE["etage"]
+    SEITE["etage"] = None
+    if href.startswith("tel:"):  # Anruf-Knopf steht schon daneben
+        knopf, href = "Anfrage-Formular", "kontakt.html#anfrage"
+    vor = f'<p class="vor-p">{E(eyebrow)}</p>' if eyebrow else ""
+    wa = (f'<p class="zeit">Oder <a href="{wa_link()}" target="_blank" rel="noopener">Fotos per WhatsApp schicken</a> – Antwort meist in unter 2 Stunden.</p>'
+          if F.get("whatsapp") else '<p class="zeit">Rund um die Uhr erreichbar, 7 Tage die Woche.</p>')
+    g = (f'<div><dt>Google</dt><dd><a href="{E(GOOGLE["profil"])}" target="_blank" rel="noopener">{E(GOOGLE["sterne"])} ★ · {GOOGLE["anzahl"]} Bewertungen</a></dd></div>'
+         if GOOGLE else '<div><dt>Rückmeldung</dt><dd>meist unter 2 Std.</dd></div>')
+    punkt = (f'<div class="tipp-punkte da" aria-hidden="true"><span data-k="{et}"><i></i><b>Hier: {E(ETAGE_NAME[et])}</b></span></div>' if et else "")
+    return f"""<section class="buehne unter" id="oben" data-status="haus"{f' data-etage="{et}"' if et else ''} aria-label="Kopfbereich">
+  <div class="verlauf" aria-hidden="true"></div>
+  {NACHT_BLOECKE["kopf"]}
+  <div class="held">
+    {vor}<h1 id="h1">{h1}</h1>
+    <p class="text">{E(satz)}</p>
+    <div class="knoepfe">{nacht_ruf("ruf gross")}<a class="knopf rand" href="{href}">{E(knopf)}</a></div>
+    {wa}
+    <dl class="fakten"><div><dt>Besichtigung</dt><dd>0 €</dd></div><div><dt>Preis</dt><dd>fest vor Beginn</dd></div>{g}</dl>
+  </div>{punkt}
+</section>
+<main id="inhalt">
+<div class="alt">
+"""
+
+
+def nacht_leist(titel, ausser=None):
+    li = "".join(f'      <li><a href="{l["slug"]}.html"><b>{E(l["name"])}</b><span>{E(l["kurz"], quote=False)}</span></a></li>\n'
+                 for l in SITE["leistungen"] if l["slug"] != ausser)
+    return NACHT_ZU + f"""<section class="leist" id="leistungen">
+  <div class="wrap">
+    <h2>{E(titel.rstrip("."))}.</h2>
+    <p class="einl">Von einem einzelnen Schrank bis zum ganzen Haus.</p>
+    <ul class="leist-liste">
+{li}    </ul>
+  </div>
+</section>
+""" + NACHT_AUF
+
+
+def nacht_fragen(titel, faq):
+    k = "".join(f'      <details{" open" if i == 0 else ""}><summary>{E(f["q"], quote=False)}</summary><p>{E(f["a"], quote=False)}</p></details>\n' for i, f in enumerate(faq))
+    return NACHT_ZU + f"""<section class="fragen" id="fragen">
+  <div class="wrap">
+    <h2>{E(titel.rstrip("."))}.</h2>
+    <div class="faq">
+{k}    </div>
+  </div>
+</section>
+""" + NACHT_AUF
+
+
+def nacht_mehr_antworten(ausser=None, titel="Mehr Antworten"):
+    mehr = "".join(f'<li><a href="{r["slug"]}.html">{E(r["frage"], quote=False)}</a></li>' for r in RAT if r["slug"] != ausser)
+    return NACHT_ZU + f"""<section class="fragen mehr-antw">
+  <div class="wrap">
+    <h3>{E(titel)}</h3>
+    <ul class="mehr">{mehr}</ul>
+  </div>
+</section>
+""" + NACHT_AUF
+
+
+def nacht_fuss():
+    leist = "".join(f'<li><a href="{l["slug"]}.html">{E(l["name"])}</a></li>' for l in LEIST)
+    bez = "".join(f'<li><a href="einsatzgebiet.html#{slugify(b)}">{E(b)}</a></li>' for b in BEZIRKE) + f'<li><a href="einsatzgebiet.html">Alle {len(ORTE)} Stadtteile</a></li>'
+    rat = "".join(f'<li><a href="{r["slug"]}.html">{E(r["kurz_titel"])}</a></li>' for r in RAT[:5]) + '<li><a href="ratgeber.html">Alle Fragen</a></li>'
+    spalten = (f'<div class="fuss-spalten"><ul><li class="titel">Leistungen</li><li><a href="./">Entrümpelung Hamburg</a></li>{leist}</ul>'
+               f'<ul><li class="titel">Bezirke</li>{bez}</ul><ul><li class="titel">Ratgeber</li>{rat}</ul></div>')
+    k = NACHT_BLOECKE["kontakt"].replace('<nav class="fuss-links"', spalten + '<nav class="fuss-links"', 1)
+    return f"""</div>
+{k}
+</main>
+{NACHT_BLOECKE["unten"]}
+</div>
+<script>window.TA_FENSTER=1</script>
+<script src="{NACHT}e1.js"></script>
+<script src="{NACHT}unter.js"></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+ALT_WEG = (".laufband", ".lauf", ".kopf", ".menue", ".haupt", ".held", ".fuss", ".handy-leiste", ".skip", ".wort", "html")
+
+
+def alt_css():
+    """assets/site.css -> assets/nacht/alt.css: jede Regel gilt nur noch in .e1 .alt, Farben und Schrift wie die Startseite."""
+    css = re.sub(r"/\*.*?\*/", "", (ROOT / "assets" / "site.css").read_text(encoding="utf-8"), flags=re.S)
+
+    def bloecke(t):
+        i, out = 0, []
+        while i < len(t):
+            j = t.find("{", i)
+            if j < 0:
+                break
+            kopf, tiefe, k = t[i:j].strip(), 1, j + 1
+            while tiefe:
+                tiefe += {"{": 1, "}": -1}.get(t[k], 0)
+                k += 1
+            out.append((kopf, t[j + 1:k - 1]))
+            i = k
+        return out
+
+    def regel(sel):
+        sel = sel.strip()
+        if sel in (":root", "body"):
+            return ".e1 .alt"
+        if sel.startswith(ALT_WEG):
+            return None
+        return ".e1 .alt " + sel
+
+    def umbau(t):
+        out = []
+        for kopf, inhalt in bloecke(t):
+            if kopf.startswith("@font-face"):
+                continue
+            if kopf.startswith("@keyframes"):
+                out.append(f"{kopf}{{{inhalt}}}")
+            elif kopf.startswith("@media"):
+                innen = umbau(inhalt)
+                if innen:
+                    out.append(f"{kopf}{{{innen}}}")
+            else:
+                sels = [x for x in (regel(z) for z in kopf.split(",")) if x]
+                if sels:
+                    out.append(",".join(sels) + "{" + inhalt.strip() + "}")
+        return "\n".join(out)
+
+    neu = umbau(css).replace('"Figtree"', '"Inter Tight"')
+    neu = ("/* Automatisch erzeugt aus assets/site.css (src/build.py, alt_css). Nicht von Hand ändern. */\n" + neu +
+           "\n.e1 .alt{--sand:#eef1f6;--sand2:#e3e8f1;--blau:#0a1a3a;--blau2:#14203a;--text:#14203a;--leise:#3b4865;--gelb-hell:#fff3cc;"
+           "background:#eef1f6;color:#14203a;font:400 18px/1.6 \"Inter Tight\",system-ui,sans-serif;overflow:visible}\n")
+    (OUT / "assets" / "nacht").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets" / "nacht" / "alt.css").write_text(neu, encoding="utf-8")
+
+
 def startseite():
     t = f"Entrümpelung Hamburg ✓ Haushaltsauflösung ✓ ab {PREISE[0][2]} € | Hinnerk"
     d = "Entrümpelung in Hamburg: Wohnung, Haus, Keller, Nachlass, Messie-Wohnung, Büro. ✓ Kostenlose Besichtigung ✓ Festpreis ✓ In allen 99 Stadtteilen. Hinnerk aus " + F["stadtteil"] + "."
@@ -1266,6 +1459,7 @@ def startseite():
 </body>
 </html>
 """
+    NACHT_BLOECKE.update(nacht_bloecke_aus(page))
     write("index.html", page)
 
 
@@ -1275,6 +1469,7 @@ def leistungsseite(l):
     schema = [ld, faq_schema(l["faq"]), {"@type": "Service", "name": l["h1"], "serviceType": l["name"],
               "provider": {"@id": BASE + "#firma"}, "areaServed": {"@type": "City", "name": "Hamburg"}}]
     bk = L_FOTO[l["slug"]]
+    SEITE["etage"] = ETAGE_FUER.get(l["slug"])
     page = head(l["title"], l["description"], l["slug"] + ".html", schema, preload=bk) + bar()
     page += held(E(l["name"]) + " in Hamburg", l["lead"], "Kostenlos besichtigen lassen", "#anfrage", bk, eyebrow=("Hinnerk hilft" if l["slug"] in ZUSATZ else "Hinnerk räumt"), klein=True)
     secs = "".join(f'<h2>{E(s["h2"])}</h2>{s["html"]}' for s in l["sections"])
@@ -1285,6 +1480,8 @@ def leistungsseite(l):
 <div class="lesen"><div class="text">{k}{secs}</div>{seitenkasten(l['name'] + ' in Hamburg', 'Kostenlos besichtigen lassen', L_PREIS.get(l['slug']))}</div>
 </section>
 """
+    if NACHT_UNTER:
+        page += NACHT_ZU + NACHT_BLOECKE["preise"] + NACHT_AUF
     page += auftraege(AUFTR.get(l["slug"], []), "So sieht es bei uns aus" if all("bild" in e for e in AUFTR.get(l["slug"], [])) else "Vorher und nachher")
     page += stimmen()
     bz_l = [x for x in BZ if x["leistung"] == l["slug"]]
@@ -1522,7 +1719,11 @@ def rechtliches():
 
     def seite(path, titel, inhalt):
         p = head(f"{titel} | Hinnerk", f"{titel} von Hinnerk – Entrümpelung Hamburg.", path, robots="noindex,follow") + bar()
-        p += f'<section class="abschnitt"><div class="lesen"><div class="text"><h1 class="seitentitel">{titel}</h1>{inhalt}</div></div></section>'
+        if NACHT_UNTER:
+            p += held(titel, f"{titel} von Hinnerk – Entrümpelung Hamburg.", "Zur Startseite", "./", "hero", klein=True)
+            p += f'<section class="abschnitt"><div class="lesen"><div class="text">{inhalt}</div></div></section>'
+        else:
+            p += f'<section class="abschnitt"><div class="lesen"><div class="text"><h1 class="seitentitel">{titel}</h1>{inhalt}</div></div></section>'
         write(path, p + fuss())
     seite("impressum.html", "Impressum", f"""<h2>Angaben gemäß § 5 DDG</h2>
 <p>Hinnerk – Entrümpelung Hamburg<br>Inhaber: {E(F['inhaber'])}<br>{E(F['strasse'])}<br>{F['plz']} {E(F['ort'])}</p>
@@ -1591,6 +1792,7 @@ if __name__ == "__main__":
             shutil.copytree(ROOT / d, OUT / d)
         if (ROOT / "logo.png").exists():
             shutil.copy(ROOT / "logo.png", OUT / "logo.png")
+    alt_css()
     startseite()
     for l in LEIST:
         leistungsseite(l)
