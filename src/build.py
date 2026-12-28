@@ -278,17 +278,20 @@ def kurz_beschreibung(d, grenze=158):
     return cut[:cut.rfind(" ")].rstrip(" ,;:–-") + " …"
 
 
-def head(title, desc, path, schema=None, robots="index,follow", preload=None):
+def head(title, desc, path, schema=None, robots="index,follow", preload=None, stile=None, viewport="width=device-width, initial-scale=1"):
+    """stile: eigene Vorlade- und CSS-Zeilen (nur Startseite „Haus bei Nacht“), sonst Figtree + assets/site.css."""
     title, desc = kurz_titel(title), kurz_beschreibung(desc)
     graph = [firma_schema()] + (schema or [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     canon = BASE + ("" if path == "index.html" else path)
     pre = f'<link rel="preload" href="img/{FOTOS[preload]["datei"]}" as="image">\n' if preload else ""
+    if stile is None:
+        stile = f'<link rel="preload" href="assets/fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>\n{pre}<link rel="stylesheet" href="assets/site.css">'
     return f"""<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="{viewport}">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="robots" content="{robots}">
@@ -302,8 +305,7 @@ def head(title, desc, path, schema=None, robots="index,follow", preload=None):
 <meta name="theme-color" content="#1F2A44">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="preload" href="assets/fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-{pre}<link rel="stylesheet" href="assets/site.css">
+{stile}
 <script type="application/ld+json">{ld}</script>
 <!--gc--><script data-goatcounter="https://hinnerk-entruempelung.goatcounter.com/count" async src="/goatcounter-count.js"></script><script>document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n='';if(h.indexOf('tel:')===0)n='klick-telefon';else if(h.indexOf('https://wa.me/')===0)n='klick-whatsapp';else if(h.indexOf('mailto:')===0)n='klick-email';if(n)window.goatcounter.count({{path:n,title:location.pathname,event:true}});}});</script><!--/gc-->
 </head>
@@ -992,15 +994,15 @@ def llms_txt():
 
 
 # ---------------------------------------------------------------- Startseite
-def start_ratgeber():
+def start_wissen():
+    """Textabschnitt „Entrümpelung in Hamburg: das Wichtigste“ – unter den Fragen, im Aussehen der Fragen."""
     leist = ", ".join(f'<a href="{l["slug"]}.html">{E(l["name"])}</a>' for l in LEIST[:8])
     bez = ", ".join(f'<a href="einsatzgebiet.html#{slugify(b)}">{E(b)}</a>' for b in BEZIRKE)
-    return f"""<section class="abschnitt" aria-labelledby="wissen-h">
-<div class="lesen"><div class="text wissen">
-<p class="eyebrow">Ratgeber</p>
-<h2 id="wissen-h">Entrümpelung in Hamburg: das Wichtigste</h2>
-<p>Eine Entrümpelung heißt: Räume werden leer gemacht – vom einzelnen Keller bis zum ganzen Haus. Was bleiben soll, wird vorher abgesprochen. Alles andere wird getragen, verladen und getrennt entsorgt.</p>
-<details class="mehr"><summary>Mehr anzeigen</summary>
+    return f"""<section class="fragen wissen" id="wissen" aria-labelledby="wissen-h">
+  <div class="wrap">
+    <h2 id="wissen-h">Entrümpelung in Hamburg: das Wichtigste</h2>
+    <p class="einl">Eine Entrümpelung heißt: Räume werden leer gemacht – vom einzelnen Keller bis zum ganzen Haus. Was bleiben soll, wird vorher abgesprochen. Alles andere wird getragen, verladen und getrennt entsorgt.</p>
+    <div class="faq"><details><summary>Mehr anzeigen</summary><div class="wissen-text">
 <h3>Was eine Entrümpelung in Hamburg besonders macht</h3>
 <p>In vielen Hamburger Altbauten gibt es keinen Aufzug, dann wird alles durchs Treppenhaus getragen. In Vierteln wie Ottensen, Eimsbüttel oder St. Georg ist Parken schwierig, der Weg zum Wagen wird länger. Und entsorgt wird getrennt: Sperrmüll, Holz, Metall und Elektrogeräte gehen zum Beispiel zu den zwölf Recyclinghöfen der Stadtreinigung Hamburg.</p>
 <h3>Entrümpelung, Haushaltsauflösung, Wohnungsauflösung</h3>
@@ -1011,36 +1013,252 @@ def start_ratgeber():
 <p>Anfrage, kostenlose Besichtigung, fester Preis, Räumung am vereinbarten Tag, getrennte Entsorgung. Papiere, Fotos und Dinge, die wichtig aussehen, legen wir für Sie zur Seite.</p>
 <h3>Leistungen und Einsatzgebiet</h3>
 <p>Hinnerk übernimmt {leist} und mehr. Wir entrümpeln in allen sieben Bezirken – {bez} – und in allen 99 Hamburger Stadtteilen.</p>
-</details>
-</div></div>
+</div></details></div>
+  </div>
 </section>
+"""
+
+
+# ---------------------------------------------------------------- Startseite „Haus bei Nacht“
+# Vorlage: Talals Artifact „Hinnerk, Haus bei Nacht“. Dateien liegen unverändert in assets/nacht/
+# (e1.css, e1.js und haus/ nicht bearbeiten, eigene Änderungen nur in assets/nacht/hinnerk.css).
+# Nummer, Adresse, Preise, Leistungen, Stadtteile, Fragen, Ratgeber und Bewertung kommen aus site.json und build.py.
+NACHT = "assets/nacht/"
+SVG_TEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.6l1.9 4.8-2.4 1.6a12 12 0 0 0 6 6l1.6-2.4 4.8 1.9V19a1.6 1.6 0 0 1-1.7 1.6A16.2 16.2 0 0 1 3.400 5.200 1.600 1.600 0 0 1 5 3.500z"/></svg>'
+SVG_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c-5 0-9 3.500-9 7.900 0 2 .8 3.800 2.200 5.200L4 20.400l4.300-1.200c1.100.4 2.400.6 3.700.6 5 0 9-3.700 9-8.200S17 3.600 12 3.600z"/><path d="M8.300 11.500h.01M12 11.500h.01M15.700 11.500h.01"/></svg>'
+SVG_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 5.500h17v13h-17z"/><path d="M4 6.500l8 6.500 8-6.500"/></svg>'
+# Preisliste: Anzeigename und Zielseite je Zeile aus PREISE (Preis und Größe kommen aus PREISE)
+NACHT_PREISZEILE = {"Keller, Dachboden oder Garage": ("Keller, Dachboden, Garage", "keller-entruempeln-hamburg.html", None),
+                    "1-Zimmer-Wohnung": (None, "wohnungsaufloesung-hamburg.html", None),
+                    "2-Zimmer-Wohnung": (None, "wohnungsaufloesung-hamburg.html", None),
+                    "3-Zimmer-Wohnung": (None, "wohnungsaufloesung-hamburg.html", None),
+                    "4-Zimmer-Wohnung": (None, "wohnungsaufloesung-hamburg.html", None),
+                    "Haus": ("Ganzes Haus", "hausaufloesung-hamburg.html", None),
+                    "Messie-Wohnung": (None, "messie-wohnung-raeumen-hamburg.html", None),
+                    "Sperrmüll-Abholung": ("Sperrmüll abholen", "sperrmuell-abholen-hamburg.html", "direkt aus der Wohnung")}
+
+
+def euro(v):
+    return f"{v:,}".replace(",", ".") + " €"
+
+
+def _pr(name):
+    return {n: (g, v) for n, g, v in PREISE}[name]
+
+
+def nacht_ruf(cls="ruf", tab=""):
+    return f'<a class="{cls}" href="tel:{F["telefon_link"]}"{tab}>{SVG_TEL}<span><small>Jetzt anrufen</small><b>{F["telefon"]}</b></span></a>'
+
+
+def nacht_karte(fuer, ort, titel, text, zeilen, preis_text, preis, gross=True):
+    li = "".join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in zeilen)
+    return (f'<article class="karte" data-fuer="{fuer}" inert><p class="k-ort">{ort}</p><h2>{titel}</h2><p class="k-text">{text}</p><ul>{li}</ul>'
+            f'<p class="k-preis"><span>{preis_text}</span><b{" class=\"gross\"" if gross else ""}>{preis}</b></p></article>')
+
+
+NACHT_SCHILDER = """  <div class="schilder" aria-hidden="true">
+    <span class="schild" data-fuer="og2" data-p="2.9,3.0,1.2">Wohnzimmer</span><span class="schild" data-fuer="og2" data-p="7.4,2.8,1.2">Küche</span><span class="schild" data-fuer="og2" data-p="1.8,8.0,1.2">Schlafzimmer</span><span class="schild" data-fuer="og2" data-p="8.2,8.0,1.2">Flur</span>
+    <span class="schild" data-fuer="og1" data-p="2.6,3.2,1.2">Säcke und Kartons</span><span class="schild" data-fuer="og1" data-p="7.4,2.6,1.4">Küche</span><span class="schild" data-fuer="og1" data-p="1.9,8.2,1.2">Schlafzimmer</span><span class="schild" data-fuer="og1" data-p="8.0,8.0,1.2">Flur</span>
+    <span class="schild" data-fuer="laden" data-p="3.6,2.9,1.7">Verkaufsraum</span><span class="schild" data-fuer="laden" data-p="8.0,4.6,1.5">Theke</span><span class="schild" data-fuer="laden" data-p="1.8,8.7,1.4">Büro</span><span class="schild" data-fuer="laden" data-p="7.0,9.0,1.3">Lager</span>
+    <span class="schild" data-fuer="keller" data-p="1.9,1.6,1.4">Fahrräder, Reifen</span><span class="schild" data-fuer="keller" data-p="8.4,1.8,1.6">Waschkeller</span><span class="schild" data-fuer="keller" data-p="2.1,7.6,1.4">Möbel, Bretter</span><span class="schild" data-fuer="keller" data-p="7.4,6.6,1.6">Kartons, Säcke</span>
+    <span class="schild" data-fuer="dach" data-p="3.6,2.4,1.0">Teppiche, Kartons</span><span class="schild" data-fuer="dach" data-p="8.7,4.6,2.1">Alte Schränke</span><span class="schild" data-fuer="dach" data-p="3.4,6.6,1.3">Sofa, Matratze</span>
+    <span class="schild" data-fuer="garage" data-p="18.7,3.9,1.6">Regale, Sofa, Kartons</span><span class="schild" data-fuer="garage" data-p="18.6,.2,1.1">Säcke, Fahrräder</span>
+  </div>
 """
 
 
 def startseite():
     t = f"Entrümpelung Hamburg ✓ Haushaltsauflösung ✓ ab {PREISE[0][2]} € | Hinnerk"
     d = "Entrümpelung in Hamburg: Wohnung, Haus, Keller, Nachlass, Messie-Wohnung, Büro. ✓ Kostenlose Besichtigung ✓ Festpreis ✓ In allen 99 Stadtteilen. Hinnerk aus " + F["stadtteil"] + "."
-    page = head(t, d, "index.html", [faq_schema(START_FAQ), {"@type": "WebSite", "url": BASE, "name": "Hinnerk – Entrümpelung Hamburg", "inLanguage": "de"}], preload="hero")
-    page += bar()
-    page += held("Entrümpelung in Hamburg", "Wohnung, Haus, Keller oder Nachlass: Hinnerk besichtigt kostenlos und räumt zum festen Preis.",
-                 "Kostenlos besichtigen lassen", "#anfrage", "hero", eyebrow="Platz schaffen", chip=google_chip("g-chip g-chip-held"), preise=held_preise()).replace('<div class="held-karte">', '<div class="held-karte">' + notdienst_badge(), 1)
-    page += zwei_karten([("nachlassaufloesung-hamburg.html", "nachlass", "Sorgfältig und mit Ruhe", "Nachlass auflösen"),
-                         ("dachboden-entruempeln-hamburg.html", "speicher", "Endlich wieder Platz", "Dachboden & Speicher")])
-    page += vorteile(ab_preis=True)
-    page += leistungs_reihe()
-    page += start_preise()
-    page += auswahl()
-    page += dinge()
-    page += ablauf("In fünf Schritten leer", "Vom ersten Satz bis zum leeren Raum. Den Preis kennen Sie, bevor jemand eine Kiste anfasst.")
-    page += vergleich()
-    page += auftraege([AUFTR[s][i] for s, i in AUFTR["_startseite"]], "Vorher und nachher", "auf-start")
-    page += stimmen()
-    page += finder()
-    page += fragen("Häufige Fragen", START_FAQ, n=len(START_FAQ))
-    page += weitere_fragen(titel="Mehr Antworten")
-    page += start_ratgeber()
-    page += anfrage("Startseite")
-    page += fuss()
+    stile = (f'<link rel="preload" href="{NACHT}schrift/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+             f'<link rel="preload" href="{NACHT}foto/start-haus-breit.webp" as="image" media="(min-width:761px)">\n'
+             f'<link rel="preload" href="{NACHT}foto/start-haus-hoch.webp" as="image" media="(max-width:760px)">\n'
+             f'<link rel="stylesheet" href="{NACHT}e1.css">\n<link rel="stylesheet" href="{NACHT}hinnerk.css">')
+    page = head(t, d, "index.html", [faq_schema(START_FAQ), {"@type": "WebSite", "url": BASE, "name": "Hinnerk – Entrümpelung Hamburg", "inLanguage": "de"}],
+                stile=stile, viewport="width=device-width,initial-scale=1,viewport-fit=cover")
+    tel, mail = F["telefon_link"], F["email"]
+    mail_href = f'mailto:{mail}?subject={quote("Anfrage Entrümpelung")}'
+    nav = ('<a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="einsatzgebiet.html">Stadtteile</a>'
+           '<a href="ratgeber.html">Ratgeber</a><a href="#kontakt">Kontakt</a>')
+    keller, z1, z2, z3, messie = (_pr("Keller, Dachboden oder Garage"), _pr("1-Zimmer-Wohnung"), _pr("2-Zimmer-Wohnung"),
+                                  _pr("3-Zimmer-Wohnung"), _pr("Messie-Wohnung"))
+    ab = lambda p: "ab " + euro(p[1])
+    wahl = [("dach", "Dachboden", "Dachboden", "Entrümpeln, tragen, abfahren", ab(keller)),
+            ("og2", "Wohnung, 2. Stock", "Wohnung", "Wohnungsauflösung, 2 Zimmer", ab(z2)),
+            ("og1", "Messie-Wohnung, 1. Stock", "Messie-Wohnung", "Diskret und ohne Vorwürfe", ab(messie)),
+            ("laden", "Laden, Erdgeschoss", "Laden", "Firmenauflösung mit Büro", "Festpreis nach Besichtigung"),
+            ("keller", "Keller", "Keller", f"Kellerraum {keller[0]}", ab(keller)),
+            ("garage", "Garage", "Garage", "Leer geräumt, Auto passt wieder rein", ab(keller))]
+    knoepfe = "".join(f'    <button class="wahl" type="button" data-ziel="{z}" data-titel="{E(ti)}" data-info="{E(i)}" data-preis="{E(p)}"><i></i>{E(n)}</button>\n'
+                      for z, ti, n, i, p in wahl)
+    karten = [nacht_karte("dach", "Unterm Dach", "Dachboden", "Kisten, Koffer, alte Möbel: Wir tragen alles herunter, auch über steile Treppen und Luken.",
+                          [(keller[0], ab(keller)), ("Tragen und verladen", "inklusive"), ("Transport, Entsorgung", "inklusive")], "Richtpreis ab", euro(keller[1])),
+              nacht_karte("og2", "2. Stock", "Wohnung auflösen", "Was Sie behalten möchten, bleibt stehen. Was noch Wert hat, rechnen wir an.",
+                          [("1 Zimmer", ab(z1)), ("2 Zimmer", ab(z2)), ("3 Zimmer", ab(z3))], "2 Zimmer ab", euro(z2[1])),
+              nacht_karte("og1", "1. Stock", "Messie-Wohnung", "Stark vollgestellte Wohnungen räumen wir diskret und ohne Vorwürfe.",
+                          [("Besichtigung", "kostenlos"), ("Wichtige Papiere", "legen wir zur Seite"), ("Grundreinigung", "auf Wunsch")], "Richtpreis ab", euro(messie[1])),
+              nacht_karte("laden", "Erdgeschoss", "Laden oder Büro", "Laden, Lager, Werkstatt oder Praxis: leer geräumt, passend zum Übergabetermin.",
+                          [("Möbel, Technik, Kartons", "kommt alles raus"), ("Am Wochenende", "ohne Aufpreis"), ("Transport, Entsorgung", "inklusive")], "Ihr Preis", "Festpreis nach Besichtigung", gross=False),
+              nacht_karte("keller", "Untergeschoss", "Keller", "Kellerabteil oder ganzer Keller: Wir tragen alles nach oben und fahren es weg.",
+                          [(keller[0], ab(keller)), ("Tragen und verladen", "inklusive"), ("Transport, Entsorgung", "inklusive")], "Richtpreis ab", euro(keller[1])),
+              nacht_karte("garage", "Neben dem Haus", "Garage", "Garage, Schuppen oder Gartenhaus: leer geräumt, damit das Auto wieder reinpasst.",
+                          [(keller[0], ab(keller)), ("Holz, Metall, Elektro", "getrennt entsorgt"), ("Transport, Entsorgung", "inklusive")], "Richtpreis ab", euro(keller[1]))]
+    karten = "".join(f"    {k}\n" for k in karten)
+
+    page += f"""<div class="seite e1">
+<div class="fest" aria-hidden="true"><div class="fest-in"><a class="fest-logo" href="#oben" tabindex="-1"><img src="{NACHT}logo-hinnerk.svg" alt="" width="66" height="32"></a><nav>{nav.replace('">', '" tabindex="-1">')}</nav>{nacht_ruf(tab=' tabindex="-1"')}</div></div>
+<section class="buehne" id="oben" data-status="laden" aria-label="Haus zum Antippen">
+  <canvas aria-hidden="true"></canvas>
+  <div class="verlauf" aria-hidden="true"></div>
+  <header class="kopf">
+    <a class="marke" href="#oben" aria-label="Hinnerk, Entrümpelung Hamburg, Startseite"><img src="{NACHT}logo-hinnerk.svg" alt="" width="58" height="28"><span>Entrümpelung<br>Hamburg</span></a>
+    <nav class="pille" aria-label="Hauptmenü">{nav}</nav>
+    <div class="kopf-r"><a class="notdienst" href="{NOTFALL_SLUG}.html"><i></i>Notdienst 24/7</a>{nacht_ruf()}</div>
+  </header>
+  <div class="held">
+    <h1><span class="vor">Entrümpelung in Hamburg</span>Zeigen Sie drauf.<br>Hinnerk räumt aus.</h1>
+    <p class="text"><span class="nur-maus">Klicken Sie auf ein Stockwerk. Sie sehen, wie es leer wird und was es kostet.</span><span class="nur-touch">Tippen Sie auf ein Stockwerk. Sie sehen, wie es leer wird und was es kostet.</span></p>
+    <div class="knoepfe">{nacht_ruf("ruf gross")}<a class="knopf rand" href="#kontakt">Besichtigung anfragen</a></div>
+    <p class="zeit">Rund um die Uhr erreichbar, 7 Tage die Woche.</p>
+    <dl class="fakten"><div><dt>Besichtigung</dt><dd>0 €</dd></div><div><dt>Rückmeldung</dt><dd>meist unter 2 Std.</dd></div><div><dt>Preis</dt><dd>fest vor Beginn</dd></div></dl>
+  </div>
+  <div class="auswahl" role="group" aria-label="Etage wählen">
+{knoepfe}  </div>
+  <div class="tip" aria-hidden="true"><b class="tip-t"></b><span class="tip-i"></span><strong class="tip-p"></strong><em>Klicken und hineinschauen</em></div>
+
+{NACHT_SCHILDER}
+  <div class="rahmen">
+{karten}    <div class="steuer">
+      <div class="schalter" role="group" aria-label="Vorher und nachher"><button type="button" data-weg="0" class="an" aria-pressed="true">Vorher</button><button type="button" data-weg="1" aria-pressed="false">Nachher</button></div>
+      <a class="knopf ruf-k" href="tel:{tel}">{SVG_TEL}Anrufen: {F["telefon"]}</a>
+      <button class="zurueck" type="button" data-zurueck>Zurück zum Haus</button>
+    </div>
+  </div>
+  <p class="legende"><i></i><span class="vorher">Alles in Orange kommt weg</span><span class="nachher">Alles raus, alles leer</span></p>
+</section>
+
+<main id="inhalt">
+"""
+    # Preise
+    zeilen = ""
+    for n, g, v in PREISE:
+        name, href, klein = NACHT_PREISZEILE.get(n, (None, "preise.html", None))
+        zeilen += f'      <li><a href="{href}"><span>{E(name or n)}</span><small>{E(klein or g)}</small><b>ab {euro(v)}</b></a></li>\n'
+    page += f"""<section class="preise" id="preise">
+  <div class="wrap">
+    <h2>Was kostet eine Entrümpelung in Hamburg?</h2>
+    <p class="einl">Richtpreise inklusive Arbeit, Transport und Entsorgung. Den festen Preis nennen wir nach der kostenlosen Besichtigung.</p>
+    <ul class="liste">
+{zeilen}    </ul>
+    <p class="frage"><span>Fragen zum Preis? Rufen Sie an.</span>{nacht_ruf()}</p>
+  </div>
+</section>
+
+<section class="ablauf" id="ablauf">
+  <div class="wrap">
+    <h2>In fünf Schritten leer.</h2>
+    <p class="einl">Alles in Orange kommt weg.</p>
+    <ol class="fensterreihe">
+      <li><div class="fenster"><img src="{NACHT}foto/raum1-aus.webp" alt="" width="600" height="646"><img class="hell" src="{NACHT}foto/raum1-an.webp" alt="Voller Raum mit Schrank, Sofa, Kartons und Säcken" width="600" height="646"></div><h3>Anfrage</h3><p>Anruf, WhatsApp oder <span style="white-space:nowrap">E-Mail</span>. Ein Foto hilft, ist aber kein Muss.</p></li>
+      <li><div class="fenster"><img src="{NACHT}foto/raum2-aus.webp" alt="" width="600" height="646"><img class="hell" src="{NACHT}foto/raum2-an.webp" alt="Derselbe Raum, die ersten Sachen sind orange markiert" width="600" height="646"></div><h3>Besichtigung</h3><p>Hinnerk sieht sich alles vor Ort an. Kostenlos und unverbindlich.</p></li>
+      <li><div class="fenster"><img src="{NACHT}foto/raum3-aus.webp" alt="" width="600" height="646"><img class="hell" src="{NACHT}foto/raum3-an.webp" alt="Alles, was wegkommt, ist orange" width="600" height="646"></div><h3>Festpreis</h3><p>Sie kennen den Preis, bevor jemand eine Kiste anfasst.</p></li>
+      <li><div class="fenster"><img src="{NACHT}foto/raum4-aus.webp" alt="" width="600" height="646"><img class="hell" src="{NACHT}foto/raum4-an.webp" alt="Fast leerer Raum, die letzten Kartons stehen auf der Sackkarre" width="600" height="646"></div><h3>Räumung</h3><p>Am vereinbarten Tag. Was Sie behalten möchten, bleibt stehen.</p></li>
+      <li><div class="fenster"><img src="{NACHT}foto/raum5-aus.webp" alt="" width="600" height="646"><img class="hell" src="{NACHT}foto/raum5-an.webp" alt="Leerer, gefegter Raum mit Besen in der Ecke" width="600" height="646"></div><h3>Entsorgung</h3><p>Sperrmüll, Holz, Metall und Elektrogeräte gehen getrennt zu den Recyclinghöfen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="echt" id="arbeiten">
+  <div class="wrap">
+    <h2>Und so sieht es in echt aus.</h2>
+    <p class="einl">Ziehen Sie den Griff nach links und rechts.</p>
+    <div class="paare">
+      <figure class="breit"><div class="wisch" style="--p:50%"><img src="img/wohnungsaufloesung-hamburg-wohnzimmer-nachher.webp" alt="Wohnzimmer vor und nach der Räumung: nachher, leer" loading="lazy"><img class="oben" src="img/wohnungsaufloesung-hamburg-wohnzimmer-vorher.webp" alt="Wohnzimmer vor und nach der Räumung: vorher, voll" loading="lazy"><i class="linie"></i><input type="range" min="0" max="100" aria-label="Vorher und nachher vergleichen: Wohnzimmer vor und nach der Räumung"></div><figcaption>Wohnzimmer vor und nach der Räumung</figcaption></figure>
+      <figure><div class="wisch hoch" style="--p:50%"><img src="img/messie-wohnung-hamburg-kueche-nachher.webp" alt="Küche in einer Messie-Wohnung: nachher, leer" loading="lazy"><img class="oben" src="img/messie-wohnung-hamburg-kueche-vorher.webp" alt="Küche in einer Messie-Wohnung: vorher, voll" loading="lazy"><i class="linie"></i><input type="range" min="0" max="100" aria-label="Vorher und nachher vergleichen: Küche in einer Messie-Wohnung"></div><figcaption>Küche in einer Messie-Wohnung</figcaption></figure>
+      <figure><div class="wisch hoch" style="--p:50%"><img src="img/dachboden-entruempeln-hamburg-nachher-2.webp" alt="Dachboden vor und nach der Räumung: nachher, leer" loading="lazy"><img class="oben" src="img/dachboden-entruempeln-hamburg-vorher-2.webp" alt="Dachboden vor und nach der Räumung: vorher, voll" loading="lazy"><i class="linie"></i><input type="range" min="0" max="100" aria-label="Vorher und nachher vergleichen: Dachboden vor und nach der Räumung"></div><figcaption>Dachboden vor und nach der Räumung</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+"""
+    # Bewertung (Zahlen und Zitat aus site.json)
+    if GOOGLE and STIMMEN:
+        s = STIMMEN[0]
+        page += f"""<section class="stimmen">
+  <div class="wrap">
+    <h2><span class="note">{E(GOOGLE["sterne"])}</span> Sterne bei Google.</h2>
+    <div class="zitate">
+      <blockquote><p>„{E(s["text"], quote=False)}“</p><cite>{E(s["name"])}, {E(s["auftrag"])}, {E(s["quelle"])}-Bewertung, {E(s["monat"])}</cite></blockquote>
+      <p class="alle"><a class="knopf rand" href="{E(GOOGLE["profil"])}">Alle {GOOGLE["anzahl"]} Bewertungen bei Google</a></p>
+    </div>
+  </div>
+</section>
+
+"""
+    leist = "".join(f'      <li><a href="{l["slug"]}.html"><b>{E(l["name"])}</b><span>{E(l["kurz"], quote=False)}</span></a></li>\n' for l in SITE["leistungen"])
+    opts = "".join(f'<optgroup label="Bezirk {E(b)}">' + "".join(f'<option value="{o["slug"]}.html">{E(o["name"])}</option>'
+                   for o in sorted([o for o in ORTE if o["bezirk"] == b], key=lambda x: x["name"])) + '</optgroup>' for b in BEZIRKE)
+    bez = "".join(f'<a href="einsatzgebiet.html#{slugify(b)}">{E(b)}</a>' for b in BEZIRKE)
+    faq = "".join(f'      <details{" open" if i == 0 else ""}><summary>{E(f["q"], quote=False)}</summary><p>{E(f["a"], quote=False)}</p></details>\n' for i, f in enumerate(START_FAQ))
+    mehr = "".join(f'<li><a href="{r["slug"]}.html">{E(r["frage"], quote=False)}</a></li>' for r in RAT)
+    page += f"""<section class="leist" id="leistungen">
+  <div class="wrap">
+    <h2>Was Hinnerk räumt.</h2>
+    <p class="einl">Von einem einzelnen Schrank bis zum ganzen Haus.</p>
+    <ul class="leist-liste">
+{leist}    </ul>
+  </div>
+</section>
+
+<section class="orte" id="stadtteile">
+  <div class="wrap">
+    <div><h2>Wo wohnen Sie?</h2><p class="einl">Hinnerk ist in allen {len(ORTE)} Hamburger Stadtteilen und im Umland unterwegs.</p></div>
+    <div class="orte-r"><label for="ort-wahl">Ihr Stadtteil</label><select id="ort-wahl"><option value="">Stadtteil wählen …</option>{opts}</select>
+    <p class="bezirke">{bez}</p></div>
+  </div>
+</section>
+
+<section class="fragen" id="fragen">
+  <div class="wrap">
+    <h2>Häufige Fragen.</h2>
+    <div class="faq">
+{faq}    </div>
+    <h3>Mehr Antworten</h3>
+    <ul class="mehr">{mehr}</ul>
+  </div>
+</section>
+
+"""
+    page += start_wissen()
+    # Kontakt und Fuß: alle Seiten, auf die die alte Startseite verlinkt hat, bleiben erreichbar
+    weitere = [("preise.html", "Preise"), ("preise.html#rechner", "Kostenrechner"), ("kontakt.html", "Kontakt"), ("kontakt.html#anfrage", "Anfrageformular"),
+               ("ueber-hinnerk.html", "Über Hinnerk"), (NOTFALL_SLUG + ".html", "Notdienst 24/7"), ("ratgeber.html", "Ratgeber"),
+               ("einsatzgebiet.html", f"Alle {len(ORTE)} Stadtteile")] + ([(GOOGLE["bewerten"], "Hinnerk bewerten")] if GOOGLE else [])
+    weitere = "".join(f'<a href="{E(h)}">{E(n)}</a>' for h, n in weitere)
+    page += f"""
+<section class="kontakt" id="kontakt">
+  <div class="wrap">
+    <h2>Was darf Hinnerk räumen?</h2>
+    <p class="einl">Rufen Sie an oder schicken Sie zwei, drei Fotos. Die Besichtigung kostet nichts.</p>
+    <ul class="wege3">
+      <li class="w-tel"><a href="tel:{tel}">{SVG_TEL}<span>Anrufen</span><b>{F["telefon"]}</b><small>Rund um die Uhr,<br>7 Tage die Woche.</small></a></li>
+      <li><a href="{wa_link()}">{SVG_WA}<span>WhatsApp</span><b>{F["telefon"]}</b><small>Schicken Sie uns zwei, drei Fotos.</small></a></li>
+      <li><a href="{mail_href}">{SVG_MAIL}<span>E-Mail</span><b class="adr">{mail}</b><small>Wir antworten meist in unter 2 Stunden.</small></a></li>
+    </ul>
+    <div class="fuss"><p><b>Hinnerk, Entrümpelung Hamburg</b><br>{E(F["strasse"])}, {F["plz"]} {E(F["ort"])}</p><p>Rund um die Uhr erreichbar,<br>7 Tage die Woche</p><p><a href="tel:{tel}">{F["telefon"]}</a><br><a href="{mail_href}">{mail}</a></p><p>Ganz Hamburg und Umland<br><a href="impressum.html">Impressum</a>, <a href="datenschutz.html">Datenschutz</a></p><nav class="fuss-links" aria-label="Weitere Seiten">{weitere}</nav></div>
+  </div>
+</section>
+</main>
+<div class="unten-leiste"><div class="ul-in"><a class="ul-ruf" href="tel:{tel}">{SVG_TEL}<span class="ul-wort">Anrufen</span><b class="ul-nr">{F["telefon"]}</b></a><a class="ul-wa" href="{wa_link()}">{SVG_WA}<span>WhatsApp</span></a></div></div>
+</div>
+<script src="{NACHT}haus/kino3d.js"></script>
+<script>window.TA_FENSTER=1</script>
+<script>window.TA_HAUS_OPT={{basis:"{NACHT}haus/"}}</script>
+<script src="{NACHT}e1.js"></script>
+<script>document.getElementById("ort-wahl").addEventListener("change",function(){{if(this.value)location.href=this.value}})</script>
+</body>
+</html>
+"""
     write("index.html", page)
 
 
