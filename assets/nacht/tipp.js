@@ -1,5 +1,6 @@
 /* Hinnerk: Tipp am Haus. Gelbe Punkte auf den Stockwerken (B) und gelbe Zeile über den Knöpfen (C).
-   Beides verschwindet, sobald der Kunde einmal aufs Haus oder einen Knopf drückt. e1.js und haus/ bleiben unverändert. */
+   Die Punkte sind immer da, wenn das Haus zu sehen ist. Die Zeile verschwindet, sobald der Kunde einmal aufs Haus oder einen Knopf drückt.
+   e1.js und haus/ bleiben unverändert. */
 (function(){
   var b=document.querySelector('.e1 .buehne');if(!b)return;
   var pk=b.querySelector('.tipp-punkte'),ls=b.querySelector('.tipp-leiste'),cv=b.querySelector('canvas'),held=b.querySelector('.held');
@@ -22,7 +23,6 @@
     if(b.classList.contains('ohne3d')||!pk)return;
     if(!window.T||!T.C){if(++mal<200)setTimeout(los,300);return}
     (function bild(){
-      if(weg)return;
       if(b.dataset.status==='haus'){
         var rb=b.getBoundingClientRect();
         if(rb.bottom>0){
