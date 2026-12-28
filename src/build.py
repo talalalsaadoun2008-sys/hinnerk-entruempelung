@@ -1056,6 +1056,9 @@ def nacht_karte(fuer, ort, titel, text, zeilen, preis_text, preis, gross=True):
             f'<p class="k-preis"><span>{preis_text}</span><b{" class=\"gross\"" if gross else ""}>{preis}</b></p></article>')
 
 
+HAND_SVG = '<svg viewBox="0 0 24 24" fill="#fff" stroke="#14203a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15V4a2 2 0 0 1 4 0v5.5V9a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1"/></svg>'
+
+
 NACHT_SCHILDER = """  <div class="schilder" aria-hidden="true">
     <span class="schild" data-fuer="og2" data-p="2.9,3.0,1.2">Wohnzimmer</span><span class="schild" data-fuer="og2" data-p="7.4,2.8,1.2">Küche</span><span class="schild" data-fuer="og2" data-p="1.8,8.0,1.2">Schlafzimmer</span><span class="schild" data-fuer="og2" data-p="8.2,8.0,1.2">Flur</span>
     <span class="schild" data-fuer="og1" data-p="2.6,3.2,1.2">Säcke und Kartons</span><span class="schild" data-fuer="og1" data-p="7.4,2.6,1.4">Küche</span><span class="schild" data-fuer="og1" data-p="1.9,8.2,1.2">Schlafzimmer</span><span class="schild" data-fuer="og1" data-p="8.0,8.0,1.2">Flur</span>
@@ -1091,6 +1094,7 @@ def startseite():
             ("garage", "Garage", "Garage", "Leer geräumt, Auto passt wieder rein", ab(keller))]
     knoepfe = "".join(f'    <button class="wahl" type="button" data-ziel="{z}" data-titel="{E(ti)}" data-info="{E(i)}" data-preis="{E(p)}"><i></i>{E(n)}</button>\n'
                       for z, ti, n, i, p in wahl)
+    punkte = "".join(f'<span data-k="{z}"><i></i><b>{E(n)}</b></span>' for z, ti, n, i, p in wahl)
     karten = [nacht_karte("dach", "Unterm Dach", "Dachboden", "Kisten, Koffer, alte Möbel: Wir tragen alles herunter, auch über steile Treppen und Luken.",
                           [(keller[0], ab(keller)), ("Tragen und verladen", "inklusive"), ("Transport, Entsorgung", "inklusive")], "Richtpreis ab", euro(keller[1])),
               nacht_karte("og2", "2. Stock", "Wohnung auflösen", "Was Sie behalten möchten, bleibt stehen. Was noch Wert hat, rechnen wir an.",
@@ -1122,6 +1126,8 @@ def startseite():
     <p class="zeit">Rund um die Uhr erreichbar, 7 Tage die Woche.</p>
     <dl class="fakten"><div><dt>Besichtigung</dt><dd>0 €</dd></div><div><dt>Rückmeldung</dt><dd>meist unter 2 Std.</dd></div><div><dt>Preis</dt><dd>fest vor Beginn</dd></div></dl>
   </div>
+  <div class="tipp-punkte" aria-hidden="true">{punkte}</div>
+  <p class="tipp-leiste" aria-hidden="true">{HAND_SVG}<span class="nur-maus">Klicken Sie auf ein Stockwerk – am Haus oder hier unten</span><span class="nur-touch">Tippen Sie auf ein Stockwerk – am Haus oder hier unten</span><span class="t-ohne">Tippen Sie unten auf ein Stockwerk</span></p>
   <div class="auswahl" role="group" aria-label="Etage wählen">
 {knoepfe}  </div>
   <div class="tip" aria-hidden="true"><b class="tip-t"></b><span class="tip-i"></span><strong class="tip-p"></strong><em>Klicken und hineinschauen</em></div>
@@ -1255,6 +1261,7 @@ def startseite():
 <script>window.TA_FENSTER=1</script>
 <script>window.TA_HAUS_OPT={{basis:"{NACHT}haus/"}}</script>
 <script src="{NACHT}e1.js"></script>
+<script src="{NACHT}tipp.js"></script>
 <script>document.getElementById("ort-wahl").addEventListener("change",function(){{if(this.value)location.href=this.value}})</script>
 </body>
 </html>

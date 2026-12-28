@@ -54,3 +54,21 @@
 .e1 .fuss-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:22px;border-top:1px solid rgba(20,32,58,.18)}
 .e1 .fuss-links a{text-underline-offset:4px}
 @media (max-width:760px){.e1 .wissen{padding-top:0}.e1 .wissen-text{padding:0 18px 18px}.e1 .fragen .wissen-text h3{margin-top:18px;font-size:19px}.e1 .wissen-text p{font-size:17px}.e1 .fuss-links{gap:12px 22px}}
+/* Website: Tipp am Haus – gelbe Punkte auf den Stockwerken und gelbe Zeile über den Knöpfen (tipp.js) */
+.e1 .tipp-punkte{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}
+.e1 .tipp-punkte.da{opacity:1}
+.e1 .tipp-punkte span{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s}
+.e1 .tipp-punkte span.zu{opacity:0}
+.e1 .tipp-punkte i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#f2c230;box-shadow:0 0 0 7px rgba(242,194,48,.32),0 0 22px #f2c230}
+.e1 .tipp-punkte i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #f2c230;animation:tipp-puls 2s ease-out infinite}
+.e1 .tipp-punkte b{position:absolute;left:22px;top:-15px;white-space:nowrap;font-weight:600;font-size:15px;line-height:30px;padding:0 12px;border-radius:99px;color:#fff;background:rgba(10,20,45,.84)}
+.e1 .tipp-punkte span.links b{left:auto;right:22px}
+.e1 .tipp-leiste{position:absolute;z-index:4;right:32px;bottom:84px;display:flex;align-items:center;gap:10px;margin:0;padding:11px 20px 11px 14px;border-radius:99px;background:#f2c230;color:#14203a;font-weight:600;font-size:17px;line-height:1.25;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;animation:tipp-wipp 2.4s ease-in-out infinite;transition:opacity .4s}
+.e1 .tipp-leiste svg{flex:none;width:30px;height:30px}
+.e1 .tipp-leiste .t-ohne{display:none}
+.e1 .buehne.ohne3d .tipp-leiste .nur-maus,.e1 .buehne.ohne3d .tipp-leiste .nur-touch{display:none}.e1 .buehne.ohne3d .tipp-leiste .t-ohne{display:inline}
+.e1 .buehne.getippt .tipp-punkte,.e1 .buehne.getippt .tipp-leiste,.e1 .buehne:not([data-status=haus]):not([data-status=laden]) .tipp-punkte,.e1 .buehne:not([data-status=haus]):not([data-status=laden]) .tipp-leiste{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+@keyframes tipp-puls{0%{transform:scale(.7);opacity:1}100%{transform:scale(2.2);opacity:0}}
+@keyframes tipp-wipp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (max-width:760px){.e1 .tipp-leiste{left:16px;right:16px;bottom:156px;font-size:16px;padding:10px 16px 10px 12px}.e1 .tipp-punkte b{display:none}}
+@media (prefers-reduced-motion:reduce){.e1 .tipp-punkte i::after,.e1 .tipp-leiste{animation:none}}
