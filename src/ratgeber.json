@@ -335,6 +335,51 @@
   ]
  },
  {
+  "slug": "wohnung-ausmisten-hamburg",
+  "frage": "Wie miste ich meine Wohnung am besten aus?",
+  "kurz_titel": "Wohnung ausmisten",
+  "title": "Wohnung ausmisten: Tipps Raum für Raum | Hinnerk Hamburg",
+  "description": "Wohnung ausmisten im neuen Jahr: mit vier Kisten Raum für Raum vorgehen – und wohin in Hamburg mit Möbeln, Kleidung, Elektrogeräten und Sperrmüll.",
+  "foto": "kartons",
+  "kurz": "Am leichtesten geht es Raum für Raum und mit vier Kisten: Behalten, Verschenken, Verkaufen und Entsorgen. Fangen Sie klein an, zum Beispiel mit einer Schublade oder dem Flur, und planen Sie feste Zeiten ein. Gut erhaltene Sachen können Sie in Hamburg spenden oder verschenken, der Rest geht zum Recyclinghof oder zum Sperrmüll.",
+  "abschnitte": [
+   {
+    "h2": "Klein anfangen und Zeit einplanen",
+    "html": "<p>Wer alles auf einmal schaffen will, gibt oft nach dem ersten Schrank auf. Nehmen Sie sich lieber einen Raum pro Tag oder pro Wochenende vor. Starten Sie mit etwas Kleinem, etwa mit einer Schublade, dem Badschrank oder dem Flur. So sehen Sie schnell ein Ergebnis und bleiben dran.</p><p>Stellen Sie vorher Kisten oder stabile Säcke bereit. Überlegen Sie auch gleich, wann Sie zum Recyclinghof fahren oder den Sperrmüll bestellen. Dann steht nichts wochenlang im Flur herum.</p>"
+   },
+   {
+    "h2": "Die Vier-Kisten-Methode",
+    "html": "<ul><li><b>Behalten:</b> Was Sie regelmäßig benutzen oder was Ihnen wirklich viel bedeutet.</li><li><b>Verschenken oder spenden:</b> Gut erhaltene Dinge, die jemand anderes noch brauchen kann.</li><li><b>Verkaufen:</b> Wertvolleres, zum Beispiel Markenmöbel, Technik oder Sammlerstücke.</li><li><b>Entsorgen:</b> Kaputtes, Verschlissenes und alles, was niemand mehr nutzen kann.</li></ul><p>Eine einfache Faustregel: Was Sie seit einem Jahr nicht in der Hand hatten, brauchen Sie wahrscheinlich nicht. Bei Papieren, Fotos und Erbstücken lassen Sie sich dagegen ruhig Zeit.</p>"
+   },
+   {
+    "h2": "Raum für Raum: darauf achten",
+    "html": "<ul><li><b>Flur und Garderobe:</b> Schuhe und Jacken, die seit Jahren niemand trägt, zuerst aussortieren.</li><li><b>Küche:</b> Doppelte Geräte, angeschlagenes Geschirr und abgelaufene Vorräte.</li><li><b>Kleiderschrank:</b> Alles anprobieren, was Sie lange nicht getragen haben. Was nicht mehr passt, kommt in die Spendenkiste.</li><li><b>Bad:</b> Alte Kosmetik und abgelaufene Medikamente. Medikamente gehören nicht in Toilette oder Waschbecken: <a href=\"alte-medikamente-entsorgen-hamburg.html\">Alte Medikamente entsorgen</a>.</li><li><b>Keller und Dachboden:</b> Hier sammelt sich meist am meisten an. Planen Sie dafür die meiste Zeit ein oder holen Sie sich Hilfe: <a href=\"keller-entruempeln-hamburg.html\">Keller entrümpeln</a>, <a href=\"dachboden-entruempeln-hamburg.html\">Dachboden entrümpeln</a>.</li></ul>"
+   },
+   {
+    "h2": "Wohin mit den Sachen in Hamburg?",
+    "html": "<ul><li><b>Möbel und Hausrat:</b> Gut erhaltene Stücke nimmt zum Beispiel Stilbruch, das Gebrauchtwarenkaufhaus der Stadtreinigung. Weitere Möglichkeiten: <a href=\"moebel-spenden-hamburg.html\">Möbel spenden in Hamburg</a>.</li><li><b>Kleidung und Bücher:</b> <a href=\"alte-kleidung-entsorgen-hamburg.html\">Alte Kleidung entsorgen</a> und <a href=\"alte-buecher-entsorgen-hamburg.html\">Alte Bücher entsorgen</a>.</li><li><b>Elektrogeräte:</b> Sie gehören nicht in den Hausmüll: <a href=\"elektrogeraete-entsorgen-hamburg.html\">Elektrogeräte entsorgen</a>.</li><li><b>Große Teile:</b> <a href=\"sperrmuell-anmelden-hamburg.html\">Sperrmüll anmelden</a> oder selbst zum <a href=\"recyclinghof-hamburg-was-darf-hin.html\">Recyclinghof</a> bringen.</li><li><b>Farben, Lacke und Batterien:</b> <a href=\"sondermuell-entsorgen-hamburg.html\">Sondermüll entsorgen</a>.</li></ul><p>Bitte stellen Sie nichts mit einem Zettel „zu verschenken“ an die Straße. Das kann als illegal abgestellter Sperrmüll gelten und teuer werden: <a href=\"zu-verschenken-an-die-strasse-stellen.html\">mehr dazu</a>.</p>"
+   },
+   {
+    "h2": "Wenn es zu viel wird",
+    "html": "<p>Manchmal ist es einfach zu viel: ein voller Keller, die Wohnung der Eltern oder zu wenig Zeit. Dann übernimmt Hinnerk das Tragen, Sortieren und Entsorgen. Wir schauen uns vorher alles kostenlos an und nennen Ihnen einen festen Preis. Gut erhaltene Sachen rechnen wir an. Sie entscheiden, was bleibt – den Rest nehmen wir mit.</p>"
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Stadtreinigung Hamburg: INFO-Broschüre 2026 (Recyclinghöfe, Sperrmüll, Sondermüll)",
+    "url": "https://files.stadtreinigung.hamburg/SRH_25_028_Info_Broschuere_2026_Web.pdf"
+   },
+   {
+    "titel": "Hamburg Tourismus: Stilbruch Altona",
+    "url": "https://www.hamburg-tourism.de/shoppen-geniessen/shoppen-in-hamburg/stilbruch-altona"
+   },
+   {
+    "titel": "Stiftung Warentest: Verschenke-Kisten auf der Straße sind nicht erlaubt",
+    "url": "https://www.test.de/Muellentsorgung-Verschenke-Kisten-auf-der-Strasse-sind-nicht-erlaubt-6250518-0/"
+   }
+  ]
+ },
+ {
   "slug": "sperrmuell-anmelden-hamburg",
   "frage": "Wie meldet man Sperrmüll in Hamburg an?",
   "kurz_titel": "Sperrmüll anmelden",
