@@ -1388,5 +1388,119 @@
     "url": "https://serviceportal.hamburg.de/HamburgGateway/Service/Entry/SONNUSTR"
    }
   ]
+ },
+ {
+  "slug": "unterlagen-nach-todesfall-aufbewahren",
+  "frage": "Welche Unterlagen muss man nach einem Todesfall aufbewahren?",
+  "kurz_titel": "Unterlagen nach Todesfall",
+  "title": "Unterlagen nach Todesfall: Was aufheben, was darf weg? | Hinnerk",
+  "description": "Haushaltsauflösung nach einem Todesfall: Welche Papiere Erben sichern müssen, wie lange Rechnungen, Kontoauszüge und Steuerunterlagen aufbewahrt werden und wie man den Rest sicher entsorgt.",
+  "foto": "nachlass",
+  "kurz": "Vor jeder Räumung sollten Erben alle Papiere sichern und durchsehen. Ein gefundenes Testament muss sofort beim Nachlassgericht abgegeben werden. Urkunden, Versicherungs-, Renten- und Immobilienunterlagen bleiben dauerhaft. Kontoauszüge und Rechnungen meist 3 Jahre, Handwerkerrechnungen 2 Jahre, Steuerbelege rund 4 Jahre. Alles mit persönlichen Daten wird vor dem Altpapier geschreddert.",
+  "abschnitte": [
+   {
+    "h2": "Zuerst: Papiere sichern, nichts wegwerfen",
+    "html": "<p>Bevor die Wohnung geräumt wird, sollten alle Ordner, Schubladen und Briefstapel durchgesehen werden. Oft stecken dort Verträge, Versicherungen oder Kontoauszüge, die Erben für die Abwicklung brauchen. Die Verbraucherzentrale Hamburg rät zum Beispiel, die Kontoauszüge des letzten Jahres auf Daueraufträge und Lastschriften zu prüfen – so finden Sie Verträge, die gekündigt werden müssen.</p><p>Wer noch nicht weiß, ob er das Erbe annimmt, sollte nur sichern und nichts verkaufen oder entsorgen. Mehr dazu: <a href=\"erbe-ausgeschlagen-wer-raeumt-wohnung.html\">Erbe ausgeschlagen – wer räumt die Wohnung?</a></p>"
+   },
+   {
+    "h2": "Testament gefunden? Sofort abgeben",
+    "html": "<p>Wer ein Testament findet, muss es unverzüglich beim Nachlassgericht abliefern (<a href=\"https://www.gesetze-im-internet.de/bgb/__2259.html\">§ 2259 BGB</a>) – auch wenn es alt ist oder ungültig scheint. In Hamburg ist das Nachlassgericht beim Amtsgericht. Das Gericht eröffnet das Testament. Banken verlangen danach meist einen Erbschein oder eine beglaubigte Abschrift des eröffneten Testaments mit Eröffnungsprotokoll.</p>"
+   },
+   {
+    "h2": "Diese Unterlagen dauerhaft aufheben",
+    "html": "<ul><li>Geburts-, Heirats- und Sterbeurkunden, Scheidungsurteile, Erbscheine</li><li>Kaufverträge, Kreditunterlagen und Grundbuchauszüge zu Immobilien</li><li>Lebensversicherungen, Sparbücher und Wertpapiere in Papierform</li><li>Renten- und Sozialversicherungsunterlagen, Zeugnisse</li><li>Steuerbescheide (die Verbraucherzentrale rät: am besten dauerhaft)</li><li>Gerichtsurteile und Vollstreckungsbescheide: 30 Jahre</li></ul>"
+   },
+   {
+    "h2": "Diese Unterlagen dürfen nach Ablauf der Frist weg",
+    "html": "<ul><li><b>2 Jahre:</b> Handwerkerrechnungen von Mietern und Privatleuten (bei Eigentümern oder Vermietern 6 Jahre), Kassenbons, Kaufbelege und Garantieunterlagen.</li><li><b>3 Jahre:</b> Kontoauszüge, Überweisungen und die meisten Rechnungen – dann endet die regelmäßige Verjährung (<a href=\"https://www.gesetze-im-internet.de/bgb/__195.html\">§ 195 BGB</a>). Mietunterlagen wie Vertrag, Übergabeprotokoll und Nebenkostenabrechnungen: 3 Jahre nach Mietende.</li><li><b>Rund 4 Jahre:</b> Steuerunterlagen und Belege. Bei Selbstständigen gelten 10 Jahre.</li></ul><p>Wichtig: Die Frist läuft immer ab Ende des Jahres, in dem die Rechnung oder der Vertrag entstanden ist (<a href=\"https://www.gesetze-im-internet.de/bgb/__199.html\">§ 199 BGB</a>). Eine Rechnung vom Juni 2024 sollte also bis Ende 2027 bleiben. Die Angaben sind Richtwerte der Verbraucherzentrale und keine Rechts- oder Steuerberatung – im Einzelfall fragen Sie einen Steuerberater oder Anwalt.</p>"
+   },
+   {
+    "h2": "Papiere und Datenträger sicher entsorgen",
+    "html": "<p>Alles mit Namen, Adresse, Kontonummer oder Gesundheitsdaten gehört nicht einfach ins Altpapier. Schreddern Sie solche Papiere vorher. Alte Festplatten, Handys und USB-Sticks kommen nicht in den Hausmüll, sondern auf den Recyclinghof oder in den Elektrohandel. Die Daten sollten vorher gelöscht oder der Datenträger zerstört werden. Mehr dazu: <a href=\"elektrogeraete-entsorgen-hamburg.html\">Elektrogeräte entsorgen in Hamburg</a>.</p>"
+   },
+   {
+    "h2": "So hilft Hinnerk",
+    "html": "<p>Hinnerk besichtigt die Wohnung kostenlos und nennt einen festen Preis. Bei der Räumung legen wir Papiere, Fotos und Dinge, die wichtig aussehen, für Sie zur Seite – entschieden wird von Ihnen. Mehr dazu: <a href=\"nachlassaufloesung-hamburg.html\">Nachlassauflösung in Hamburg</a> und <a href=\"wohnung-nach-todesfall-aufloesen.html\">Wohnung nach einem Todesfall auflösen</a>.</p>"
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Verbraucherzentrale: Aufbewahrungspflichten – welche Unterlagen muss ich wie lange behalten?",
+    "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/aufbewahrungspflichten-welche-unterlagen-muss-ich-wie-lange-behalten-84296"
+   },
+   {
+    "titel": "Verbraucherzentrale Hamburg: Todesfall – was tun, wenn jemand stirbt?",
+    "url": "https://www.vzhh.de/themen/gesundheit-patientenschutz/patientenverfuegung-vorsorge/todesfall-was-tun-wenn-jemand-stirbt"
+   },
+   {
+    "titel": "Verbraucherzentrale Niedersachsen: Aufbewahrungsfristen – kann das weg?",
+    "url": "https://www.verbraucherzentrale-niedersachsen.de/wissen/vertraege-reklamation/kundenrechte/aufbewahrungsfristen-kann-das-weg-120019"
+   },
+   {
+    "titel": "§ 2259 BGB – Ablieferungspflicht",
+    "url": "https://www.gesetze-im-internet.de/bgb/__2259.html"
+   },
+   {
+    "titel": "§ 195 BGB – Regelmäßige Verjährungsfrist",
+    "url": "https://www.gesetze-im-internet.de/bgb/__195.html"
+   },
+   {
+    "titel": "§ 199 BGB – Beginn der regelmäßigen Verjährungsfrist",
+    "url": "https://www.gesetze-im-internet.de/bgb/__199.html"
+   }
+  ]
+ },
+ {
+  "slug": "beim-auszug-renovieren-pflicht",
+  "frage": "Muss ich beim Auszug renovieren?",
+  "kurz_titel": "Beim Auszug renovieren?",
+  "title": "Beim Auszug renovieren: Wann Mieter streichen müssen | Hinnerk",
+  "description": "Muss ich beim Auszug streichen? Wann Renovierungsklauseln im Mietvertrag unwirksam sind, was bei unrenoviert übernommenen Wohnungen gilt und was bei knalligen Farben droht.",
+  "foto": "wohnung",
+  "kurz": "Oft nicht. Gesetzlich muss der Vermieter renovieren. Nur eine wirksame Klausel im Mietvertrag überträgt das auf den Mieter – und viele Klauseln sind unwirksam, etwa starre Fristen oder Pflichten zur Endrenovierung. Wer die Wohnung unrenoviert übernommen hat, muss in der Regel gar nicht renovieren. Knallige Farben sollten Sie vor der Übergabe aber neutral überstreichen.",
+  "abschnitte": [
+   {
+    "h2": "Was das Gesetz sagt",
+    "html": "<p>Nach <a href=\"https://www.gesetze-im-internet.de/bgb/__535.html\">§ 535 BGB</a> muss der Vermieter die Wohnung in gutem Zustand halten – also auch renovieren. Viele Mietverträge schieben diese Pflicht aber auf den Mieter ab. Das ist erlaubt, doch nur mit einer wirksamen Klausel. Ist die Klausel unwirksam, gilt wieder das Gesetz: Dann muss der Mieter nicht streichen.</p><p>Zu den sogenannten Schönheitsreparaturen gehören laut Bundesgerichtshof vor allem Tapezieren und Streichen von Wänden und Decken, das Streichen von Heizkörpern, Innentüren sowie Fenstern und Außentüren von innen.</p>"
+   },
+   {
+    "h2": "Diese Klauseln sind unwirksam",
+    "html": "<ul><li><b>Starre Fristen:</b> „Küche und Bad alle drei Jahre“ ohne Einschränkung wie „in der Regel“ ist unwirksam (BGH, VIII ZR 361/03).</li><li><b>Endrenovierung:</b> Eine Pflicht, beim Auszug immer zu renovieren – egal wie lange man dort gewohnt hat –, ist unwirksam (BGH, VIII ZR 308/02).</li><li><b>Quotenklauseln:</b> Klauseln, nach denen Sie anteilig für eine spätere Renovierung zahlen sollen, sind unwirksam (BGH, VIII ZR 242/13).</li><li><b>Farbvorgaben für die Mietzeit:</b> Schreibt der Vertrag vor, in welchen Farben Sie während der Mietzeit streichen müssen, ist die Klausel unwirksam (BGH, VIII ZR 224/07).</li></ul><p>Ist eine dieser Regeln im Vertrag, fällt meist die ganze Renovierungspflicht weg.</p>"
+   },
+   {
+    "h2": "Wohnung unrenoviert übernommen?",
+    "html": "<p>Wer eine unrenovierte oder renovierungsbedürftige Wohnung bekommen hat, muss weder während der Mietzeit noch beim Auszug renovieren (BGH, VIII ZR 185/14). Ausnahme: Der Vermieter hat dafür einen angemessenen Ausgleich gezahlt. Eine Abmachung nur mit dem Vormieter ändert daran nichts (BGH, VIII ZR 277/16). Den Zustand beim Einzug müssen Sie im Streit beweisen – ein Übergabeprotokoll oder Fotos helfen.</p>"
+   },
+   {
+    "h2": "Knallige Farben vorher überstreichen",
+    "html": "<p>Während der Mietzeit dürfen Sie die Wände streichen, wie Sie wollen. Geben Sie die Wohnung aber in ungewöhnlichen, kräftigen Farben zurück, die eine neue Vermietung praktisch verhindern, kann der Vermieter Schadensersatz verlangen (BGH, VIII ZR 416/12). Ein neutraler, heller Anstrich vor der Übergabe ist deshalb sinnvoll. Unabhängig vom Streichen muss die Wohnung leer und besenrein sein – mehr dazu: <a href=\"wohnung-besenrein-uebergeben.html\">Was heißt besenrein?</a></p>"
+   },
+   {
+    "h2": "Im Zweifel beraten lassen",
+    "html": "<p>Ob eine Klausel wirksam ist, hängt vom genauen Wortlaut ab. Das hier ist keine Rechtsberatung. Lassen Sie Ihren Mietvertrag im Zweifel von einem Mieterverein oder Anwalt prüfen. In Hamburg gibt es für Menschen mit wenig Geld auch die Öffentliche Rechtsauskunft (ÖRA).</p>"
+   },
+   {
+    "h2": "So hilft Hinnerk",
+    "html": "<p>Hinnerk räumt die Wohnung leer und übergibt sie besenrein. Wenn doch gestrichen werden muss, übernehmen wir nach der Räumung auch die <a href=\"renovierung-hamburg.html\">Renovierung</a> – Wände streichen, Löcher spachteln, alte Tapeten und Böden raus. Dazu gibt es die <a href=\"endreinigung-hamburg.html\">Endreinigung</a>. Die Besichtigung ist kostenlos, der Preis steht vorher fest.</p>"
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Berliner Mieterverein: Info 11 – Schönheitsreparaturen und Renovierung der Wohnung",
+    "url": "https://www.berliner-mieterverein.de/recht/infoblaetter/info-11-schoenheitsreparaturen-und-renovierung-der-wohnung.htm"
+   },
+   {
+    "titel": "Finanztip: Schönheitsreparaturen im Mietvertrag",
+    "url": "https://www.finanztip.de/mietvertrag-schoenheitsreparatur/"
+   },
+   {
+    "titel": "§ 535 BGB – Inhalt und Hauptpflichten des Mietvertrags",
+    "url": "https://www.gesetze-im-internet.de/bgb/__535.html"
+   },
+   {
+    "titel": "Haufe: Unrenoviert übergebene Wohnung – Mieter muss nicht streichen",
+    "url": "https://www.haufe.de/immobilien/verwaltung/schoenheitsreparaturen-in-unrenovierter-wohnung_258_456990.html"
+   }
+  ]
  }
 ]
