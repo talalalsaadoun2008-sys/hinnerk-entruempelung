@@ -3,11 +3,15 @@
   "slug": "was-kostet-eine-entruempelung-in-hamburg",
   "frage": "Was kostet eine Entrümpelung in Hamburg?",
   "kurz_titel": "Kosten in Hamburg",
-  "title": "Was kostet eine Entrümpelung in Hamburg? Preise & Tipps | Hinnerk",
-  "description": "Was eine Entrümpelung in Hamburg kostet, hängt von Menge, Stockwerk und Weg zum Wagen ab. Gebühren der Stadtreinigung 2026, Warnzeichen und wie Sie zu einem Festpreis kommen.",
+  "title": "Was kostet eine Entrümpelung in Hamburg? Preise 2027 ab {{keller}}",
+  "description": "Keller ab {{keller}}, 1-Zimmer-Wohnung ab {{z1}}, Haus ab {{haus}}: Was eine Entrümpelung in Hamburg kostet, was andere verlangen und wie Sie sparen.",
   "foto": "wohnung",
-  "kurz": "Einen Pauschalpreis für ganz Hamburg gibt es nicht. Der Preis hängt vor allem davon ab, wie viel raus muss, in welchem Stockwerk die Wohnung liegt und wie weit der Weg bis zum Wagen ist. Seriös ist ein fester Preis nach einer Besichtigung – bei Hinnerk ist die Besichtigung kostenlos.",
+  "kurz": "Eine Entrümpelung in Hamburg kostet bei Hinnerk ab {{keller}} für einen Keller, ab {{z1}} für eine 1-Zimmer-Wohnung, ab {{z2}} für 2 Zimmer und ab {{haus}} für ein Haus. Arbeit, Transport und Entsorgung sind enthalten. Andere Hamburger Anbieter nennen für einen Keller Ab-Preise von 190 bis 450 € und für 2 Zimmer 399 bis 900 € (Stand Januar 2027). Den festen Preis bekommen Sie nach der kostenlosen Besichtigung.",
   "abschnitte": [
+   {
+    "h2": "Preise auf einen Blick",
+    "html": "{{PREISTABELLE}}<p>Das sind Ab-Preise für wenig Inhalt und kurze Wege. Ist eine Wohnung normal möbliert oder sehr voll, liegt der Festpreis höher. Wie sich das mit anderen Firmen vergleicht, steht im Ratgeber <a href=\"guenstige-entruempelung-hamburg.html\">Günstige Entrümpelung in Hamburg</a>. Eine erste Schätzung für Ihre Wohnung gibt der <a href=\"preise.html#rechner\">Kostenrechner</a>.</p>"
+   },
    {
     "h2": "Was den Preis in Hamburg bestimmt",
     "html": "<ul><li><b>Menge:</b> Ein Keller mit ein paar Kartons ist etwas anderes als ein ganzes Haus. Gerechnet wird meist in Kubikmetern oder als Gesamtpreis.</li><li><b>Stockwerk und Aufzug:</b> In vielen Hamburger Altbauten gibt es keinen Aufzug. Dann wird alles über das Treppenhaus getragen – das kostet Zeit.</li><li><b>Weg zum Wagen:</b> In Vierteln wie Ottensen, Eimsbüttel oder St. Georg ist Parken schwierig. Je weiter der Weg, desto länger dauert die Räumung. Manchmal ist eine Halteverbotszone nötig.</li><li><b>Art der Sachen:</b> Möbel, Elektrogeräte, Holz und Metall werden getrennt entsorgt. Problemstoffe wie Farben oder Chemikalien brauchen einen eigenen Weg.</li><li><b>Zusatzarbeiten:</b> Zum Beispiel Möbel zerlegen oder Einbauten abbauen.</li></ul>"
@@ -37,6 +41,51 @@
    {
     "titel": "Stadtreinigung Hamburg: INFO-Broschüre 2026",
     "url": "https://files.stadtreinigung.hamburg/SRH_25_028_Info_Broschuere_2026_Web.pdf"
+   },
+   {
+    "titel": "Verbraucherzentrale Hamburg: Sperrmüll raus, Abzocke rein",
+    "url": "https://www.vzhh.de/themen/umwelt-nachhaltigkeit/muell-verpackungen/sperrmuell-raus-abzocke-rein"
+   }
+  ]
+ },
+ {
+  "slug": "guenstige-entruempelung-hamburg",
+  "frage": "Welche Entrümpelungsfirma in Hamburg ist günstig?",
+  "kurz_titel": "Günstig entrümpeln",
+  "title": "Günstige Entrümpelung Hamburg: Preise im Vergleich | Hinnerk",
+  "description": "Was Entrümpler in Hamburg verlangen: Keller 190 bis 450 €, 2 Zimmer 399 bis 900 €. Preisvergleich Januar 2027, Spartipps und Warnzeichen bei Billigpreisen.",
+  "foto": "kartons",
+  "kurz": "Günstig ist eine Entrümpelungsfirma, wenn ihr Festpreis Arbeit, Transport und Entsorgung schon enthält. Hinnerk beginnt in Hamburg bei {{keller}} für einen Keller, {{z1}} für eine 1-Zimmer-Wohnung, {{z2}} für 2 Zimmer und {{haus}} für ein Haus. Elf andere Hamburger Anbieter nennen Ab-Preise von 190 bis 450 € für einen Keller und 399 bis 900 € für 2 Zimmer (Stand 2. Januar 2027). Verbindlich ist immer erst der Festpreis nach der Besichtigung, und die ist bei Hinnerk kostenlos.",
+  "abschnitte": [
+   {
+    "h2": "Preisvergleich: Das verlangen Entrümpler in Hamburg",
+    "html": "<div class=\"tabelle preis-tabelle vergleich-preise\"><table><thead><tr><th scope=\"col\">Was</th><th scope=\"col\">Andere, ab</th><th scope=\"col\" class=\"mitte\">Mittlerer Wert</th><th scope=\"col\">Hinnerk, ab</th></tr></thead><tbody><tr><th scope=\"row\">Keller</th><td>190–450 €</td><td class=\"mitte\">299 €</td><td><b>{{keller}}</b></td></tr><tr><th scope=\"row\">1 Zimmer</th><td>390–799 €</td><td class=\"mitte\">500 €</td><td><b>{{z1}}</b></td></tr><tr><th scope=\"row\">2 Zimmer</th><td>399–900 €</td><td class=\"mitte\">800 €</td><td><b>{{z2}}</b></td></tr><tr><th scope=\"row\">3 Zimmer</th><td>699–1.500 €</td><td class=\"mitte\">1.200 €</td><td><b>{{z3}}</b></td></tr><tr><th scope=\"row\">Haus</th><td>1.219–2.500 €</td><td class=\"mitte\">rund 1.400 €</td><td><b>{{haus}}</b></td></tr></tbody></table></div><p class=\"klein\">So haben wir verglichen: öffentlich genannte Ab-Preise auf den Websites von elf Hamburger Entrümpelungsfirmen, Stand 2. Januar 2027. Nicht jede Firma nennt für alles einen Preis, je Zeile sind es sechs bis neun. Bei Spannen zählt der niedrigste Wert. Der mittlere Wert ist der Median: Die eine Hälfte ist günstiger, die andere teurer.</p>"
+   },
+   {
+    "h2": "Warum der Ab-Preis nicht Ihr Endpreis ist",
+    "html": "<p>Ein Ab-Preis gilt für wenig Inhalt, kurze Wege und wenig Treppen. Das ist bei jeder Firma so. Teurer wird es vor allem durch die Menge, denn auch ein Betrieb zahlt für die Entsorgung: Die Stadtreinigung Hamburg berechnet Gewerbekunden laut Preisliste von Juni 2026 <b>43,70 € netto je angefangenem Kubikmeter</b> sperrige Abfälle. Zehn Kubikmeter kosten den Entrümpler also schon 437 €, bevor jemand eine Kiste getragen hat.</p><p>Nennt Ihnen jemand am Telefon für eine volle Wohnung einen sehr niedrigen Preis, fragen Sie nach: Ist die Entsorgung enthalten? Bleibt es bei diesem Preis, wenn mehr da ist als gedacht?</p>"
+   },
+   {
+    "h2": "So wird Ihre Entrümpelung günstiger",
+    "html": "<ul><li><b>Vorher verschenken oder verkaufen:</b> Jeder Kubikmeter weniger senkt den Preis. Anlaufstellen stehen unter <a href=\"moebel-spenden-hamburg.html\">Möbel spenden in Hamburg</a>.</li><li><b>Nur ein paar große Möbel?</b> Dann ist die Sperrmüllabholung der Stadtreinigung oft günstiger als jede Firma. Laut Gebührenliste 2026 kostet sie bis 8 m³ 35 €, wenn alles draußen auf dem Grundstück steht, und 50 €, wenn sie es aus dem Gebäude holt. So geht es: <a href=\"sperrmuell-anmelden-hamburg.html\">Sperrmüll anmelden</a>.</li><li><b>Wertvolles zeigen:</b> Was noch Wert hat, rechnen wir an. Das senkt Ihren Festpreis.</li><li><b>Alles auf einmal:</b> Keller, Dachboden und Wohnung an einem Termin sparen eine zweite Anfahrt.</li><li><b>Kurzer Weg zum Wagen:</b> Je näher wir parken, desto schneller sind wir fertig. Eine freie Einfahrt hilft viel.</li><li><b>Steuer:</b> Arbeitskosten im eigenen Haushalt lassen sich oft absetzen, mehr unter <a href=\"entruempelung-steuerlich-absetzen.html\">Entrümpelung steuerlich absetzen</a>.</li></ul>"
+   },
+   {
+    "h2": "Billig oder günstig? Darauf sollten Sie achten",
+    "html": "<p>Die Verbraucherzentrale Hamburg warnt vor Firmen, die am Telefon einen niedrigen Kubikmeterpreis nennen und vor Ort mehr verlangen. Sicher sind Sie mit einem festen Gesamtpreis vor Beginn, am besten schriftlich, und mit einer Rechnung. Alle Warnzeichen finden Sie unter <a href=\"serioese-entruempelungsfirma-erkennen.html\">Gute Entrümpelungsfirma finden</a>.</p>"
+   },
+   {
+    "h2": "So kommen Sie bei Hinnerk zum Festpreis",
+    "html": "<p>Schicken Sie ein paar Fotos per WhatsApp oder rufen Sie an, wir sind rund um die Uhr erreichbar. Hinnerk kommt kostenlos vorbei, sieht sich alles an und nennt Ihnen einen festen Preis. Was vereinbart ist, gilt, ohne Aufschläge vor Ort. Alle Richtpreise stehen auf der Seite <a href=\"preise.html\">Preise</a>.</p>"
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Stadtreinigung Hamburg: Preisliste Recyclinghöfe, Juni 2026 (sperrige Abfälle für Gewerbekunden)",
+    "url": "https://files.stadtreinigung.hamburg/SRH_26_06_17__Preisliste_Recyclinghoefe_06-26_v04.pdf"
+   },
+   {
+    "titel": "Stadtreinigung Hamburg: Gebühren ab 1. Januar 2026",
+    "url": "https://files.stadtreinigung.hamburg/website/download/PDF/Abfallentsorgungsgebuehren.pdf"
    },
    {
     "titel": "Verbraucherzentrale Hamburg: Sperrmüll raus, Abzocke rein",
@@ -553,16 +602,20 @@
  },
  {
   "slug": "serioese-entruempelungsfirma-erkennen",
-  "frage": "Wie erkennt man eine seriöse Entrümpelungsfirma?",
-  "kurz_titel": "Seriöse Firma erkennen",
-  "title": "Seriöse Entrümpelungsfirma erkennen: Checkliste für Hamburg | Hinnerk",
-  "description": "Lockpreise, falsche Stadtreinigung, Bargeld an der Tür: Woran Sie eine seriöse Entrümpelungsfirma in Hamburg erkennen – mit den Warnzeichen der Verbraucherzentrale.",
+  "frage": "Wie findet man eine gute Entrümpelungsfirma in Hamburg?",
+  "kurz_titel": "Gute Firma finden",
+  "title": "Gute, seriöse Entrümpelungsfirma in Hamburg finden: Checkliste",
+  "description": "Woran Sie eine gute und zuverlässige Entrümpelungsfirma in Hamburg erkennen: Checkliste, echte Bewertungen und die Warnzeichen der Verbraucherzentrale.",
   "foto": "transporter",
-  "kurz": "Eine seriöse Entrümpelungsfirma hat ein vollständiges Impressum, sieht sich die Räume vorher an und nennt danach einen festen Gesamtpreis. Vorsicht bei niedrigen Kubikmeterpreisen am Telefon, bei plötzlichen „Sondermüll“-Aufschlägen vor Ort und bei Firmen, die sich als Stadtreinigung ausgeben. So warnt auch die Verbraucherzentrale Hamburg.",
+  "kurz": "Eine gute Entrümpelungsfirma in Hamburg erkennen Sie an fünf Dingen: vollständiges Impressum, Besichtigung vor dem Preis, fester Gesamtpreis, echte Bewertungen und eine Rechnung. Hinnerk aus Hamburg-{{stadtteil}} besichtigt kostenlos, nennt den Festpreis vor Beginn und hat bei Google {{sterne}} von 5 Sternen aus {{anzahl}} Bewertungen (Stand Januar 2027). Vorsicht bei niedrigen Kubikmeterpreisen am Telefon und bei Firmen, die sich als Stadtreinigung ausgeben.",
   "abschnitte": [
    {
     "h2": "Checkliste: daran erkennen Sie seriöse Anbieter",
-    "html": "<ul><li><b>Impressum</b> mit Name, Anschrift und Inhaber</li><li><b>Besichtigung</b>, bevor ein Preis genannt wird</li><li><b>Fester Gesamtpreis</b>, am besten schriftlich – nicht nur ein Preis pro Kubikmeter</li><li><b>Klare Absprache</b>, was geräumt wird und was bleibt</li><li><b>Rechnung</b> nach der Arbeit</li></ul>"
+    "html": "<ul><li><b>Impressum</b> mit Name, Anschrift und Inhaber</li><li><b>Besichtigung</b>, bevor ein Preis genannt wird</li><li><b>Fester Gesamtpreis</b>, am besten schriftlich – nicht nur ein Preis pro Kubikmeter</li><li><b>Echte Bewertungen</b>, zum Beispiel bei Google: Lesen Sie ein paar Texte und achten Sie darauf, ob Kunden von konkreten Räumungen erzählen</li><li><b>Klare Absprache</b>, was geräumt wird und was bleibt</li><li><b>Rechnung</b> nach der Arbeit</li></ul>"
+   },
+   {
+    "h2": "Wer ist der beste Entrümpler in Hamburg?",
+    "html": "<p>Den einen besten gibt es nicht, und wer das von sich behauptet, kann es selten belegen. Sinnvoller ist ein Vergleich in drei Schritten: Holen Sie zwei bis drei Festpreise nach Besichtigung ein, lesen Sie die Bewertungen und fragen Sie, was genau im Preis enthalten ist. Was Hamburger Firmen verlangen, steht im <a href=\"guenstige-entruempelung-hamburg.html\">Preisvergleich</a>.</p><p>Was für Hinnerk spricht, können Sie nachprüfen: <a href=\"{{profil}}\" rel=\"noopener\">{{sterne}} Sterne aus {{anzahl}} Google-Bewertungen</a> (Stand Januar 2027), kostenlose Besichtigung, Festpreis vor Beginn, erreichbar rund um die Uhr.</p>"
    },
    {
     "h2": "Warnzeichen laut Verbraucherzentrale Hamburg",
@@ -574,7 +627,7 @@
    },
    {
     "h2": "So arbeitet Hinnerk",
-    "html": "<p>Vollständiges <a href=\"impressum.html\">Impressum</a>, kostenlose Besichtigung, fester Preis vor Beginn, getrennte Entsorgung. Was vereinbart ist, gilt. Vergleichen Sie gern – genau dafür ist die Besichtigung kostenlos.</p>"
+    "html": "<p>Vollständiges <a href=\"impressum.html\">Impressum</a>, kostenlose Besichtigung, fester Preis vor Beginn, getrennte Entsorgung. Was vereinbart ist, gilt. Echte Aufträge mit Vorher-Nachher-Fotos sehen Sie auf der <a href=\"./#arbeiten\">Startseite</a>. Vergleichen Sie gern – genau dafür ist die Besichtigung kostenlos.</p>"
    }
   ],
   "quellen": [

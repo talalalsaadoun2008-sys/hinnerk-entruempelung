@@ -18,6 +18,8 @@ Website für hinnerk-entruempelung.de (statisches HTML, GitHub Pages).
 - Adresse: `firma.strasse`, `firma.plz`, `firma.stadtteil` (der Stadtteil steht auch in Über-uns, Startseiten-Beschreibung und llms.txt).
 - Google-Bewertung: `google.sterne`, `google.anzahl` (leer = keine Zahl anzeigen), `google.profil`, `google.bewerten`. Kurzlink `/bewerten` leitet zum Bewertungsformular (für QR-Karte und WhatsApp).
 - Richtpreise: `PREISE` und `L_PREIS` in `src/build.py` (Startbild, Preisseite, Rechner, Leistungsseiten).
+- **Platzhalter für Preise und Google-Zahlen (seit 02.01.2027):** In `src/ratgeber.json` und `START_FAQ` stehen `{{keller}}`, `{{z1}}`–`{{z4}}`, `{{haus}}`, `{{messie}}`, `{{sperrmuell}}`, `{{PREISTABELLE}}`, `{{sterne}}`, `{{anzahl}}`, `{{profil}}`, `{{stadtteil}}`. Die Werte kommen aus `PREISE` und `site.json`. Ältere Texte in `leistungen.json` und `bezirke/` nennen Preise noch fest.
+- Preisvergleich im Ratgeber `guenstige-entruempelung-hamburg.html`: eigene Auswertung öffentlicher Ab-Preise von 11 Hamburger Anbietern, Stand 02.01.2027. Etwa alle 3 Monate neu prüfen und das Datum im Text ändern.
 - `src/lastmod.json` merkt sich pro Seite das Datum der letzten echten Inhaltsänderung (Sitemap-lastmod, dateModified der Ratgeber). Mit committen.
 - Titel über 62 Zeichen verlieren automatisch den Anhang „| Hinnerk“, Beschreibungen werden auf ca. 158 Zeichen gekürzt.
 

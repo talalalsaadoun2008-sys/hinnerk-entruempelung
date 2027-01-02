@@ -248,7 +248,9 @@ def firma_schema():
          "areaServed": [{"@type": "City", "name": "Hamburg"}] + [{"@type": "AdministrativeArea", "name": f"Bezirk {b}"} for b in BEZIRKE],
          "knowsAbout": ["Entrümpelung", "Haushaltsauflösung", "Wohnungsauflösung", "Nachlassauflösung", "Messie-Wohnung räumen",
                         "Büroauflösung", "Keller entrümpeln", "Sperrmüll abholen", "Recyclinghöfe Hamburg"],
-         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": l["name"], "url": BASE + l["slug"] + ".html"}} for l in LEIST],
+         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": l["name"], "url": BASE + l["slug"] + ".html"},
+                        **({"priceSpecification": {"@type": "PriceSpecification", "minPrice": L_PREIS[l["slug"]], "priceCurrency": "EUR", "valueAddedTaxIncluded": True}}
+                           if L_PREIS.get(l["slug"]) else {})} for l in LEIST],
          "slogan": "Erst kostenlos besichtigen, dann ein fester Preis."}
     if F["telefon"]:
         s["telephone"] = F["telefon_link"]
@@ -678,6 +680,9 @@ def write(path, text):
 
 START_FAQ = [
     {"q": "Was kostet eine Entrümpelung in Hamburg?", "a": "Das hängt davon ab, wie viel raus muss, in welchem Stockwerk und wie weit der Weg zum Wagen ist. Darum besichtigt Hinnerk kostenlos und nennt Ihnen danach einen festen Preis. Zur Orientierung: Keller ab 190 €, 1-Zimmer-Wohnung ab 300 €, Haus ab 1.000 € – alle Richtpreise und einen Kostenrechner finden Sie auf der Seite Preise."},
+    {"q": "Welche Entrümpelungsfirma in Hamburg ist günstig?", "a": "Vergleichen Sie Festpreise, in denen Transport und Entsorgung schon enthalten sind. Hinnerk beginnt bei {{keller}} für einen Keller, {{z1}} für eine 1-Zimmer-Wohnung und {{haus}} für ein Haus. Andere Hamburger Anbieter nennen für einen Keller Ab-Preise von 190 bis 450 € (Stand Januar 2027). Den ganzen Vergleich lesen Sie im Ratgeber „Günstige Entrümpelung in Hamburg“."},
+    {"q": "Wie zuverlässig ist Hinnerk?", "a": "Das sagen am besten andere: Bei Google hat Hinnerk {{sterne}} von 5 Sternen aus {{anzahl}} Bewertungen (Stand Januar 2027). Bei jedem Auftrag gilt dasselbe: kostenlose Besichtigung, fester Preis vor Beginn, Räumung am vereinbarten Tag. Erreichbar sind wir rund um die Uhr, 7 Tage die Woche."},
+    {"q": "Macht Hinnerk auch Abriss oder Entkernung?", "a": "Einbauküchen, Einbauschränke, Teppich und Tapeten bauen wir selbst aus. Für Gartenhaus, Garage, Wände oder eine ganze Entkernung arbeiten wir mit unserem Partner T&A Abriss, Rückbau & Entrümpelung aus Hamburg-Altona zusammen. So bekommen Sie Räumung und Abriss zusammen."},
     {"q": "Ist die Besichtigung kostenlos?", "a": "Ja, kostenlos und unverbindlich. Hinnerk sieht sich die Räume, die Treppen und den Weg zum Wagen an und nennt Ihnen danach einen festen Preis. Ob Sie den Auftrag geben, entscheiden Sie danach in Ruhe."},
     {"q": "Was ist im Festpreis enthalten?", "a": "Die Arbeit, der Transport und die getrennte Entsorgung der Sachen – auch Kellerabteil oder Bodenraum, wenn Sie uns vorher sagen, dass sie dazugehören. Was vereinbart ist, gilt, ohne Aufschläge vor Ort. Streichen und Reparaturen gehören nicht zur Räumung."},
     {"q": "Muss ich vorher aufräumen oder etwas vorsortieren?", "a": "Nein. Wichtig ist nur, dass klar ist, was bleiben soll – das besprechen wir bei der Besichtigung. Wichtige Papiere und Wertsachen nehmen Sie am besten vorher an sich."},
@@ -688,7 +693,7 @@ START_FAQ = [
     {"q": "Wie schnell ist alles leer?", "a": "Ein Keller oder eine kleine Wohnung ist oft an einem Tag geräumt, ein ganzes Haus kann mehrere Tage dauern. Es kommt auf die Menge, das Stockwerk und den Weg zum Wagen an. Den Zeitbedarf erfahren Sie bei der Besichtigung, den Räumungstag legen wir passend zu Ihrer Übergabe fest."},
     {"q": "Holen Sie auch nur ein paar Möbel oder etwas Sperrmüll ab?", "a": "Ja. Die Sperrmüll-Abholung kostet ab 129 € für bis zu 2 m³, jeder weitere Kubikmeter 39 €. Schicken Sie am besten ein Foto mit, dann sagen wir Ihnen, was es bei Ihnen kostet. Mehr dazu auf der Seite Sperrmüll abholen."},
     {"q": "Brauche ich eine Halteverbotszone?", "a": "Ob vor dem Haus genug Platz für den Wagen ist, sehen wir bei der Besichtigung. Ist eine Halteverbotszone nötig, stellen Sie den Antrag selbst über den Hamburg-Service – laut Stadt spätestens 14 Tage vor dem Termin."},
-    {"q": "Woran erkenne ich eine seriöse Entrümpelungsfirma?", "a": "An einem vollständigen Impressum, einer Besichtigung vor dem Preis und einem festen Gesamtpreis. Vorsicht bei niedrigen Kubikmeterpreisen am Telefon und bei plötzlichen Aufschlägen vor Ort. Mehr im Ratgeber „Seriöse Entrümpelungsfirma erkennen“."},
+    {"q": "Woran erkenne ich eine seriöse Entrümpelungsfirma?", "a": "An einem vollständigen Impressum, einer Besichtigung vor dem Preis und einem festen Gesamtpreis. Vorsicht bei niedrigen Kubikmeterpreisen am Telefon und bei plötzlichen Aufschlägen vor Ort. Mehr im Ratgeber „Gute Entrümpelungsfirma finden“."},
     {"q": "Kann ich die Entrümpelung von der Steuer absetzen?", "a": "Teilweise. Die Arbeitskosten einer Entrümpelung im eigenen Haushalt können als haushaltsnahe Dienstleistung nach § 35a EStG zählen: Die Einkommensteuer sinkt um 20 % dieser Kosten, höchstens um 4.000 € im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen – Barzahlung zählt nicht. Mehr dazu im Ratgeber „Entrümpelung steuerlich absetzen“."},
     {"q": "Was passiert mit gut erhaltenen Möbeln?", "a": "Was noch Wert hat, rechnen wir an – das senkt Ihren Festpreis. Was angerechnet wird, besprechen wir bei der Besichtigung. Sie können gut Erhaltenes auch vorher verschenken oder spenden, Anlaufstellen stehen im Ratgeber „Möbel spenden in Hamburg“. Was danach übrig bleibt, nehmen wir mit und entsorgen es getrennt."},
     {"q": "Sind Sie versichert?", "a": "Ja, Hinnerk ist vollversichert mit einer Betriebshaftpflicht. Geht beim Räumen doch einmal etwas zu Bruch, etwa im Treppenhaus, ist das abgedeckt."},
@@ -916,6 +921,29 @@ PREISE = [("Keller, Dachboden oder Garage", "bis ca. 10 m²", 190),
           ("Haus", "ab ca. 100 m²", 1000),
           ("Messie-Wohnung", "je nach Füllgrad", 790),
           ("Sperrmüll-Abholung", "bis 2 m³, jeder weitere m³ 39 €", 129)]
+# Platzhalter in Ratgebern und Fragen: {{keller}}, {{z1}}–{{z4}}, {{haus}}, {{messie}}, {{sperrmuell}} = Ab-Preis aus PREISE,
+# {{PREISTABELLE}} = ganze Liste, {{sterne}}/{{anzahl}}/{{profil}} = Google aus site.json, {{stadtteil}} = Anschrift.
+# So steht jeder Preis nur einmal im Code; ändert sich PREISE, ändern sich diese Texte mit.
+PLATZHALTER = dict(zip(("keller", "z1", "z2", "z3", "z4", "haus", "messie", "sperrmuell"),
+                       (f"{p:,} €".replace(",", ".") for _, _, p in PREISE)))
+PLATZHALTER["PREISTABELLE"] = ('<div class="tabelle preis-tabelle"><table><thead><tr><th scope="col">Was</th><th scope="col">Preis</th></tr></thead><tbody>'
+    + "".join(f'<tr><th scope="row">{E(n)}<span class="klein-zeile">{E(z)}</span></th><td>ab {f"{p:,}".replace(",", ".")} €</td></tr>' for n, z, p in PREISE)
+    + '</tbody></table></div>')
+PLATZHALTER.update(stadtteil=F["stadtteil"], **({"sterne": GOOGLE["sterne"], "anzahl": str(GOOGLE["anzahl"]), "profil": E(GOOGLE["profil"])} if GOOGLE else {}))
+
+
+def einsetzen(x):
+    if isinstance(x, str):
+        return re.sub(r"\{\{(\w+)\}\}", lambda m: PLATZHALTER[m[1]], x)
+    if isinstance(x, list):
+        return [einsetzen(y) for y in x]
+    if isinstance(x, dict):
+        return {k: einsetzen(v) for k, v in x.items()}
+    return x
+
+
+RAT = einsetzen(RAT)
+START_FAQ = einsetzen(START_FAQ)
 # Rechner: € pro m² Wohnfläche je Füllgrad, Aufschlag je Etage ohne Aufzug, Mindestpreis
 RECHNER = {"fuell": [("Wenig drin", 8), ("Normal möbliert", 11), ("Sehr voll", 16), ("Messie-Wohnung", 23)],
            "etage_prozent": 5, "etage_max": 5, "extra_raum": 60, "minimum": 190, "spanne": 0.2}
@@ -966,7 +994,8 @@ def preise():
     page += f"""<section class="abschnitt" aria-label="Mehr lesen"><div class="lesen"><div class="text">
 <h2>Mehr zum Thema</h2>
 <ul><li><a href="was-kostet-eine-entruempelung-in-hamburg.html">Was kostet eine Entrümpelung in Hamburg?</a></li>
-<li><a href="serioese-entruempelungsfirma-erkennen.html">Seriöse Entrümpelungsfirma erkennen</a></li>
+<li><a href="serioese-entruempelungsfirma-erkennen.html">Gute Entrümpelungsfirma in Hamburg finden</a></li>
+<li><a href="guenstige-entruempelung-hamburg.html">Günstige Entrümpelung: Preise im Vergleich</a></li>
 <li><a href="entruempelung-steuerlich-absetzen.html">Entrümpelung von der Steuer absetzen</a></li></ul>
 </div></div></section>
 """
@@ -994,8 +1023,14 @@ def llms_txt():
               f"> Entrümpelung, Haushaltsauflösung und Wohnungsauflösung in allen 99 Hamburger Stadtteilen. Erst kostenlose Besichtigung, dann ein fester Preis. Entsorgung getrennt über die Recyclinghöfe der Stadtreinigung Hamburg.", "",
               f"Inhaber: {F['inhaber']}. Anschrift: {F['strasse']}, {F['plz']} {F['ort']} ({F['stadtteil']}). E-Mail: {F['email']}." + (f" Telefon: {F['telefon']}." if F['telefon'] else ""),
               "Einsatzgebiet: ganz Hamburg, alle 7 Bezirke (Hamburg-Mitte, Altona, Eimsbüttel, Hamburg-Nord, Wandsbek, Bergedorf, Harburg).",
-              "Ablauf: Anfrage, kostenlose Besichtigung vor Ort, fester Preis vor Beginn, Räumung am vereinbarten Tag, getrennte Entsorgung.", "",
-              "## Leistungen", ""]
+              "Ablauf: Anfrage, kostenlose Besichtigung vor Ort, fester Preis vor Beginn, Räumung am vereinbarten Tag, getrennte Entsorgung."]
+    if F.get("erreichbar"):
+        zeilen.append(f"Erreichbar: {F['erreichbar']['text']}.")
+    if GOOGLE and GOOGLE.get("anzahl"):
+        zeilen.append(f"Google-Bewertung: {GOOGLE['sterne']} von 5 Sternen aus {GOOGLE['anzahl']} Bewertungen (Stand {date.today().strftime('%m/%Y')}), nachlesbar unter {GOOGLE['profil']}")
+    zeilen += ["", "## Kurze Antworten", ""]
+    zeilen += [f"- {f['q']} {f['a']}" for f in START_FAQ[:5]]
+    zeilen += ["", "## Leistungen", ""]
     zeilen += [f"- [{l['name']}]({BASE}{l['slug']}.html): {l['kurz']}" for l in LEIST]
     zeilen += ["", "## Ratgeber", ""]
     zeilen += [f"- [{r['frage']}]({BASE}{r['slug']}.html): {r['kurz']}" for r in RAT]
